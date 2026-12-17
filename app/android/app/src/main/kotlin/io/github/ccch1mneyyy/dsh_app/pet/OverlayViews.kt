@@ -191,6 +191,7 @@ internal class BubbleView(context: Context, onTap: () -> Unit) : LinearLayout(co
         ellipsize = TextUtils.TruncateAt.END
     }
     private var companion = false
+    private var voice = false
 
     /** The reply's first lines, or what a request asks: under the line. */
     private val detail = TextView(context).apply {
@@ -218,7 +219,7 @@ internal class BubbleView(context: Context, onTap: () -> Unit) : LinearLayout(co
     }
 
     /** One line fits in 240 dp; a request with its buttons, or her words, get a little more. */
-    val maxBubbleWidth: Int get() = context.dp(if (wide) 272f else if (companion) 264f else 240f)
+    val maxBubbleWidth: Int get() = context.dp(if (wide) 272f else if (companion || voice) 264f else 240f)
 
     /** How far the tail reaches out of the card. */
     val tailPx: Int get() = bg.tailH.toInt()
@@ -228,16 +229,18 @@ internal class BubbleView(context: Context, onTap: () -> Unit) : LinearLayout(co
 
     fun bind(b: PetBubble) {
         val hers = b.kind == "companion"
-        if (hers != companion) {
-            companion = hers
+        val speaking = hers || b.kind == "voice"
+        if (speaking != (companion || voice)) {
             // Her words read as speech, not as a status line.
-            text.typeface = if (hers) Typeface.DEFAULT else Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-            text.textSize = if (hers) 14.5f else 14f
-            text.setLineSpacing(0f, if (hers) 1.22f else 1f)
-            text.maxLines = if (hers) COMPANION_LINES else 1
-            padV = context.dp(if (hers) 10f else 8f)
+            text.typeface = if (speaking) Typeface.DEFAULT else Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+            text.textSize = if (speaking) 14.5f else 14f
+            text.setLineSpacing(0f, if (speaking) 1.22f else 1f)
+            text.maxLines = if (speaking) COMPANION_LINES else 1
+            padV = context.dp(if (speaking) 10f else 8f)
             setTail(bg.tailAt.toInt(), bg.tail ?: Tail.DOWN)
         }
+        companion = hers
+        voice = b.kind == "voice"
         text.text = b.line
         val more = b.ask?.text ?: b.detail
         detail.text = more

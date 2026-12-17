@@ -106,7 +106,8 @@ class PetVoiceOwner {
   static const _idleLimit = Duration(seconds: 20);
   static const _connectLimit = Duration(seconds: 12);
   static const _messageTime = Duration(milliseconds: 1500);
-  static const _captionTail = 48;
+  static const _userCaptionTail = 60;
+  static const _assistantCaptionTail = 160;
 
   Future<void> _install() async {
     if (_closed) return;
@@ -314,8 +315,8 @@ class PetVoiceOwner {
   }
 
   void _publish(String status) {
-    final user = _tail(_user);
-    final assistant = _tail(_assistant);
+    final user = _tail(_user, _userCaptionTail);
+    final assistant = _tail(_assistant, _assistantCaptionTail);
     final key = '$status\u0000$user\u0000$assistant';
     if (key == _captionKey) return;
     _captionKey = key;
@@ -329,10 +330,10 @@ class PetVoiceOwner {
     );
   }
 
-  /// The native overlay shows a few lines; send a rolling tail, not the whole reply.
-  String _tail(String text) {
-    if (text.length <= _captionTail) return text;
-    var start = text.length - _captionTail;
+  /// The native pet bubble shows a few lines; send a rolling tail, not the whole reply.
+  String _tail(String text, int max) {
+    if (text.length <= max) return text;
+    var start = text.length - max;
     final unit = text.codeUnitAt(start);
     // Do not begin inside a surrogate pair.
     if (unit >= 0xDC00 && unit <= 0xDFFF) start--;

@@ -25,7 +25,6 @@ import android.content.res.Configuration
 import android.content.res.Resources
 import android.graphics.Bitmap
 import android.graphics.PixelFormat
-import android.graphics.Rect
 import android.hardware.display.DisplayManager
 import android.media.AudioManager
 import android.net.Uri
@@ -194,6 +193,8 @@ internal object PetOverlay {
     private var companionResident = false
     private var companionName = "Companion"
     private var companionBubble: PetBubble? = null
+    /** Wake-word captions use the same native bubble as result notices. */
+    private var voiceCaption: PetBubble? = null
     private var companionDisplayedId: String? = null
     /** The reply the body has already reacted to: once per reply, when the stage could take it. */
     private var companionReactedId: String? = null
@@ -509,6 +510,26 @@ internal object PetOverlay {
         return original.copy(text = AppStrings.get(app, id))
     }
 
+    /**
+     * Wake-word captions, drawn in the pet's own bubble (the one result notices use).
+     * Null clears them and lets a notification/result bubble return.
+     */
+    fun setVoiceCaption(text: String?, detail: String?) {
+        val next = if (text.isNullOrBlank()) null else PetBubble(
+            id = "voice-caption",
+            kind = "voice",
+            text = text,
+            title = null,
+            sessionId = null,
+            host = null,
+            untilMs = Long.MAX_VALUE,
+            detail = detail?.takeIf { it.isNotBlank() },
+        )
+        if (voiceCaption == next) return
+        voiceCaption = next
+        if (initialized) evaluate()
+    }
+
     private fun openCompanion() = openIntent(Intent(app, MainActivity::class.java)
         .setAction(Intent.ACTION_VIEW).setData(Uri.parse("dshgo://open/companion")), companionName)
 
@@ -574,18 +595,6 @@ internal object PetOverlay {
         )
     }
 
-    /**
-     * Screen bounds of the floating pet, for overlays that should hang beside her.
-     * Null before the pet window exists or after it is hidden. Main thread only.
-     */
-    fun captionBounds(): Rect? {
-        if (!initialized) return null
-        val v = petView ?: return null
-        if (!v.isAttachedToWindow || v.width <= 0 || v.height <= 0) return null
-        val at = IntArray(2)
-        v.getLocationOnScreen(at)
-        return Rect(at[0], at[1], at[0] + v.width, at[1] + v.height)
-    }
 
     /** 「今天不再显示」: hidden until local midnight. */
     fun snoozeToday() {
@@ -674,7 +683,7 @@ internal object PetOverlay {
                     // Dimmed she still moves now and then: calm states wake the loop only for that.
                     if (!systemShown || companionView != null) stopLoop() else startLoop()
                     val bubble = if (d.bubble?.ask != null || answerState.bubbleId != null) d.bubble else
-                        companionBubble ?: companionWords(d.bubble)
+                        voiceCaption ?: companionBubble ?: companionWords(d.bubble)
                     tuck(bubble, t)
                     showBubble(bubble, pop = ring != null)
                     // Her bubble stands in for the quieted notification: it rings as that would have. Hidden by
@@ -1729,6 +1738,13 @@ internal object PetOverlay {
         val ctx = hostContext ?: return
         val current = bubbleView
         if (current != null && alive(windowTickets[current])) {
+            if (b.kind == "voice" && bubbleId == b.id) {
+                bubbleText = b.text
+                current.bind(b)
+                val card = current.measureCard()
+                if (card != bubbleCard) refitBubble(current, card)
+                return
+            }
             if (current.showsCompanionLine && b.kind == "companion" && b.ask == null) {
                 // Both lines open her chat. Keep the live window when the next reply arrives.
                 bubbleId = b.id
@@ -1746,7 +1762,11 @@ internal object PetOverlay {
         val ticket = windows.claim(OverlayWindowOwner.Role.BUBBLE) ?: return
         val view = BubbleView(ctx) {
             if (alive(ticket)) {
-                if (b.kind == "companion") showAsk(false) else onBubbleTap(b)
+                when (b.kind) {
+                    "companion" -> showAsk(false)
+                    "voice" -> Unit
+                    else -> onBubbleTap(b)
+                }
             }
         }
         view.bind(b)
