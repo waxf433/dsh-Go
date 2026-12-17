@@ -8,13 +8,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
 import '../../state/quick_panel_state.dart';
-import '../common/segmented_pill.dart';
 import '../shell/drawer/drawer_destination.dart';
 import '../shell/quick_panel.dart';
-import '../terminal/terminal_page.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
-import 'conversation_overview.dart' show openConversationTab;
 import 'conversation_panes.dart';
 
 /// Which side is showing, and which plugin; they come back as they were left.
@@ -50,50 +47,24 @@ class ConversationPanel extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final section = ref.watch(conversationPaneProvider);
     final destinations = ref.watch(quickPanelProvider.select((p) => p.items));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 8, 8),
-          child: Row(
-            children: [
-              Expanded(
-                child: SegmentedPill<String>(
-                  segments: [PillSegment(info, l10n.shellPanelOverview), PillSegment(plugins, l10n.hubPlugins)],
-                  selected: section,
-                  onChanged: ref.read(conversationPaneProvider.notifier).select,
-                ),
-              ),
-              const SizedBox(width: 4),
-              PanelKey(
-                key: const ValueKey('pane-terminal'),
-                icon: AppIcons.terminal,
-                label: l10n.hubTerminal,
-                onTap: () => Navigator.of(context).push(TerminalPage.route(sessionId)),
-              ),
-              PanelKey(
-                key: const ValueKey('pane-open-full'),
-                icon: AppIcons.openExternal,
-                label: l10n.shellPanelOpenFull,
-                onTap: () => openConversationTab(context, sessionId, null),
-              ),
-            ],
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: Text(
+              l10n.shellPanelOverview,
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+            ),
           ),
         ),
         Expanded(
           // Not the chat's scroll controller, which a tap on the status bar goes to.
           child: PrimaryScrollController.none(
-            child: AnimatedSwitcher(
-              duration: AppMotion.of(context, AppMotion.quick),
-              child: KeyedSubtree(
-                key: ValueKey('$sessionId/$section'),
-                child: section == info
-                    ? ConversationPane.overview.build(sessionId)
-                    : _Plugins(sessionId: sessionId, onOpen: onOpen),
-              ),
-            ),
+            child: ConversationPane.overview.build(sessionId),
           ),
         ),
         if (destinations.isNotEmpty) PanelShortcuts(destinations: destinations, onOpen: onOpen),

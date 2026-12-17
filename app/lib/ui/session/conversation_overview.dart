@@ -50,6 +50,10 @@ import 'exec_host_sheet.dart';
 import 'pull_request_panel.dart';
 import 'session_detail_page.dart';
 
+/// 舒布侧载版只保留模型、权限和版本；工作区、思考深度、计划模式、
+/// Agent 预设、主机、执行在、定时任务和插件动作在这个精简界面里没有用处。
+const bool _shubuSimpleSidebar = true;
+
 /// How many rows a card lists before 「还有 N 个」.
 const panelCardRows = 3;
 
@@ -636,7 +640,7 @@ class _Basics extends ConsumerWidget {
     );
     return PanelCard(
       children: [
-        if (workspace != null)
+        if (!_shubuSimpleSidebar && workspace != null)
           setting(
             key: const ValueKey('overview-workspace'),
             icon: AppIcons.workspace,
@@ -645,7 +649,7 @@ class _Basics extends ConsumerWidget {
             onTap: () => _openTab(context, sessionId, SessionTab.files),
           ),
         // Its branch's pull request on GitHub, once there is one (or a way to see it).
-        if (workspace != null) PullRequestRow(sessionId: sessionId, under: under),
+        if (!_shubuSimpleSidebar && workspace != null) PullRequestRow(sessionId: sessionId, under: under),
         setting(
           key: const ValueKey('overview-model'),
           icon: AppIcons.model,
@@ -653,7 +657,7 @@ class _Basics extends ConsumerWidget {
           value: modelShortName(effective, catalog),
           onTap: pick(),
         ),
-        if (effort != null)
+        if (!_shubuSimpleSidebar && effort != null)
           setting(
             key: const ValueKey('overview-effort'),
             leading: ThinkGlyph(size: 20, color: Theme.of(context).colorScheme.onSurfaceVariant),
@@ -669,20 +673,22 @@ class _Basics extends ConsumerWidget {
             value: permissionName(permission),
             onTap: readOnly ? null : () => unawaited(showPermissionSheet(context, sessionId)),
           ),
-        if (!readOnly) PlanModeRow(key: const ValueKey('overview-plan'), sessionId: sessionId, icon: AppIcons.planMode),
-        if (preset != null && presetId != null)
+        if (!_shubuSimpleSidebar && !readOnly)
+          PlanModeRow(key: const ValueKey('overview-plan'), sessionId: sessionId, icon: AppIcons.planMode),
+        if (!_shubuSimpleSidebar && preset != null && presetId != null)
           setting(
             key: const ValueKey('overview-preset'),
             icon: presetIcon(presetId),
             title: l10n.catalogAgentPresets,
             value: preset,
           ),
-        setting(
-          icon: AppIcons.remoteHosts,
-          title: l10n.shellPanelHost,
-          value: connection?.label ?? l10n.commonThisPhone,
-        ),
-        ExecHostRow(sessionId: sessionId, under: under, readOnly: readOnly),
+        if (!_shubuSimpleSidebar)
+          setting(
+            icon: AppIcons.remoteHosts,
+            title: l10n.shellPanelHost,
+            value: connection?.label ?? l10n.commonThisPhone,
+          ),
+        if (!_shubuSimpleSidebar) ExecHostRow(sessionId: sessionId, under: under, readOnly: readOnly),
         if (version != null)
           setting(
             key: const ValueKey('overview-version'),
@@ -690,7 +696,7 @@ class _Basics extends ConsumerWidget {
             title: l10n.commonVersion,
             value: 'DSH v$version',
           ),
-        if (schedules.isNotEmpty)
+        if (!_shubuSimpleSidebar && schedules.isNotEmpty)
           setting(
             key: const ValueKey('overview-schedules'),
             icon: AppIcons.automation,
@@ -701,7 +707,8 @@ class _Basics extends ConsumerWidget {
             onTap: () => unawaited(showHeaderSchedules(context, sessionId: sessionId, tasks: schedules)),
           ),
         // What plugins can do to this conversation, each signed with whose it is.
-        for (final action in ref.watch(nativeSessionActionsProvider))
+        if (!_shubuSimpleSidebar)
+          for (final action in ref.watch(nativeSessionActionsProvider))
           setting(
             key: ValueKey('overview-action|${action.package}|${action.id}'),
             icon: action.icon ?? AppIcons.plugin,
