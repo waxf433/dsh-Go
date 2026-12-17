@@ -53,6 +53,7 @@ public class WakeWordService extends Service {
 
     private static volatile boolean running;
     private static volatile boolean appActive;
+    private static volatile boolean audioBusy;
     private static volatile WakeWordService instance;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -79,6 +80,17 @@ public class WakeWordService extends Service {
         });
     }
 
+    /** Any of DSH Go's own microphones is active (dictation, voice call, floating pet). */
+    public static void setAudioBusy(boolean busy) {
+        audioBusy = busy;
+        final WakeWordService s = instance;
+        if (s == null) return;
+        s.handler.post(() -> {
+            if (busy) s.pauseNow();
+            else s.resumeNow();
+        });
+    }
+
     private void pauseNow() {
         if (!paused) log("pause");
         paused = true;
@@ -88,7 +100,7 @@ public class WakeWordService extends Service {
     }
 
     private void resumeNow() {
-        if (appActive) return;
+        if (appActive || audioBusy) return;
         if (paused) log("resume");
         paused = false;
         synchronized (lock) {
@@ -113,7 +125,7 @@ public class WakeWordService extends Service {
             stopSelf();
             return;
         }
-        paused = appActive;
+        paused = appActive || audioBusy;
         worker = new Thread(this::runLoop, "shubu-kws");
         worker.setDaemon(true);
         worker.start();
