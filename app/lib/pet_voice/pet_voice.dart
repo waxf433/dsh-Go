@@ -371,7 +371,7 @@ class PetVoiceOwner {
         await _send('caption', {
           'visible': true,
           'status': status ?? '出了点问题',
-          'user': _tail(_user),
+          'user': _tail(_user, _userCaptionTail),
           'assistant': message,
         });
         if (pause != null) await Future<void>.delayed(pause);
