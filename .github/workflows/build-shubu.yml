@@ -94,10 +94,31 @@ jobs:
           "$sdkmanager" --list_installed | head -40 || true
 
       - name: Build the arm64 DSH runtime
-        run: bash runtime/build-runtime.sh arm64-v8a
+        run: |
+          set -o pipefail
+          bash runtime/build-runtime.sh arm64-v8a 2>&1 | tee runtime.log
 
       - name: Build the independent side APK
-        run: bash tooling/build-apk.sh --side --no-companion --no-star -f arm64
+        run: |
+          set -o pipefail
+          bash tooling/build-apk.sh --side --no-companion --no-star -f arm64 2>&1 | tee build.log
+
+      # The logs of a failed job need repository admin rights to download through
+      # the API. Put the tail of our build output in the public job summary instead.
+      - name: Write failure diagnostics
+        if: failure()
+        run: |
+          {
+            echo '## Shubu build diagnostics'
+            for f in runtime.log build.log; do
+              if [ -f "$f" ]; then
+                echo "### $f"
+                echo '```text'
+                tail -n 300 "$f"
+                echo '```'
+              fi
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Compute checksums
         id: assets
