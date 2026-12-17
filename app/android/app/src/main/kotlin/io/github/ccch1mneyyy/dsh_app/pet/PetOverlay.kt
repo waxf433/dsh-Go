@@ -101,8 +101,11 @@ internal object PetOverlay {
     private const val EDGE_DP = 8f
     /** Her float leans on the side this close: its window is already just what she draws. */
     private const val HUG_DP = 2f
-    /** Nothing going on, no touch and no bubble this long: she tucks half past the edge and peeks round it. */
-    private const val TUCK_AFTER_MS = 30_000L
+    /**
+     * Automatic idle tucking is disabled by request: she stays where she is until put away by
+     * hand (a fling or 「收到边上」). Kept so manual tucking keeps its existing timeout path.
+     */
+    private const val TUCK_AFTER_MS = Long.MAX_VALUE
     /** How far the tucked pixel pet leans on the edge, degrees. */
     private const val LEAN_DEG = 8f
     /** A conversation's result notification rang this recently: her bubble for it, a moment later, doesn't. */
