@@ -20,7 +20,7 @@
 #   --no-companion                   release without the licensed companion pack
 #   --beta                           embed the beta channel token (internal builds only)
 #   --side                           test build that installs next to the released app
-#                                    (package ...dsh_app.test, named DSH Go 测试, own data)
+#                                    (package ...dsh_app.test, named 舒布, own data)
 #   --run                            preview track that installs next to DSH Go and updates
 #                                    only from its own feed (package ...dsh_app.run, named DSH Run)
 #   --no-star                        release without the star prompt
