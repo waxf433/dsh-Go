@@ -105,6 +105,14 @@ jobs:
             "platform-tools" "platforms;android-$compile" "build-tools;$compile.0.0" \
             "ndk;$ndk" "cmake;3.22.1" >/dev/null
           "$sdkmanager" --sdk_root="$sdk_root" --list_installed | sed -n '1,50p' || true
+          ndk_path="$sdk_root/ndk/$ndk"
+          [ -f "$ndk_path/source.properties" ] || { echo "NDK not installed at $ndk_path" >&2; exit 1; }
+          # The runner image may export ANDROID_NDK_HOME for another version;
+          # tawcroot's build prefers that variable. Pin it to the version
+          # Flutter and this project require.
+          echo "ANDROID_NDK_HOME=$ndk_path" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_ROOT=$ndk_path" >> "$GITHUB_ENV"
+          echo "Using ANDROID_NDK_HOME=$ndk_path"
 
       - name: Precache Flutter's Android artifacts
         run: flutter precache --android
