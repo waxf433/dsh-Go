@@ -25,6 +25,7 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'remote_speech_settings.dart';
 import 'settings_widgets.dart';
+import 'wake_word_settings_page.dart';
 
 String voiceModeLabel(L10n l10n, VoiceMode mode) => switch (mode) {
   VoiceMode.auto => l10n.voiceModeAuto,
@@ -151,6 +152,21 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
     return AppPage.list(
       title: l10n.voiceSettingsTitle,
       children: [
+        SettingsSection(
+          title: '离线唤醒词',
+          footer: const Text('内置只保留「舒布」，可添加最多 5 个中文自定义词。离开舒布后生效。'),
+          children: [
+            SettingsTile(
+              key: const ValueKey('voice-wake-words'),
+              icon: AppIcons.voice,
+              title: '唤醒词',
+              subtitle: '舒布 · 自定义',
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const WakeWordSettingsPage()),
+              ),
+            ),
+          ],
+        ),
         SettingsSection(
           title: l10n.speechReadSection,
           footer: Text(l10n.speechReadFooter),

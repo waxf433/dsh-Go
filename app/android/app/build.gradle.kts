@@ -251,6 +251,8 @@ dependencies {
     implementation("com.microsoft.onnxruntime:onnxruntime-android:1.27.0")
     // 舒布离线唤醒的 Java KWS API; matches the sherpa-onnx 1.13.4 JNI/native libs above.
     implementation(files("libs/sherpa-onnx-jni-api-1.13.4.jar"))
+    // 舒布自定义唤醒词: 中文拼音 -> KWS pinyin token。BSD-style; bundled jar.
+    implementation(files("libs/pinyin4j-2.5.1.jar"))
     testImplementation("com.microsoft.onnxruntime:onnxruntime:1.27.0")
     // Bundled Chinese OCR. SDK statistics disclosed separately; initialization is opt-in per use.
     implementation("com.google.mlkit:text-recognition-chinese:16.0.1")
