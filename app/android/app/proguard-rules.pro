@@ -20,6 +20,10 @@
 # Without these, an inference error aborts the process instead of throwing OrtException.
 -keep class ai.onnxruntime.** { *; }
 
+# 舒布离线唤醒 calls the sherpa-onnx Java/JNI API; its JNI entry points are named
+# after the classes and native methods. Do not rename or strip them in release builds.
+-keep class com.k2fsa.sherpa.onnx.** { *; }
+
 # Bouncy Castle is only called directly (the ADB certificate in phone.background,
 # libadb's pairing cipher) and no BC provider is registered, so R8 keeps what those
 # reach. libadb-android looks Conscrypt up by name for TLS and pairing key export.

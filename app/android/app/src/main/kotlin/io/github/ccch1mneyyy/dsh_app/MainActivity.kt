@@ -32,6 +32,7 @@ import io.github.ccch1mneyyy.dsh_app.remote.RemoteBackgroundService
 import io.github.ccch1mneyyy.dsh_app.runtime.AndroidBackgroundProtection
 import io.github.ccch1mneyyy.dsh_app.runtime.LaunchStart
 import io.github.ccch1mneyyy.dsh_app.text.CachedTextActions
+import io.github.ccch1mneyyy.dsh_app.wake.WakeWordService
 import java.lang.ref.WeakReference
 import java.util.TimeZone
 
@@ -102,12 +103,24 @@ class MainActivity : FlutterActivity() {
     override fun onStart() {
         startedCount++
         super.onStart()
+        // 舒布离线唤醒: pause while the app's own microphone UI can be in use,
+        // and start our KWS foreground service once RECORD_AUDIO is available.
+        WakeWordService.setAppActive(true)
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+            try {
+                startForegroundService(Intent(this, WakeWordService::class.java))
+            } catch (_: Exception) {
+                // Some OEMs still reject a background FGS start from a lifecycle edge;
+                // the KernelSU module starts the service again after boot.
+            }
+        }
         RemoteBackgroundService.onHostStarted(applicationContext)
         AndroidBackgroundProtection.get(this).setAppVisible(true)
     }
 
     override fun onStop() {
         startedCount = (startedCount - 1).coerceAtLeast(0)
+        WakeWordService.setAppActive(false)
         RemoteBackgroundService.onHostStopped()
         AndroidBackgroundProtection.get(this).setAppVisible(false)
         super.onStop()

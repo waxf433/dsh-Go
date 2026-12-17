@@ -348,6 +348,12 @@
             android:exported="false"
             android:foregroundServiceType="microphone" />
 
+        <!-- 舒布离线唤醒: always-on KWS while DSH Go is not in front. -->
+        <service
+            android:name=".wake.WakeWordService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+
         <!-- 手机操控: reads and drives the main screen, owns the status bar / confirm overlay (phone/a11y). -->
         <service
             android:name=".phone.a11y.PhoneA11yService"

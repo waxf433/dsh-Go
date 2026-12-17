@@ -249,6 +249,8 @@ dependencies {
     // MIT. 1.27.0 exactly: sherpa-onnx 1.13.4 (pubspec.yaml) links ORT 1.27.0's symbols.
     // 1.23.2 crashed on Snapdragon 8 Elite with Android 16 (SME, onnxruntime#27884).
     implementation("com.microsoft.onnxruntime:onnxruntime-android:1.27.0")
+    // 舒布离线唤醒的 Java KWS API; matches the sherpa-onnx 1.13.4 JNI/native libs above.
+    implementation(files("libs/sherpa-onnx-jni-api-1.13.4.jar"))
     testImplementation("com.microsoft.onnxruntime:onnxruntime:1.27.0")
     // Bundled Chinese OCR. SDK statistics disclosed separately; initialization is opt-in per use.
     implementation("com.google.mlkit:text-recognition-chinese:16.0.1")
