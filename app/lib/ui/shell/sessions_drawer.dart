@@ -300,7 +300,6 @@ class SessionsDrawer extends ConsumerWidget {
                       child: ExcludeSemantics(
                         excluding: selecting,
                         child: IdentityBar(
-                          onHost: () => showHostSheet(context, onManage: () => onOpen(DrawerDestination.remote)),
                           onLocalDetails: () => onOpen(DrawerDestination.engine),
                           onFeatures: () => onOpen(DrawerDestination.features),
                           onSettings: () => onOpen(DrawerDestination.settings),
@@ -1045,14 +1044,11 @@ class _RemoteEmptyState extends ConsumerWidget {
 class IdentityBar extends ConsumerWidget {
   const IdentityBar({
     super.key,
-    required this.onHost,
     required this.onFeatures,
     required this.onSettings,
     this.onSettingsHold,
     this.onLocalDetails,
   });
-
-  final VoidCallback onHost;
 
   /// Local hosts have engine details, not a remote network path.
   final VoidCallback? onLocalDetails;
@@ -1108,64 +1104,47 @@ class IdentityBar extends ConsumerWidget {
                 ),
                 Expanded(
                   child: Semantics(
-                    button: true,
                     label: l10n.shellCurrentHostLabel(name, statusLabel),
-                    onTap: onHost,
                     excludeSemantics: true,
-                    child: InkWell(
+                    child: Padding(
                       key: const ValueKey('identity-host-switcher'),
-                      onTap: onHost,
-                      customBorder: Squircle.border(AppShape.md),
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(minHeight: IdentityBar.keySize),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 8),
-                          child: Row(
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.titleSmall,
+                          ),
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
                             children: [
+                              StatusDot(tone: view.tone, size: 6),
+                              const SizedBox(width: 6),
                               Flexible(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Text(
-                                      name,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: theme.textTheme.titleSmall,
+                                child: AnimatedSwitcher(
+                                  duration: AppMotion.of(context, AppMotion.quick),
+                                  layoutBuilder: (current, previous) => Stack(
+                                    alignment: Alignment.centerLeft,
+                                    children: [...previous, ?current],
+                                  ),
+                                  child: Text(
+                                    statusLabel,
+                                    key: ValueKey(statusLabel),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: AppType.tabular(
+                                      theme.textTheme.bodySmall!.copyWith(color: colors.textTertiary),
                                     ),
-                                    Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        StatusDot(tone: view.tone, size: 6),
-                                        const SizedBox(width: 6),
-                                        Flexible(
-                                          child: AnimatedSwitcher(
-                                            duration: AppMotion.of(context, AppMotion.quick),
-                                            layoutBuilder: (current, previous) => Stack(
-                                              alignment: Alignment.centerLeft,
-                                              children: [...previous, ?current],
-                                            ),
-                                            child: Text(
-                                              statusLabel,
-                                              key: ValueKey(statusLabel),
-                                              maxLines: 1,
-                                              overflow: TextOverflow.ellipsis,
-                                              style: AppType.tabular(
-                                                theme.textTheme.bodySmall!.copyWith(color: colors.textTertiary),
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
+                                  ),
                                 ),
                               ),
-                              const SizedBox(width: 4),
-                              Icon(AppIcons.dropdown, size: 18, color: colors.textTertiary),
                             ],
                           ),
-                        ),
+                        ],
                       ),
                     ),
                   ),

@@ -36,7 +36,6 @@ class AdaptiveRail extends ConsumerWidget {
     required this.onMenu,
     required this.menuTooltip,
     required this.onSearch,
-    required this.onHost,
     required this.onWeb,
     required this.onSettings,
   });
@@ -44,7 +43,6 @@ class AdaptiveRail extends ConsumerWidget {
   final VoidCallback onMenu;
   final String menuTooltip;
   final VoidCallback onSearch;
-  final VoidCallback onHost;
   final VoidCallback onWeb;
   final VoidCallback onSettings;
 
@@ -59,9 +57,6 @@ class AdaptiveRail extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final host = ref.watch(activeHostProvider);
-    final name = ref.watch(hostNameProvider(host)) ?? (host.isLocal ? l10n.commonThisPhone : l10n.commonRemoteHost);
-    final status = watchHostStatus(ref, host, showRelayPath: true);
     const gap = SizedBox(height: AdaptiveMetrics.gap);
     return Padding(
       padding: EdgeInsets.fromLTRB(
@@ -101,14 +96,6 @@ class AdaptiveRail extends ConsumerWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  GlassIconButton(
-                    key: const ValueKey('rail-host'),
-                    icon: hostKindIcon(host.kind),
-                    tooltip: '$name · ${status.label}',
-                    onPressed: onHost,
-                    badge: StatusDot(tone: status.tone, size: 7),
-                  ),
-                  gap,
                   GlassIconButton(
                     key: const ValueKey('rail-web'),
                     icon: AppIcons.webApp,

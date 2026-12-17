@@ -460,6 +460,33 @@ String get pluginFeatureSection => appL10n.catalogPlugins;
 /// What 精简模式's 社区 takes out of 全部功能.
 const _communityItems = {'forum', 'community'};
 
+// 舒布 keeps the assistant and its pet tools; plugin, social and remote-host
+// entry points were never wanted. Data and engine capabilities stay in place.
+const _shubuHiddenItems = {
+  'plugins',
+  'cordis',
+  'hive',
+  'agent-team',
+  'cot-translation',
+  'voice-input',
+  'forum',
+  'community',
+  'ds-bot',
+  'share-profile',
+  'remote',
+};
+
+List<FeatureSection> _withoutShubuHidden(List<FeatureSection> sections) {
+  final out = <FeatureSection>[];
+  for (final section in sections) {
+    final kept = [for (final item in section.items) if (!_shubuHiddenItems.contains(item.id)) item];
+    if (kept.isNotEmpty) {
+      out.add(FeatureSection.localized(section.titleIn, kept, note: section.note, id: section.id));
+    }
+  }
+  return out;
+}
+
 /// [sections] without the forum and the groups.
 List<FeatureSection> _withoutCommunity(List<FeatureSection> sections) => [
   for (final section in sections)
@@ -483,7 +510,8 @@ List<FeatureSection> _withoutCommunity(List<FeatureSection> sections) => [
 final featureSectionsProvider = Provider.autoDispose<List<FeatureSection>>((ref) {
   final base = ref.watch(androidSystemFeaturesProvider) ? featureSections : _sectionsWithoutAndroid;
   final community = ref.watch(slimModeProvider.select((s) => s.shows(SlimFeature.community)));
-  final sections = community ? base : _withoutCommunity(base);
+  final withoutShubu = _withoutShubuHidden(base);
+  final sections = community ? withoutShubu : _withoutCommunity(withoutShubu);
   final plan = ref.watch(seatPlanProvider(const SeatRequest(slot: Slots.main, placement: SeatPlacement.page)));
   final items = plan.visible;
   if (items.isEmpty) return sections;

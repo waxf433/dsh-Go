@@ -44,7 +44,16 @@ class SlimModeState {
 
   bool get on => hidden.isNotEmpty;
 
-  bool shows(SlimFeature feature) => !hidden.contains(feature);
+  // 舒布 does not carry the companion room, tavern, whale island or community.
+  // They stay off, independent of the per-install slim preference.
+  static const shubuRemoved = {
+    SlimFeature.companion,
+    SlimFeature.tavern,
+    SlimFeature.whaleIsland,
+    SlimFeature.community,
+  };
+
+  bool shows(SlimFeature feature) => !shubuRemoved.contains(feature) && !hidden.contains(feature);
 
   /// 工作 always; 伙伴 and 酒馆 while they show.
   bool showsMode(AppMode mode) => switch (mode) {
