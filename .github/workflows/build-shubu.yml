@@ -28,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          fetch-depth: 0
+          fetch-depth: 1
 
       - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
         with:
@@ -48,6 +48,18 @@ jobs:
       - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
         with:
           gradle-version: ${{ env.GRADLE_VERSION }}
+
+      # Android generates a fresh debug key on each clean hosted runner. Without
+      # carrying one forward, tomorrow's APK could not install over today's and
+      # would require an uninstall (erasing chats and settings). Keep one in the
+      # Actions cache; the first run generates and saves it.
+      - name: Restore the stable debug signing key
+        id: debug-key-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.android/debug.keystore
+          key: shubu-debug-keystore-v1
+          restore-keys: shubu-debug-keystore-v1
 
       - name: Accept Android licenses and show the toolchain
         run: |
@@ -96,6 +108,14 @@ jobs:
           sha256sum shubu-side-arm64.apk > SHA256SUMS
           cat SHA256SUMS
           echo "apk=shubu-side-arm64.apk" >> "$GITHUB_OUTPUT"
+
+      - name: Save the stable debug signing key
+        if: always() && steps.debug-key-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.android/debug.keystore
+          key: shubu-debug-keystore-v1
+        continue-on-error: true
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
