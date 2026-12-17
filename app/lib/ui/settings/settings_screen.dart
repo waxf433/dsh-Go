@@ -235,13 +235,6 @@ class SettingsScreen extends ConsumerWidget {
                 value: StatusChip(tone: engine.tone, label: engine.label),
                 onTap: () => _push(context, const EngineScreen()),
               ),
-            SettingsTile(
-              icon: AppIcons.configure,
-              tint: SettingsHues.hosts,
-              spot: SettingsIndex.entry(SettingsPageId.engineParams),
-              value: Text(hostName),
-              onTap: () => _push(context, const EngineSettingsHubPage()),
-            ),
           ],
         ),
         Padding(
