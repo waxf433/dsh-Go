@@ -27,6 +27,9 @@ import com.k2fsa.sherpa.onnx.OnlineModelConfig;
 import com.k2fsa.sherpa.onnx.OnlineStream;
 import com.k2fsa.sherpa.onnx.OnlineTransducerModelConfig;
 
+import io.github.ccch1mneyyy.dsh_app.voice.VoiceCaptionOverlay;
+import io.github.ccch1mneyyy.dsh_app.voice.VoiceWakePlugin;
+
 import net.sourceforge.pinyin4j.PinyinHelper;
 import net.sourceforge.pinyin4j.format.HanyuPinyinCaseType;
 import net.sourceforge.pinyin4j.format.HanyuPinyinOutputFormat;
@@ -54,18 +57,15 @@ import java.util.Set;
  * app's settings and converted from Chinese pinyin to the model's tokens.
  *
  * While the DSH Go activity is on screen the microphone belongs to that app, so this
- * service is paused by MainActivity. When the user leaves the app, it resumes and opens
- * DSH Go's own voice-input entry on the next hit.
+ * service is paused by MainActivity. When the user leaves the app, it resumes and starts
+ * DSH Go's headless voice assistant on the next hit.
  */
 public class WakeWordService extends Service {
     private static final String TAG = "ShubuWake";
     private static final int ID = 7301;
     private static final int SAMPLE_RATE = 16000;
     private static final String CHANNEL_ID = "shubu_wake";
-    private static final String VOICE_ACTION =
-            "io.github.ccch1mneyyy.dsh_app.action.VOICE_INPUT";
-    private static final String ENTRY_ACTIVITY =
-            "io.github.ccch1mneyyy.dsh_app.shortcuts.EntryActivity";
+    private static final long VOICE_START_TIMEOUT_MS = 60000L;
     private static final String PREFS_NAME = "FlutterSharedPreferences";
     private static final String CUSTOM_KEY = "flutter.shubu_wake_words";
     private static final String[] INITIALS = {
@@ -79,6 +79,13 @@ public class WakeWordService extends Service {
     private static volatile WakeWordService instance;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
+    private final Runnable wakeStartFallback = () -> {
+        if (!VoiceWakePlugin.isActive() || VoiceWakePlugin.isStarted()) return;
+        log("voice did not start in time; resuming wake word");
+        VoiceWakePlugin.cancelPending();
+        VoiceCaptionOverlay.hide(this);
+        resumeNow();
+    };
     private final Object lock = new Object();
     private volatile boolean paused;
     private volatile boolean stopped;
@@ -129,6 +136,13 @@ public class WakeWordService extends Service {
         synchronized (lock) {
             lock.notifyAll();
         }
+    }
+
+    /** The headless voice session ended (or gave up); listen for the wake word again. */
+    public static void resumeAfterVoice() {
+        final WakeWordService s = instance;
+        if (s == null) return;
+        s.handler.post(s::resumeNow);
     }
 
     @Override
@@ -351,19 +365,14 @@ public class WakeWordService extends Service {
 
     private void onWakeDetected() {
         pauseNow();
-        log("wake word detected; opening DSH Go voice input");
+        log("wake word detected; starting headless voice");
+        handler.removeCallbacks(wakeStartFallback);
         try {
-            Intent i = new Intent();
-            i.setClassName(getPackageName(), ENTRY_ACTIVITY);
-            i.setAction(VOICE_ACTION);
-            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            startActivity(i);
+            VoiceWakePlugin.wake(this);
         } catch (Throwable t) {
-            log("start voice failed: " + t);
+            log("wake failed: " + t);
         }
-        handler.postDelayed(() -> {
-            if (!appActive) resumeNow();
-        }, 20000);
+        handler.postDelayed(wakeStartFallback, VOICE_START_TIMEOUT_MS);
     }
 
     private static final class AndroidRec {
@@ -569,6 +578,7 @@ public class WakeWordService extends Service {
     public void onDestroy() {
         stopped = true;
         paused = false;
+        handler.removeCallbacks(wakeStartFallback);
         synchronized (lock) {
             lock.notifyAll();
         }

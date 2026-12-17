@@ -13,6 +13,7 @@ import 'companion/companion_state.dart' show companionPhoneSessionsBridgeProvide
 import 'state/phone_operator_state.dart' show phoneOperatorBridgeProvider;
 import 'pets/pet_overlay_bridge.dart' show petOverlayBridgeProvider;
 import 'pets/pet_sheets.dart';
+import 'pet_voice/pet_voice.dart' show petVoiceOwnerProvider;
 import 'l10n/l10n.dart';
 import 'performance/performance_state.dart';
 import 'performance/refresh_rate.dart';
@@ -229,6 +230,7 @@ class _DshAppState extends ConsumerState<DshApp> with WidgetsBindingObserver {
     if (widget.home == null) ref.watch(remoteBackgroundProvider);
     // Only Android's native phone control knows her sessions.
     if (Platform.isAndroid) {
+      ref.watch(petVoiceOwnerProvider);
       ref.watch(companionPhoneSessionsBridgeProvider);
       ref.watch(phoneOperatorBridgeProvider);
     }

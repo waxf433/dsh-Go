@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../companion/companion_voice_source.dart';
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
+import '../../pet_voice/pet_voice.dart';
 import '../../speech/speech_audio.dart';
 import '../../speech/speech_settings.dart';
 import '../../state/android_features.dart';
@@ -164,6 +165,20 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(builder: (_) => const WakeWordSettingsPage()),
               ),
+            ),
+          ],
+        ),
+        SettingsSection(
+          title: '悬浮语音',
+          footer: const Text('唤醒后由手机悬浮字幕显示对话，不打开 App。关闭声音后仍会显示字幕并自动发送。'),
+          children: [
+            SettingsSwitchTile(
+              key: const ValueKey('shubu-voice-sound'),
+              icon: AppIcons.readAloud,
+              title: '悬浮语音回复播放声音',
+              subtitle: '关闭后只显示字幕，不朗读回复',
+              value: ref.watch(petVoiceSoundProvider),
+              onChanged: (on) => unawaited(ref.read(petVoiceSoundProvider.notifier).set(on)),
             ),
           ],
         ),
