@@ -36,6 +36,19 @@ object VoiceCaptionOverlay {
     private var statusView: TextView? = null
     private var userView: TextView? = null
     private var assistantView: TextView? = null
+    private val follow = object : Runnable {
+        override fun run() {
+            val root = overlayView ?: return
+            val card = cardView ?: return
+            val manager = windowManager ?: return
+            try {
+                manager.updateViewLayout(root, place(root.context, root, card))
+                main.postDelayed(this, 700L)
+            } catch (e: Exception) {
+                Log.w(TAG, "caption follow failed", e)
+            }
+        }
+    }
 
     @JvmStatic
     fun show(context: Context, status: String) {
@@ -116,6 +129,8 @@ object VoiceCaptionOverlay {
             } else {
                 manager.addView(bubble, params)
             }
+            main.removeCallbacks(follow)
+            main.postDelayed(follow, 700L)
         } catch (e: Exception) {
             Log.w(TAG, "caption window failed", e)
             hideOnMain()
@@ -182,6 +197,7 @@ object VoiceCaptionOverlay {
     private fun hideOnMain() {
         val view = overlayView
         val manager = windowManager
+        main.removeCallbacks(follow)
         overlayView = null
         cardView = null
         windowManager = null
