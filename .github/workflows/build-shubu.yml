@@ -14,6 +14,9 @@ permissions:
   contents: write
 
 env:
+  # Same resource limits the official release runner uses. The VFS watcher can
+  # throw "Already watching path" during a Flutter release packaging and abort it.
+  GRADLE_OPTS: "-Xmx2560m -XX:MaxMetaspaceSize=768m -XX:ReservedCodeCacheSize=256m -Dorg.gradle.daemon=false -Dorg.gradle.vfs.watch=false -Dorg.gradle.workers.max=2"
   FLUTTER_VERSION: 3.47.7
   NODE_VERSION: 24.22.3
   GRADLE_VERSION: 9.3.1
@@ -146,10 +149,14 @@ jobs:
           if [ -f build.log ]; then
             python3 - <<'PY'
           from pathlib import Path
-          lines = Path('build.log').read_text(errors='replace').splitlines()[-80:]
-          msg = '\n'.join(lines)[-60000:]
-          msg = msg.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
-          print('::error::' + msg)
+          import subprocess
+          lines = Path('build.log').read_text(errors='replace').splitlines()
+          def esc(s):
+              return s.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+          tail = '\n'.join(lines[-40:])[-3200:]
+          print('::error::' + esc('build.log tail:\n' + tail))
+          info = subprocess.run(['bash', '-c', 'df -h /; free -m'], capture_output=True, text=True).stdout
+          print('::error::' + esc('runner resources:\n' + info))
           PY
           fi
 
