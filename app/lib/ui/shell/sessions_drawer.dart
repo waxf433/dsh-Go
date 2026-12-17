@@ -301,7 +301,6 @@ class SessionsDrawer extends ConsumerWidget {
                         excluding: selecting,
                         child: IdentityBar(
                           onLocalDetails: () => onOpen(DrawerDestination.engine),
-                          onFeatures: () => onOpen(DrawerDestination.features),
                           onSettings: () => onOpen(DrawerDestination.settings),
                           onSettingsHold: () => onOpen(DrawerDestination.settingsSearch),
                         ),
@@ -1044,7 +1043,6 @@ class _RemoteEmptyState extends ConsumerWidget {
 class IdentityBar extends ConsumerWidget {
   const IdentityBar({
     super.key,
-    required this.onFeatures,
     required this.onSettings,
     this.onSettingsHold,
     this.onLocalDetails,
@@ -1053,9 +1051,6 @@ class IdentityBar extends ConsumerWidget {
   /// Local hosts have engine details, not a remote network path.
   final VoidCallback? onLocalDetails;
 
-  /// 全部功能: what there is to do now. (网页版 is in 全部功能, in 设置 ›
-  /// 界面 and in 模式.)
-  final VoidCallback onFeatures;
   final VoidCallback onSettings;
 
   /// ⚙ held down: straight to settings search.
@@ -1152,8 +1147,6 @@ class IdentityBar extends ConsumerWidget {
               ],
             ),
           ),
-          const SizedBox(width: 8),
-          _RoundButton(icon: AppIcons.allFeatures, tooltip: l10n.hubSettingsAllFeatures, onTap: onFeatures),
           const SizedBox(width: 8),
           _RoundButton(
             icon: AppIcons.settings,

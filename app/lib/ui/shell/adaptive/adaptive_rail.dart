@@ -36,14 +36,12 @@ class AdaptiveRail extends ConsumerWidget {
     required this.onMenu,
     required this.menuTooltip,
     required this.onSearch,
-    required this.onWeb,
     required this.onSettings,
   });
 
   final VoidCallback onMenu;
   final String menuTooltip;
   final VoidCallback onSearch;
-  final VoidCallback onWeb;
   final VoidCallback onSettings;
 
   /// Top of the first key: centred on the chat header's bar.
@@ -96,13 +94,6 @@ class AdaptiveRail extends ConsumerWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  GlassIconButton(
-                    key: const ValueKey('rail-web'),
-                    icon: AppIcons.webApp,
-                    tooltip: l10n.commonWeb,
-                    onPressed: onWeb,
-                  ),
-                  gap,
                   GlassIconButton(
                     key: const ValueKey('rail-settings'),
                     icon: AppIcons.settings,
