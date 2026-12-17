@@ -1,0 +1,122 @@
+# Build an independent, side-by-side DSH Go package for 舒布.
+# It uses its own package id/data, debug signing, and no licensed companion pack,
+# so the official DSH Go installation and its data stay untouched.
+name: Build Shubu side APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - shubu
+      - shubu-*
+
+permissions:
+  contents: write
+
+env:
+  FLUTTER_VERSION: 3.47.7
+  NODE_VERSION: 24.22.3
+  GRADLE_VERSION: 9.3.1
+  TZ: Asia/Shanghai
+  DSH_MAVEN_MIRRORS: 0
+
+jobs:
+  build:
+    name: Build independent arm64 APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          gradle-version: ${{ env.GRADLE_VERSION }}
+
+      - name: Accept Android licenses and show the toolchain
+        run: |
+          set -euo pipefail
+          yes | flutter doctor --android-licenses >/dev/null || true
+          flutter --version
+          flutter doctor -v || true
+
+      - name: Install Flutter's Android SDK components
+        run: |
+          set -euo pipefail
+          sdkmanager=$(command -v sdkmanager || true)
+          if [ -z "$sdkmanager" ]; then
+            sdkmanager=$(find "${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}" \
+              -path '*/cmdline-tools/*/bin/sdkmanager' -type f 2>/dev/null | head -n1 || true)
+          fi
+          [ -n "$sdkmanager" ] || { echo "sdkmanager not found" >&2; exit 1; }
+          ext=$(find "$FLUTTER_ROOT/packages/flutter_tools/gradle/src/main" \
+            -name 'FlutterExtension.*' -print -quit 2>/dev/null || true)
+          ndk=""
+          compile=""
+          if [ -n "$ext" ]; then
+            ndk=$(grep -oE 'ndkVersion[^"]*"[0-9.]+"' "$ext" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n1 || true)
+            compile=$(grep -oE 'compileSdkVersion[^0-9]*[0-9]+' "$ext" | grep -oE '[0-9]+$' | head -n1 || true)
+          fi
+          echo "NDK=${ndk:-auto} compileSdk=${compile:-auto}"
+          if [ -n "$ndk" ]; then yes | "$sdkmanager" "ndk;$ndk" >/dev/null || true; fi
+          if [ -n "$compile" ]; then
+            yes | "$sdkmanager" "platforms;android-$compile" "build-tools;$compile.0.0" >/dev/null || true
+          fi
+          "$sdkmanager" "cmake;3.22.1" >/dev/null || true
+          "$sdkmanager" --list_installed | head -40 || true
+
+      - name: Build the arm64 DSH runtime
+        run: bash runtime/build-runtime.sh arm64-v8a
+
+      - name: Build the independent side APK
+        run: bash tooling/build-apk.sh --side --no-companion --no-star -f arm64
+
+      - name: Compute checksums
+        id: assets
+        run: |
+          set -euo pipefail
+          apk=app/build/app/outputs/flutter-apk/app-arm64-release.apk
+          cp "$apk" shubu-side-arm64.apk
+          sha256sum shubu-side-arm64.apk > SHA256SUMS
+          cat SHA256SUMS
+          echo "apk=shubu-side-arm64.apk" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: shubu-side-apk
+          path: |
+            shubu-side-arm64.apk
+            SHA256SUMS
+          retention-days: 14
+
+      # The APK is about 280 MB (over Git's 100 MB file limit), so publish it as
+      # a release asset instead of committing it into a branch.
+      - name: Publish / refresh the build release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          name="shubu-build"
+          if gh release view "$name" >/dev/null 2>&1; then
+            gh release upload "$name" shubu-side-arm64.apk SHA256SUMS --clobber
+          else
+            gh release create "$name" shubu-side-arm64.apk SHA256SUMS \
+              --title "舒布独立构建 (DSH Go side)" \
+              --notes "Independent side build from ${GITHUB_SHA}. No licensed companion pack."
+          fi
