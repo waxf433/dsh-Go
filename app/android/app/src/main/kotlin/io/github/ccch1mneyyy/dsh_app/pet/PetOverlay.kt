@@ -25,6 +25,7 @@ import android.content.res.Configuration
 import android.content.res.Resources
 import android.graphics.Bitmap
 import android.graphics.PixelFormat
+import android.graphics.Rect
 import android.hardware.display.DisplayManager
 import android.media.AudioManager
 import android.net.Uri
@@ -571,6 +572,19 @@ internal object PetOverlay {
             "companionFallback" to companionRecovery.fallback,
             "companionProblem" to companionProblem,
         )
+    }
+
+    /**
+     * Screen bounds of the floating pet, for overlays that should hang beside her.
+     * Null before the pet window exists or after it is hidden. Main thread only.
+     */
+    fun captionBounds(): Rect? {
+        if (!initialized) return null
+        val v = petView ?: return null
+        if (!v.isAttachedToWindow || v.width <= 0 || v.height <= 0) return null
+        val at = IntArray(2)
+        v.getLocationOnScreen(at)
+        return Rect(at[0], at[1], at[0] + v.width, at[1] + v.height)
     }
 
     /** 「今天不再显示」: hidden until local midnight. */
