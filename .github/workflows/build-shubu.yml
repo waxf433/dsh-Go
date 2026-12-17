@@ -30,6 +30,14 @@ jobs:
         with:
           fetch-depth: 1
 
+      - name: Free unused runner disk space
+        run: |
+          set -euo pipefail
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/share/swift \
+            /usr/local/lib/android/sdk/emulator /usr/local/lib/android/sdk/system-images
+          sudo apt-get clean
+          df -h /
+
       - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
         with:
           distribution: temurin
@@ -71,9 +79,10 @@ jobs:
       - name: Install Flutter's Android SDK components
         run: |
           set -euo pipefail
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           sdkmanager=$(command -v sdkmanager || true)
           if [ -z "$sdkmanager" ]; then
-            sdkmanager=$(find "${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}" \
+            sdkmanager=$(find "$sdk_root" \
               -path '*/cmdline-tools/*/bin/sdkmanager' -type f 2>/dev/null | head -n1 || true)
           fi
           [ -n "$sdkmanager" ] || { echo "sdkmanager not found" >&2; exit 1; }
@@ -85,13 +94,17 @@ jobs:
             ndk=$(grep -oE 'ndkVersion[^"]*"[0-9.]+"' "$ext" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n1 || true)
             compile=$(grep -oE 'compileSdkVersion[^0-9]*[0-9]+' "$ext" | grep -oE '[0-9]+$' | head -n1 || true)
           fi
-          echo "NDK=${ndk:-auto} compileSdk=${compile:-auto}"
-          if [ -n "$ndk" ]; then yes | "$sdkmanager" "ndk;$ndk" >/dev/null || true; fi
-          if [ -n "$compile" ]; then
-            yes | "$sdkmanager" "platforms;android-$compile" "build-tools;$compile.0.0" >/dev/null || true
-          fi
-          "$sdkmanager" "cmake;3.22.1" >/dev/null || true
-          "$sdkmanager" --list_installed | head -40 || true
+          # Flutter 3.47.7 defaults, used if the SDK was laid out differently.
+          [ -n "$ndk" ] || ndk="28.2.13676358"
+          [ -n "$compile" ] || compile="36"
+          echo "sdk_root=$sdk_root NDK=$ndk compileSdk=$compile"
+          yes | "$sdkmanager" --sdk_root="$sdk_root" \
+            "platform-tools" "platforms;android-$compile" "build-tools;$compile.0.0" \
+            "ndk;$ndk" "cmake;3.22.1" >/dev/null
+          "$sdkmanager" --sdk_root="$sdk_root" --list_installed | head -50
+
+      - name: Precache Flutter's Android artifacts
+        run: flutter precache --android
 
       - name: Build the arm64 DSH runtime
         run: |
@@ -119,6 +132,15 @@ jobs:
               fi
             done
           } >> "$GITHUB_STEP_SUMMARY"
+          if [ -f build.log ]; then
+            python3 - <<'PY'
+          from pathlib import Path
+          lines = Path('build.log').read_text(errors='replace').splitlines()[-80:]
+          msg = '\n'.join(lines)[-60000:]
+          msg = msg.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+          print('::error::' + msg)
+          PY
+          fi
 
       - name: Compute checksums
         id: assets
