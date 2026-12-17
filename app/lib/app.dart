@@ -244,7 +244,10 @@ class _DshAppState extends ConsumerState<DshApp> with WidgetsBindingObserver {
       ref.listen(visitDaysProvider, (_, _) {});
       ref.listen(talkDaysProvider, (_, _) {});
     }
-    if (ref.watch(companionResidencyProvider.select((s) => s.enabled))) {
+    // 桌宠悬浮 in the headless wake-word voice session has no home shell to
+    // mount the bridge, so keep it alive on Android even when the companion
+    // room's residency is off. The native pet settings still decide visibility.
+    if (Platform.isAndroid || ref.watch(companionResidencyProvider.select((s) => s.enabled))) {
       ref.watch(petOverlayBridgeProvider);
     }
     // 刷新率设置改动时告诉原生;setMode 对同一个值不做任何事。
