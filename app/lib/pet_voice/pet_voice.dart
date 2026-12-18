@@ -20,6 +20,7 @@ import '../speech/speech_out.dart';
 import '../speech/speech_settings.dart' show callSettingsProvider, speechVoiceSettingsProvider;
 import '../speech/voice_cloud.dart' show callRecognizerProvider;
 import '../state/app_notes.dart' show appNote;
+import '../state/chat_state.dart' show chatProvider;
 import '../state/connection_state.dart' show activeConnectionProvider;
 import '../state/sessions_state.dart' show currentSessionProvider, sessionsProvider;
 import '../state/voice_state.dart' show voiceBridgeProvider;
@@ -244,8 +245,10 @@ class PetVoiceOwner {
     }
   }
 
-  /// The conversation shown in the chat, if it is idle. Saving the list is
-  /// only needed when it has not been read yet.
+  /// The conversation shown in the chat, if it is idle. A conversation with a
+  /// running turn or queued messages is skipped so wake-word speech is sent
+  /// immediately into a fresh conversation instead of waiting in that queue.
+  /// Saving the list is only needed when it has not been read yet.
   Future<String?> _idleSelected(int generation) async {
     final current = _ref.read(currentSessionProvider);
     if (current == null) return null;
@@ -259,9 +262,17 @@ class PetVoiceOwner {
     }
     if (_closed || generation != _generation) return null;
     if (_ref.read(currentSessionProvider) != current) return null;
-    if (sessions == null) return current;
+    if (sessions == null) {
+      final chat = _ref.read(chatProvider(current));
+      if (chat.running || chat.pending.any((p) => p.queued && !p.isAutomatic)) return null;
+      return current;
+    }
     for (final session in sessions) {
-      if (session.sessionId == current) return session.running ? null : current;
+      if (session.sessionId != current) continue;
+      if (session.running) return null;
+      final chat = _ref.read(chatProvider(current));
+      if (chat.running || chat.pending.any((p) => p.queued && !p.isAutomatic)) return null;
+      return current;
     }
     return null;
   }
