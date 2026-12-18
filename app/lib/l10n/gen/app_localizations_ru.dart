@@ -21,10 +21,10 @@ class L10nRu extends L10n {
 
   @override
   String get a11yRestoreNotice =>
-      'После включения специальные возможности будут включаться обратно, если отключить их в системных настройках. Чтобы остановить управление телефоном, выключите его в DSH Go.';
+      'После включения специальные возможности будут включаться обратно, если отключить их в системных настройках. Чтобы остановить управление телефоном, выключите его в Shubu.';
 
   @override
-  String get a11yRestoreForceStop => 'После принудительной остановки откройте DSH Go снова, чтобы восстановить службу.';
+  String get a11yRestoreForceStop => 'После принудительной остановки откройте Shubu снова, чтобы восстановить службу.';
 
   @override
   String get a11yRestoreGrant => 'Выдать разрешение и включить';
@@ -60,7 +60,7 @@ class L10nRu extends L10n {
   String get a11yRestoreCopied => 'Команда скопирована';
 
   @override
-  String get accessPickTitle => 'С чем вам помочь в DSH Go?';
+  String get accessPickTitle => 'С чем вам помочь в Shubu?';
 
   @override
   String get accessPickMessage => 'Выберите нужное, затем включите по очереди';
@@ -183,7 +183,7 @@ class L10nRu extends L10n {
   String get accessAutostartTitle => 'Разрешить автозапуск';
 
   @override
-  String get accessAutostartWhy => 'Позволит DSH Go восстановиться, если система его выгрузит';
+  String get accessAutostartWhy => 'Позволит Shubu восстановиться, если система его выгрузит';
 
   @override
   String accessVivoAutostartPath(String app) {
@@ -205,7 +205,7 @@ class L10nRu extends L10n {
   String get accessPopupTitle => 'Разрешить всплывающие окна в фоне';
 
   @override
-  String get accessPopupWhy => 'Вернёт вас в DSH Go после завершения управления телефоном';
+  String get accessPopupWhy => 'Вернёт вас в Shubu после завершения управления телефоном';
 
   @override
   String accessVivoPopupPath(String app) {
@@ -231,7 +231,7 @@ class L10nRu extends L10n {
 
   @override
   String get accessRestrictedTap =>
-      'В разделе «Специальные возможности» нажмите «DSH Управление телефоном»; когда появится окно «Ограниченная настройка», нажмите ОК';
+      'В разделе «Специальные возможности» нажмите «Shubu Управление телефоном»; когда появится окно «Ограниченная настройка», нажмите ОК';
 
   @override
   String get accessRestrictedMenu =>
@@ -242,7 +242,7 @@ class L10nRu extends L10n {
       'В сведениях о приложении откройте «Дополнительные настройки» и включите «Разрешить ограниченные настройки»';
 
   @override
-  String get accessRestrictedBack => 'Вернитесь в «Специальные возможности» и включите «DSH Управление телефоном»';
+  String get accessRestrictedBack => 'Вернитесь в «Специальные возможности» и включите «Shubu Управление телефоном»';
 
   @override
   String get accessRestrictedHelp => 'Показать схему';
@@ -1843,7 +1843,7 @@ class L10nRu extends L10n {
   String get activityTipArchiveRestore => 'Архивные чаты легко найти через поиск';
 
   @override
-  String get activityTipWebMode => 'В любой момент можно перейти в полный DSH Web';
+  String get activityTipWebMode => 'В любой момент можно перейти в полный Shubu Web';
 
   @override
   String get activityTipRemoteHosts => 'Подключайте ПК через DSH Remote или SSH';
@@ -2001,10 +2001,10 @@ class L10nRu extends L10n {
   String get agentBackendGroup => 'Движок агента';
 
   @override
-  String get agentBackendDsh => 'DSH';
+  String get agentBackendDsh => 'Shubu';
 
   @override
-  String get agentBackendDshSubtitle => 'Встроен в DSH Go';
+  String get agentBackendDshSubtitle => 'Встроен в Shubu';
 
   @override
   String get agentBackendDetecting => 'Поиск агентов на этом хосте…';
@@ -2289,7 +2289,7 @@ class L10nRu extends L10n {
   String get modelChannelsAll => 'Управление всеми каналами';
 
   @override
-  String get modelChannelsDshHint => 'Собственные каналы и подписки DSH';
+  String get modelChannelsDshHint => 'Собственные каналы и подписки Shubu';
 
   @override
   String modelChannelsRunsOn(String name) {
@@ -2331,10 +2331,10 @@ class L10nRu extends L10n {
   String get modelChannelSwitches => 'Если включить, новые чаты этого агента перейдут на данный канал';
 
   @override
-  String get modelChannelDshNote => 'DSH хранит ключи отдельно: чтобы включить, введите этот ключ выше ещё раз';
+  String get modelChannelDshNote => 'Shubu хранит ключи отдельно: чтобы включить, введите этот ключ выше ещё раз';
 
   @override
-  String get modelChannelDshNeedsKey => 'Для передачи ключа в DSH введите его ещё раз';
+  String get modelChannelDshNeedsKey => 'Для передачи ключа в Shubu введите его ещё раз';
 
   @override
   String modelChannelGiveFailed(String names) {
@@ -3364,7 +3364,7 @@ class L10nRu extends L10n {
   String get agentHostAutoUpdate => 'Автообновление';
 
   @override
-  String get agentHostAutoUpdateHint => 'Обновляется вслед за DSH Go, когда агенты свободны';
+  String get agentHostAutoUpdateHint => 'Обновляется вслед за Shubu, когда агенты свободны';
 
   @override
   String get agentHostRemove => 'Удалить с компьютера';
@@ -3429,7 +3429,7 @@ class L10nRu extends L10n {
   String get agentInventoryUpdateHost => 'Обновите хост';
 
   @override
-  String get agentInventoryUpdateHostHint => 'Станет доступно после обновления DSH Go на хосте';
+  String get agentInventoryUpdateHostHint => 'Станет доступно после обновления Shubu на хосте';
 
   @override
   String get agentInventoryFailed => 'Не удалось прочитать';
@@ -3666,7 +3666,7 @@ class L10nRu extends L10n {
   String get agentSettingsUpdate => 'Обновить';
 
   @override
-  String get agentSettingsUpdateHint => 'Эта версия устарела; обновите до версии, поддерживаемой DSH Go';
+  String get agentSettingsUpdateHint => 'Эта версия устарела; обновите до версии, поддерживаемой Shubu';
 
   @override
   String get agentSettingsUpdating => 'Обновление…';
@@ -3788,7 +3788,7 @@ class L10nRu extends L10n {
 
   @override
   String get agentApiKeysUnsupported =>
-      'Этот хост ещё не поддерживает API-ключи. Обновите DSH Go на хосте и попробуйте снова.';
+      'Этот хост ещё не поддерживает API-ключи. Обновите Shubu на хосте и попробуйте снова.';
 
   @override
   String get agentsTitle => 'Агенты';
@@ -4242,7 +4242,7 @@ class L10nRu extends L10n {
 
   @override
   String get androidShellAuthorizeHint =>
-      'Сначала установите и запустите Shizuku, затем нажмите здесь, чтобы разрешить доступ для DSH Go. Открытие или обновление страницы не вызывает запрос автоматически.';
+      'Сначала установите и запустите Shizuku, затем нажмите здесь, чтобы разрешить доступ для Shubu. Открытие или обновление страницы не вызывает запрос автоматически.';
 
   @override
   String get androidShellStatus => 'Состояние выполнения';
@@ -5519,7 +5519,7 @@ class L10nRu extends L10n {
   String get botsForumSubtitle => 'Вопросы, обмен опытом, единомышленники';
 
   @override
-  String get botsProjectHome => 'Страница проекта DSH Go';
+  String get botsProjectHome => 'Страница проекта Shubu';
 
   @override
   String get botsOpenSource => 'Проект с открытым исходным кодом';
@@ -5757,7 +5757,7 @@ class L10nRu extends L10n {
   String get botsPets => 'Питомцы';
 
   @override
-  String get botsPetSource => 'Из DSH-TUI';
+  String get botsPetSource => 'Из Shubu-TUI';
 
   @override
   String get botsPetImport => 'Импорт';
@@ -5814,7 +5814,7 @@ class L10nRu extends L10n {
   String get botsPetCodexFps => 'Частота кадров округлена до целых миллисекунд';
 
   @override
-  String get botsPetCodexOneShot => 'Состояние после разовых анимаций определяет DSH';
+  String get botsPetCodexOneShot => 'Состояние после разовых анимаций определяет Shubu';
 
   @override
   String get botsPetCodexMissingAuthor => 'В пакете не указан автор';
@@ -6162,10 +6162,10 @@ class L10nRu extends L10n {
   String get botsMobileUnsupportedTitle => 'DS Bot пока не поддерживается на мобильных';
 
   @override
-  String get botsMobileApiRequired => 'Пока можно пользоваться в DSH Web';
+  String get botsMobileApiRequired => 'Пока можно пользоваться в Shubu Web';
 
   @override
-  String get botsMobileApiMissing => 'На мобильных пока недоступно — используйте DSH Web';
+  String get botsMobileApiMissing => 'На мобильных пока недоступно — используйте Shubu Web';
 
   @override
   String get botsCreationConnectionChanged =>
@@ -6458,7 +6458,7 @@ class L10nRu extends L10n {
   String get catalogDiagnosticsSummary => 'Экспорт пакета диагностики';
 
   @override
-  String get catalogWebSummary => 'Официальный интерфейс DSH';
+  String get catalogWebSummary => 'Официальный интерфейс Shubu';
 
   @override
   String get catalogPluginPanel => 'Панель плагина';
@@ -6470,7 +6470,7 @@ class L10nRu extends L10n {
   String get catalogAllFeatures => 'Все функции';
 
   @override
-  String get catalogAllFeaturesSubtitle => 'Все возможности DSH Web — здесь';
+  String get catalogAllFeaturesSubtitle => 'Все возможности Shubu Web — здесь';
 
   @override
   String get catalogOpenChatFirst => 'Сначала откройте чат';
@@ -6838,7 +6838,7 @@ class L10nRu extends L10n {
   String get chatGeneratingSteerHint => 'Генерация · можно внести поправку';
 
   @override
-  String get chatComposerHint => 'Написать DSH…';
+  String get chatComposerHint => 'Написать Shubu…';
 
   @override
   String get chatStopGenerating => 'Остановить генерацию';
@@ -7076,7 +7076,7 @@ class L10nRu extends L10n {
   String get chatImageNotFound => 'Изображение не найдено';
 
   @override
-  String get chatImageOffline => 'Нет подключения к DSH';
+  String get chatImageOffline => 'Нет подключения к Shubu';
 
   @override
   String get chatImageTooLarge => 'Изображение слишком велико';
@@ -7237,7 +7237,7 @@ class L10nRu extends L10n {
   String get chatOpenInDefaultApp => 'Открыть в приложении по умолчанию';
 
   @override
-  String get chatDownloadsFolderHint => 'Папка Загрузки/DSH-Go';
+  String get chatDownloadsFolderHint => 'Папка Загрузки/Shubu-Go';
 
   @override
   String chatSavedToDownloadsPath(String path) {
@@ -8057,16 +8057,16 @@ class L10nRu extends L10n {
   String get chatTimelineResumePlan => 'Возобновить весь план';
 
   @override
-  String get chatTimelinePauseHint => 'DSH остановится в безопасной точке и сохранит прогресс';
+  String get chatTimelinePauseHint => 'Shubu остановится в безопасной точке и сохранит прогресс';
 
   @override
-  String get chatTimelineResumeHint => 'DSH продолжит с места остановки';
+  String get chatTimelineResumeHint => 'Shubu продолжит с места остановки';
 
   @override
   String get chatTimelineDiscuss => 'Заметка';
 
   @override
-  String get chatTimelineDiscussHint => 'Сохраняется в таймлайне; DSH прочитает и ответит в безопасной точке';
+  String get chatTimelineDiscussHint => 'Сохраняется в таймлайне; Shubu прочитает и ответит в безопасной точке';
 
   @override
   String get chatTimelinePriority => 'Приоритет';
@@ -8083,7 +8083,7 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get chatTimelineNoteHint => 'Что передать DSH…';
+  String get chatTimelineNoteHint => 'Что передать Shubu…';
 
   @override
   String get chatTimelineNoteSend => 'Отправить';
@@ -8092,13 +8092,13 @@ class L10nRu extends L10n {
   String get chatTimelineYou => 'Вы';
 
   @override
-  String get chatTimelineAsked => 'Передано DSH — учтёт в безопасной точке';
+  String get chatTimelineAsked => 'Передано Shubu — учтёт в безопасной точке';
 
   @override
-  String get chatTimelineNoted => 'Заметка отправлена DSH';
+  String get chatTimelineNoted => 'Заметка отправлена Shubu';
 
   @override
-  String get chatTimelineSavedOnly => 'Сохранено в таймлайне, но DSH не получил уведомление — можно повторить позже';
+  String get chatTimelineSavedOnly => 'Сохранено в таймлайне, но Shubu не получил уведомление — можно повторить позже';
 
   @override
   String get chatTimelineUnavailable => 'Этот хост не поддерживает правку таймлайна с телефона';
@@ -8107,7 +8107,7 @@ class L10nRu extends L10n {
   String get chatTimelineEditFailed => 'Не удалось изменить. Попробуйте снова';
 
   @override
-  String get chatTimelineReceiptWaiting => 'Ждёт обработки DSH';
+  String get chatTimelineReceiptWaiting => 'Ждёт обработки Shubu';
 
   @override
   String get chatTimelineReceiptSending => 'Отправка';
@@ -8239,7 +8239,7 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get chatTimelineAwaitingReply => 'Ждёт ответа DSH';
+  String get chatTimelineAwaitingReply => 'Ждёт ответа Shubu';
 
   @override
   String get chatTimelineOpenDetails => 'Подробнее';
@@ -8492,7 +8492,7 @@ class L10nRu extends L10n {
   String get commonOpenWith => 'Открыть в другом приложении';
 
   @override
-  String get commonOpenInWeb => 'Открыть в DSH Web';
+  String get commonOpenInWeb => 'Открыть в Shubu Web';
 
   @override
   String get commonUntitledChat => 'Безымянный чат';
@@ -8691,7 +8691,7 @@ class L10nRu extends L10n {
 
   @override
   String get companionAssistantChooseHint =>
-      'Выбери «DSH Go Компаньон» ассистентом по умолчанию в настройках Android, чтобы звать её жестом или кнопкой в любой момент.';
+      'Выбери «Shubu Компаньон» ассистентом по умолчанию в настройках Android, чтобы звать её жестом или кнопкой в любой момент.';
 
   @override
   String get companionAssistantSelected =>
@@ -8916,7 +8916,7 @@ class L10nRu extends L10n {
 
   @override
   String get companionGreetStargazer =>
-      'Ого, я видела звёздочку, которую ты зажёг для DSH Go! С твоим светом впереди в глубине совсем не темно.';
+      'Ого, я видела звёздочку, которую ты зажёг для Shubu! С твоим светом впереди в глубине совсем не темно.';
 
   @override
   String companionGreetWorkshopLikes(int total) {
@@ -9177,7 +9177,7 @@ class L10nRu extends L10n {
   String get companionModeFull => 'Полный';
 
   @override
-  String get companionModeFullHint => 'Движок DSH на хосте, с инструментами и управлением телефоном';
+  String get companionModeFullHint => 'Движок Shubu на хосте, с инструментами и управлением телефоном';
 
   @override
   String get companionModelTitle => 'Её модель';
@@ -11201,7 +11201,7 @@ class L10nRu extends L10n {
       'Когда приходит уведомление от выбранного приложения, она заглядывает и подаёт голос, только если это важно';
 
   @override
-  String get companionNoticesNeedsAccess => 'Остался один шаг: разреши DSH Go читать уведомления';
+  String get companionNoticesNeedsAccess => 'Остался один шаг: разреши Shubu читать уведомления';
 
   @override
   String get companionNoticesAllow => 'Разрешить';
@@ -11618,24 +11618,24 @@ class L10nRu extends L10n {
 
   @override
   String get computerNoDshTitle =>
-      'На этом компьютере нет DSH. Остальные агенты и Улей работают как обычно, но для чатов и файлов нужен DSH.';
+      'На этом компьютере нет Shubu. Остальные агенты и Улей работают как обычно, но для чатов и файлов нужен Shubu.';
 
   @override
   String get computerDshIdleTitle =>
-      'DSH ещё не запущен. Остальные агенты и Улей работают как обычно, но для чатов и файлов сначала запустите его.';
+      'Shubu ещё не запущен. Остальные агенты и Улей работают как обычно, но для чатов и файлов сначала запустите его.';
 
   @override
-  String get computerNoChatsYet => 'Чаты появятся здесь после запуска DSH';
+  String get computerNoChatsYet => 'Чаты появятся здесь после запуска Shubu';
 
   @override
-  String get computerStartDsh => 'Запустить DSH';
+  String get computerStartDsh => 'Запустить Shubu';
 
   @override
-  String get computerInstallDsh => 'Установить DSH';
+  String get computerInstallDsh => 'Установить Shubu';
 
   @override
   String computerDshFailed(String error) {
-    return 'Не удалось запустить DSH: $error';
+    return 'Не удалось запустить Shubu: $error';
   }
 
   @override
@@ -11643,13 +11643,13 @@ class L10nRu extends L10n {
 
   @override
   String get computerSectionFooter =>
-      'Для компьютера с DSH Go для ПК просто отсканируйте его QR-код сопряжения — без аккаунта и SSH.';
+      'Для компьютера с Shubu для ПК просто отсканируйте его QR-код сопряжения — без аккаунта и SSH.';
 
   @override
   String get computerPairEntry => 'Сопрячь компьютер по QR';
 
   @override
-  String get computerPairSubtitle => 'Отсканируйте QR-код в DSH Go на компьютере или вставьте ссылку сопряжения';
+  String get computerPairSubtitle => 'Отсканируйте QR-код в Shubu на компьютере или вставьте ссылку сопряжения';
 
   @override
   String get computerPairAddress => 'Адрес';
@@ -11787,7 +11787,7 @@ class L10nRu extends L10n {
   String get desktopPairTitle => 'Подключить телефон';
 
   @override
-  String get desktopPairHint => 'Отсканируйте через DSH Go на телефоне';
+  String get desktopPairHint => 'Отсканируйте через Shubu на телефоне';
 
   @override
   String desktopPairExpires(String time) {
@@ -11880,7 +11880,7 @@ class L10nRu extends L10n {
   String get desktopNeedsPart => 'Не хватает компонента';
 
   @override
-  String get desktopWelcome => 'Добро пожаловать в DSH Go';
+  String get desktopWelcome => 'Добро пожаловать в Shubu';
 
   @override
   String get desktopWelcomeText => 'Сначала посмотрим, что есть на компьютере, затем подключим телефон';
@@ -11995,7 +11995,7 @@ class L10nRu extends L10n {
 
   @override
   String get desktopFirewallMissingBody =>
-      'Чтобы телефоны в той же сети Wi-Fi видели этот компьютер, нужно разово разрешить хосту DSH Go доступ в частных сетях Windows.';
+      'Чтобы телефоны в той же сети Wi-Fi видели этот компьютер, нужно разово разрешить хосту Shubu доступ в частных сетях Windows.';
 
   @override
   String get desktopFirewallMissingAction => 'Разрешить в брандмауэре';
@@ -12051,7 +12051,7 @@ class L10nRu extends L10n {
   String get desktopWindowTrayQuit => 'Выйти';
 
   @override
-  String get desktopWindowTrayTip => 'DSH Go';
+  String get desktopWindowTrayTip => 'Shubu';
 
   @override
   String get automaticDiagnosticsRecover => 'Восстановить локальные записи';
@@ -12346,7 +12346,7 @@ class L10nRu extends L10n {
   String get engineAccountFinishInBrowser => 'Завершите вход в браузере';
 
   @override
-  String get engineAccountReturnToDsh => 'После входа вернитесь в DSH Go';
+  String get engineAccountReturnToDsh => 'После входа вернитесь в Shubu';
 
   @override
   String get engineAccountFinishingSignIn => 'Завершение входа';
@@ -12379,7 +12379,7 @@ class L10nRu extends L10n {
   String get engineAccountUsageFact => 'Расход списывается с баланса аккаунта';
 
   @override
-  String get engineAccountBrowserFact => 'Вход через браузер — пароль не передаётся в DSH';
+  String get engineAccountBrowserFact => 'Вход через браузер — пароль не передаётся в Shubu';
 
   @override
   String get engineAccountCredentialsFact => 'Данные входа хранятся только на этом телефоне';
@@ -12469,7 +12469,7 @@ class L10nRu extends L10n {
   String get engineGeneralMissing => 'На этом хосте нет основных настроек';
 
   @override
-  String get engineSettingsVersionRequired => 'Требуется DSH 0.2.1 или новее';
+  String get engineSettingsVersionRequired => 'Требуется Shubu 0.2.1 или новее';
 
   @override
   String get engineGeneralWebDisplay => 'Отображение в веб-версии';
@@ -13044,7 +13044,7 @@ class L10nRu extends L10n {
 
   @override
   String get engineProvidersUnavailableBody =>
-      'Хост не предоставляет настройки пользовательских провайдеров. Обычно это значит, что плагин моделей не запустился (например, из-за ошибки в импортированной конфигурации), либо на хосте установлен DSH ниже 0.2.1. Проверьте на странице «Плагины», не возникло ли ошибок загрузки, или перезапустите движок.';
+      'Хост не предоставляет настройки пользовательских провайдеров. Обычно это значит, что плагин моделей не запустился (например, из-за ошибки в импортированной конфигурации), либо на хосте установлен Shubu ниже 0.2.1. Проверьте на странице «Плагины», не возникло ли ошибок загрузки, или перезапустите движок.';
 
   @override
   String get engineProvidersNotConfiguredHere => 'Не настроено на этом хосте';
@@ -13744,7 +13744,7 @@ class L10nRu extends L10n {
   String get featuresPresetMinimalDescription => 'Только терминал и просмотр изображений — для тестов и сравнения';
 
   @override
-  String get featuresPresetCreatorDescription => 'Агент пишет плагины для настройки самого DSH';
+  String get featuresPresetCreatorDescription => 'Агент пишет плагины для настройки самого Shubu';
 
   @override
   String featuresHostUnreachable(String name) {
@@ -13813,7 +13813,7 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get featuresJobOutputSubject => 'Вывод задачи DSH';
+  String get featuresJobOutputSubject => 'Вывод задачи Shubu';
 
   @override
   String get featuresJobOutputReadFailed => 'Не удалось прочитать вывод';
@@ -14712,7 +14712,7 @@ class L10nRu extends L10n {
 
   @override
   String get featuresExportRemoteHint =>
-      'Через DSH Remote журналы недоступны. Экспортируйте их через DSH Web на компьютере.';
+      'Через DSH Remote журналы недоступны. Экспортируйте их через Shubu Web на компьютере.';
 
   @override
   String get featuresExportShareHint => 'Прикрепите к отзыву или отправьте себе';
@@ -14721,7 +14721,7 @@ class L10nRu extends L10n {
   String get featuresExportSaveDownloads => 'Сохранить в «Загрузки»';
 
   @override
-  String get featuresExportDownloadsHint => 'Сохранить в Downloads/DSH-Go';
+  String get featuresExportDownloadsHint => 'Сохранить в Downloads/Shubu-Go';
 
   @override
   String get featuresExportContents => 'Все записи и вложения из этого чата и его субагентов';
@@ -15096,7 +15096,7 @@ class L10nRu extends L10n {
 
   @override
   String get fileSharingEnableRootBody =>
-      'Ubuntu и движок DSH будут полностью остановлены, а запуск движка — заблокирован, чтобы внешние правки системных файлов не вызвали конфликтов.\n\nПолный rootfs (системные библиотеки, скрипты и настройки) станет доступен на чтение и запись авторизованным вами SAF-файловым менеджерам. После восстановления сразу отключите режим обслуживания.';
+      'Ubuntu и движок Shubu будут полностью остановлены, а запуск движка — заблокирован, чтобы внешние правки системных файлов не вызвали конфликтов.\n\nПолный rootfs (системные библиотеки, скрипты и настройки) станет доступен на чтение и запись авторизованным вами SAF-файловым менеджерам. После восстановления сразу отключите режим обслуживания.';
 
   @override
   String get fileSharingEnableRootConfirm => 'Остановить и включить';
@@ -15121,11 +15121,11 @@ class L10nRu extends L10n {
   String get fileSharingBannerExitOnly => 'Только выключить';
 
   @override
-  String get fileSharingMountGuideTitle => 'Как подключить папки DSH Go';
+  String get fileSharingMountGuideTitle => 'Как подключить папки Shubu';
 
   @override
   String get fileSharingMountGuideBody =>
-      'В вашей системе нет встроенного выбора файлов DocumentsUI (часто бывает в кастомных прошивках Android). Подключите папку вручную через файловый менеджер с поддержкой SAF:\n\n1. Откройте MT Manager или Material Files\n2. В боковом меню выберите «Добавить локальное хранилище» / «Storage Access Framework»\n3. Выберите рабочую область или rootfs «DSH Go» и выдайте доступ\n\nПримечание: по USB (MTP) на компьютере эта папка не видна. Отключение переключателя выше сразу отзывает доступ у сохранённых закладок.';
+      'В вашей системе нет встроенного выбора файлов DocumentsUI (часто бывает в кастомных прошивках Android). Подключите папку вручную через файловый менеджер с поддержкой SAF:\n\n1. Откройте MT Manager или Material Files\n2. В боковом меню выберите «Добавить локальное хранилище» / «Storage Access Framework»\n3. Выберите рабочую область или rootfs «Shubu» и выдайте доступ\n\nПримечание: по USB (MTP) на компьютере эта папка не видна. Отключение переключателя выше сразу отзывает доступ у сохранённых закладок.';
 
   @override
   String get fileSharingMountGuideEnableFirst =>
@@ -15238,7 +15238,7 @@ class L10nRu extends L10n {
 
   @override
   String get harmonyNotificationSettingsFailed =>
-      'Не удалось открыть системные настройки. Включите уведомления в «Настройки → Уведомления и строка состояния → DSH Go».';
+      'Не удалось открыть системные настройки. Включите уведомления в «Настройки → Уведомления и строка состояния → Shubu».';
 
   @override
   String get harmonySearchUnavailable => 'Эта функция недоступна в данной версии';
@@ -15385,7 +15385,7 @@ class L10nRu extends L10n {
   String get harmonyLiveBlockedTitle => 'Система заблокировала уведомления о прогрессе';
 
   @override
-  String get harmonyLiveBlockedText => 'Включите уведомления для DSH Go в системных настройках';
+  String get harmonyLiveBlockedText => 'Включите уведомления для Shubu в системных настройках';
 
   @override
   String get harmonyAlertsOffTitle => 'Оповещения выключены';
@@ -15508,7 +15508,7 @@ class L10nRu extends L10n {
 
   @override
   String harmonySafeRepairPrompt(String what) {
-    return 'У моего DSH возникла проблема в обычном режиме ($what). Сейчас открыт безопасный режим со встроенной конфигурацией по умолчанию, мои исходные настройки не тронуты. Пожалуйста, найдите причину и, прежде чем что-то менять, сначала скажите, что именно нужно изменить.';
+    return 'У моего Shubu возникла проблема в обычном режиме ($what). Сейчас открыт безопасный режим со встроенной конфигурацией по умолчанию, мои исходные настройки не тронуты. Пожалуйста, найдите причину и, прежде чем что-то менять, сначала скажите, что именно нужно изменить.';
   }
 
   @override
@@ -16379,7 +16379,7 @@ class L10nRu extends L10n {
 
   @override
   String get hubSettingsStorageDenied =>
-      'Доступ к хранилищу не выдан. Включите для DSH Go «Доступ ко всем файлам» в системных настройках и повторите попытку.';
+      'Доступ к хранилищу не выдан. Включите для Shubu «Доступ ко всем файлам» в системных настройках и повторите попытку.';
 
   @override
   String get hubSettingsRestartRequired => 'Вступит в силу после перезапуска движка';
@@ -16433,7 +16433,7 @@ class L10nRu extends L10n {
   String get hubSettingsWebPhoneLayout => 'Мобильная вёрстка веба';
 
   @override
-  String get hubSettingsWebPhoneLayoutHint => 'Адаптировать DSH Web под экран телефона';
+  String get hubSettingsWebPhoneLayoutHint => 'Адаптировать Shubu Web под экран телефона';
 
   @override
   String get hubSettingsEngineExtensions => 'Движок и расширения';
@@ -16505,7 +16505,7 @@ class L10nRu extends L10n {
   String get hubPluginInstalledVersion => 'Установленная версия';
 
   @override
-  String get hubPluginRequiresDsh => 'Требуется DSH';
+  String get hubPluginRequiresDsh => 'Требуется Shubu';
 
   @override
   String get hubPluginPackageName => 'Имя пакета';
@@ -16541,7 +16541,7 @@ class L10nRu extends L10n {
   String get hubPluginRetryInstall => 'Повторить установку';
 
   @override
-  String get hubPluginOfficial => 'Официальный DSH';
+  String get hubPluginOfficial => 'Официальный Shubu';
 
   @override
   String get hubPluginNotLoaded => 'Не удалось загрузить';
@@ -16774,7 +16774,7 @@ class L10nRu extends L10n {
   String get hubInterfaceHome => 'Главная';
 
   @override
-  String get hubInterfaceWebHint => 'Официальное веб-приложение DSH';
+  String get hubInterfaceWebHint => 'Официальное веб-приложение Shubu';
 
   @override
   String get hubInterfaceOpenWeb => 'Открыть веб-версию';
@@ -16804,10 +16804,10 @@ class L10nRu extends L10n {
   String get hubTableTintNoneHint => 'Только линии сетки — самый лёгкий вид';
 
   @override
-  String get hubAbout => 'О DSH Go';
+  String get hubAbout => 'О Shubu';
 
   @override
-  String get hubAboutAuthor => 'Автор DSH Go';
+  String get hubAboutAuthor => 'Автор Shubu';
 
   @override
   String get hubAboutWebsite => 'Личный сайт';
@@ -16929,7 +16929,7 @@ class L10nRu extends L10n {
 
   @override
   String get easterEggTicketBody =>
-      'Спасибо, что дошли до сюда. DSH Go — маленькая летучая рыба, живущая в вашем телефоне; пусть она помогает воплощать самые смелые замыслы.';
+      'Спасибо, что дошли до сюда. Shubu — маленькая летучая рыба, живущая в вашем телефоне; пусть она помогает воплощать самые смелые замыслы.';
 
   @override
   String get easterEggTicketFirstEcho => 'Первое эхо';
@@ -17007,12 +17007,12 @@ class L10nRu extends L10n {
 
   @override
   String stargazerBadgeDesc(String login) {
-    return 'Зажёг звезду для DSH Go на GitHub · Гравировка @$login';
+    return 'Зажёг звезду для Shubu на GitHub · Гравировка @$login';
   }
 
   @override
   String get stargazerBadgeHint =>
-      'Подсказка: поставьте звезду DSH Go на GitHub и проверьте её на странице «О приложении», чтобы выковать золотую медаль';
+      'Подсказка: поставьте звезду Shubu на GitHub и проверьте её на странице «О приложении», чтобы выковать золотую медаль';
 
   @override
   String get stargazerInviteEyebrow => 'STARGAZER · ПАМЯТНАЯ МЕДАЛЬ';
@@ -17241,7 +17241,7 @@ class L10nRu extends L10n {
   String get whaleIslandPosterSaveFailed => 'Не удалось сохранить — попробуйте системную отправку';
 
   @override
-  String get whaleIslandPosterUnlitHint => 'Поставьте звезду DSH Go, чтобы получить номер';
+  String get whaleIslandPosterUnlitHint => 'Поставьте звезду Shubu, чтобы получить номер';
 
   @override
   String get whaleIslandCardUnnumbered => 'Остров Китов · без номера';
@@ -17271,7 +17271,7 @@ class L10nRu extends L10n {
   String get iosSaveToFiles => 'Сохранить в «Файлы»';
 
   @override
-  String get iosFilesFolderHint => 'Папка DSH Go в приложении «Файлы»';
+  String get iosFilesFolderHint => 'Папка Shubu в приложении «Файлы»';
 
   @override
   String get iosSavingToFiles => 'Сохранение в «Файлы»…';
@@ -17285,7 +17285,7 @@ class L10nRu extends L10n {
 
   @override
   String get iosNotificationSettingsFailed =>
-      'Не удалось открыть системные настройки. Включите уведомления в «Настройки → DSH Go → Уведомления».';
+      'Не удалось открыть системные настройки. Включите уведомления в «Настройки → Shubu → Уведомления».';
 
   @override
   String get iosRemoteAlertsRequirement =>
@@ -17299,11 +17299,11 @@ class L10nRu extends L10n {
 
   @override
   String get iosPluginsPermissionLocalThirdParty =>
-      'Плагин получает те же права, что и DSH: может читать и записывать файлы, выполнять команды и читать API-ключи вне песочницы рабочей области.\n\nПредоставлен сторонним разработчиком и не проверен DSH.';
+      'Плагин получает те же права, что и Shubu: может читать и записывать файлы, выполнять команды и читать API-ключи вне песочницы рабочей области.\n\nПредоставлен сторонним разработчиком и не проверен Shubu.';
 
   @override
   String get iosPluginsPermissionLocalTrusted =>
-      'Плагин получает те же права, что и DSH: может читать и записывать файлы, выполнять команды и читать API-ключи вне песочницы рабочей области.\n\nУстанавливайте только проверенные плагины.';
+      'Плагин получает те же права, что и Shubu: может читать и записывать файлы, выполнять команды и читать API-ключи вне песочницы рабочей области.\n\nУстанавливайте только проверенные плагины.';
 
   @override
   String get iosIconChanged => 'Значок приложения изменён';
@@ -17792,7 +17792,7 @@ class L10nRu extends L10n {
 
   @override
   String get iconShortcutNote =>
-      'Android не позволяет заменить значок приложения произвольной картинкой, поэтому создаётся отдельный ярлык для открытия DSH Go. Некоторые лаунчеры добавляют небольшой значок в углу.';
+      'Android не позволяет заменить значок приложения произвольной картинкой, поэтому создаётся отдельный ярлык для открытия Shubu. Некоторые лаунчеры добавляют небольшой значок в углу.';
 
   @override
   String get iconShortcutAdded => 'Добавлено на главный экран';
@@ -17802,7 +17802,7 @@ class L10nRu extends L10n {
 
   @override
   String get iconShortcutNoDialog =>
-      'Окно не появилось? Разрешите DSH Go создавать ярлыки на главном экране в системных настройках.';
+      'Окно не появилось? Разрешите Shubu создавать ярлыки на главном экране в системных настройках.';
 
   @override
   String get iconShortcutSettings => 'Настройки';
@@ -18045,16 +18045,16 @@ class L10nRu extends L10n {
   String get liveDecline => 'Отклонить';
 
   @override
-  String get livePublicRunning => 'DSH работает';
+  String get livePublicRunning => 'Shubu работает';
 
   @override
-  String get livePublicWaiting => 'DSH ждёт вашего ответа';
+  String get livePublicWaiting => 'Shubu ждёт вашего ответа';
 
   @override
-  String get livePublicDone => 'DSH завершил задачу';
+  String get livePublicDone => 'Shubu завершил задачу';
 
   @override
-  String get livePublicFailed => 'В DSH произошла ошибка';
+  String get livePublicFailed => 'В Shubu произошла ошибка';
 
   @override
   String get liveSettingsTitle => 'Живая активность';
@@ -18064,7 +18064,7 @@ class L10nRu extends L10n {
 
   @override
   String get liveSettingsSubtitle =>
-      'Отображает прогресс в строке состояния, на экране блокировки или острове во время работы DSH, ожидания подтверждения и управления телефоном';
+      'Отображает прогресс в строке состояния, на экране блокировки или острове во время работы Shubu, ожидания подтверждения и управления телефоном';
 
   @override
   String get liveSettingsFooter =>
@@ -18078,20 +18078,20 @@ class L10nRu extends L10n {
 
   @override
   String get liveBlockedText =>
-      'Включите «Живые активности» для DSH Go в системных настройках (на некоторых устройствах — «Живые оповещения»).';
+      'Включите «Живые активности» для Shubu в системных настройках (на некоторых устройствах — «Живые оповещения»).';
 
   @override
   String get liveBlockedTextXiaomi =>
-      'Включите «Живые активности» или Focus-уведомления (Super Island) для DSH Go в системных настройках.';
+      'Включите «Живые активности» или Focus-уведомления (Super Island) для Shubu в системных настройках.';
 
   @override
-  String get liveBlockedTextOppo => 'Включите «Живые оповещения» (Fluid Cloud) для DSH Go в системных настройках.';
+  String get liveBlockedTextOppo => 'Включите «Живые оповещения» (Fluid Cloud) для Shubu в системных настройках.';
 
   @override
-  String get liveBlockedTextHonor => 'Включите Magic Capsule («Живые активности») для DSH Go в системных настройках.';
+  String get liveBlockedTextHonor => 'Включите Magic Capsule («Живые активности») для Shubu в системных настройках.';
 
   @override
-  String get liveBlockedTextSamsung => 'Включите живые уведомления (Now Bar) для DSH Go в системных настройках.';
+  String get liveBlockedTextSamsung => 'Включите живые уведомления (Now Bar) для Shubu в системных настройках.';
 
   @override
   String get liveChannelBlockedTitle => 'Канал уведомлений «Живая активность» отключён или без звука';
@@ -18105,7 +18105,7 @@ class L10nRu extends L10n {
 
   @override
   String get liveFocusBlockedText =>
-      'Включите Focus-уведомления или Super Island для DSH Go в системных настройках уведомлений.';
+      'Включите Focus-уведомления или Super Island для Shubu в системных настройках уведомлений.';
 
   @override
   String get liveDiagBackendAndroid16 => 'Android 16 Live Updates';
@@ -18151,7 +18151,7 @@ class L10nRu extends L10n {
   String get liveIosUnsupported => 'Требуется iOS 16.2 или новее';
 
   @override
-  String get liveIosBlockedText => 'Включите «Живые активности» в «Настройки» → «DSH Go»';
+  String get liveIosBlockedText => 'Включите «Живые активности» в «Настройки» → «Shubu»';
 
   @override
   String get localeTitle => 'Язык';
@@ -18178,7 +18178,7 @@ class L10nRu extends L10n {
   String get localeKo => '한국어';
 
   @override
-  String get localEnvChooseTitle => 'Где запускать DSH?';
+  String get localEnvChooseTitle => 'Где запускать Shubu?';
 
   @override
   String get localEnvChooseMessage => 'Позже это можно изменить в настройках';
@@ -18199,10 +18199,10 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get localEnvRemoteDetail => 'Подключиться к DSH на компьютере или сервере';
+  String get localEnvRemoteDetail => 'Подключиться к Shubu на компьютере или сервере';
 
   @override
-  String get localEnvUnavailable => 'DSH пока не может работать локально на этом устройстве';
+  String get localEnvUnavailable => 'Shubu пока не может работать локально на этом устройстве';
 
   @override
   String get localEnvUnsupported => 'Не поддерживается';
@@ -18214,7 +18214,7 @@ class L10nRu extends L10n {
   String get localEnvInstallTitle => 'Установить на этот телефон';
 
   @override
-  String get localEnvInstallMessage => 'Запуск DSH прямо на этом телефоне';
+  String get localEnvInstallMessage => 'Запуск Shubu прямо на этом телефоне';
 
   @override
   String localEnvFactStorage(int storage) {
@@ -18255,7 +18255,7 @@ class L10nRu extends L10n {
   String get localEnvPhoneNeedsRuntime => 'Доступно после установки локальной среды';
 
   @override
-  String get localEnvSignInNeedsRuntime => 'Требуется локальный DSH';
+  String get localEnvSignInNeedsRuntime => 'Требуется локальный Shubu';
 
   @override
   String get localEnvSignInInstallFirst => 'Установите среду для входа';
@@ -18317,7 +18317,7 @@ class L10nRu extends L10n {
 
   @override
   String get marketDisclaimerBody =>
-      'Сторонние плагины отправляются и поддерживаются их разработчиками. Размещение в каталоге или прохождение автоматических проверок не является официальной рекомендацией DSH Go и не гарантирует безопасность, конфиденциальность или совместимость. Внешние ссылки, рекламные предложения и платные сервисы внутри плагинов не относятся к официальным сервисам DSH Go.\n\nПлагины могут подключаться к интернету, загружать удалённый контент, а также читать, изменять и передавать данные в рамках своих разрешений. Перед установкой или обновлением проверьте разработчика, источник, запрашиваемые права и сведения о конфиденциальности. Не передавайте ненадёжным плагинам пароли, API-ключи и другие конфиденциальные данные, не входите в аккаунты и не совершайте оплату по незнакомым ссылкам.\n\nСторонние разработчики несут предусмотренную законом ответственность за свои плагины и сервисы. Это заявление не ограничивает ваши законные права и не освобождает DSH Go от ответственности, предусмотренной применимым законодательством. Если заметите проблему, отключите плагин и сообщите его название, версию и описание ситуации через каналы обратной связи проекта. Не прикладывайте ключи и неотредактированные журналы.';
+      'Сторонние плагины отправляются и поддерживаются их разработчиками. Размещение в каталоге или прохождение автоматических проверок не является официальной рекомендацией Shubu и не гарантирует безопасность, конфиденциальность или совместимость. Внешние ссылки, рекламные предложения и платные сервисы внутри плагинов не относятся к официальным сервисам Shubu.\n\nПлагины могут подключаться к интернету, загружать удалённый контент, а также читать, изменять и передавать данные в рамках своих разрешений. Перед установкой или обновлением проверьте разработчика, источник, запрашиваемые права и сведения о конфиденциальности. Не передавайте ненадёжным плагинам пароли, API-ключи и другие конфиденциальные данные, не входите в аккаунты и не совершайте оплату по незнакомым ссылкам.\n\nСторонние разработчики несут предусмотренную законом ответственность за свои плагины и сервисы. Это заявление не ограничивает ваши законные права и не освобождает Shubu от ответственности, предусмотренной применимым законодательством. Если заметите проблему, отключите плагин и сообщите его название, версию и описание ситуации через каналы обратной связи проекта. Не прикладывайте ключи и неотредактированные журналы.';
 
   @override
   String get marketDisclaimerLeave => 'Не сейчас';
@@ -18329,7 +18329,7 @@ class L10nRu extends L10n {
   String get marketSectionOfficial => 'Официальные';
 
   @override
-  String get marketSectionAdapted => 'Для DSH Go';
+  String get marketSectionAdapted => 'Для Shubu';
 
   @override
   String get marketSectionAll => 'Все';
@@ -18347,7 +18347,7 @@ class L10nRu extends L10n {
   String get marketTierOfficial => 'Официальный';
 
   @override
-  String get marketTierAdapted => 'Для DSH Go';
+  String get marketTierAdapted => 'Для Shubu';
 
   @override
   String get marketRiskMedium => 'Средний риск';
@@ -18395,11 +18395,11 @@ class L10nRu extends L10n {
       'Содержит крупные минифицированные или обфусцированные файлы — трудно понять, что они делают';
 
   @override
-  String get marketFlagNotAdapted => 'Не адаптирован для DSH Go';
+  String get marketFlagNotAdapted => 'Не адаптирован для Shubu';
 
   @override
   String get marketFlagNotAdaptedBody =>
-      'Не использует нативный протокол DSH Go, поэтому в приложении нет нативных экранов';
+      'Не использует нативный протокол Shubu, поэтому в приложении нет нативных экранов';
 
   @override
   String get marketFlagOtherBody => 'Другой признак, отмеченный автоматической проверкой';
@@ -18435,11 +18435,11 @@ class L10nRu extends L10n {
   String get marketPinnedVersion => 'Закреплённая версия';
 
   @override
-  String get marketRequiresApp => 'Требуется DSH Go';
+  String get marketRequiresApp => 'Требуется Shubu';
 
   @override
   String marketNeedsApp(String version) {
-    return 'Требуется DSH Go $version или новее';
+    return 'Требуется Shubu $version или новее';
   }
 
   @override
@@ -18502,7 +18502,7 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get marketViewOfficial => 'Маркет DSH Go';
+  String get marketViewOfficial => 'Маркет Shubu';
 
   @override
   String get marketViewCommunity => 'Сообщество';
@@ -18517,7 +18517,7 @@ class L10nRu extends L10n {
   String get marketNoFilteredPlugins => 'Подходящих плагинов нет';
 
   @override
-  String get marketSourcePro => 'DSH Market Pro';
+  String get marketSourcePro => 'Shubu Market Pro';
 
   @override
   String get marketSourceDshfind => 'dshfind';
@@ -18527,11 +18527,11 @@ class L10nRu extends L10n {
 
   @override
   String get marketSourceNotePro =>
-      'Сторонний каталог сообщества, поддерживаемый Bruce Van (MIT). Не является официальным сервисом DSH Go; включение в список не означает проверку безопасности.';
+      'Сторонний каталог сообщества, поддерживаемый Bruce Van (MIT). Не является официальным сервисом Shubu; включение в список не означает проверку безопасности.';
 
   @override
   String get marketSourceNoteDshfind =>
-      'Сторонний каталог сообщества от dshfind. Не является официальным сервисом DSH Go; включение в список не означает проверку безопасности.';
+      'Сторонний каталог сообщества от dshfind. Не является официальным сервисом Shubu; включение в список не означает проверку безопасности.';
 
   @override
   String get marketOfficialEmpty => 'В официальном маркете пока нет плагинов';
@@ -18540,7 +18540,7 @@ class L10nRu extends L10n {
   String get marketTagsTitle => 'Теги';
 
   @override
-  String get marketFeaturesTitle => 'Возможности DSH Go';
+  String get marketFeaturesTitle => 'Возможности Shubu';
 
   @override
   String get marketFeatureNativeSlots => 'Нативные слоты';
@@ -18642,7 +18642,7 @@ class L10nRu extends L10n {
   String get mcpEnableFailed => 'Не удалось включить плагин коннекторов';
 
   @override
-  String get mcpUnsupported => 'Версия DSH на этом хосте не поддерживает управление серверами MCP здесь';
+  String get mcpUnsupported => 'Версия Shubu на этом хосте не поддерживает управление серверами MCP здесь';
 
   @override
   String get mcpChangedElsewhere => 'Этот сервер только что изменили в другом месте. Закройте и откройте снова';
@@ -18862,7 +18862,7 @@ class L10nRu extends L10n {
   String get mcpBlockedAppEntry => 'Предоставляется приложением Codex и работает только в Codex';
 
   @override
-  String get mcpBlockedTemplate => 'Содержит выражение \${…}, которое DSH не может сохранить';
+  String get mcpBlockedTemplate => 'Содержит выражение \${…}, которое Shubu не может сохранить';
 
   @override
   String get mcpBlockedDirectory => 'Папка проекта больше не существует';
@@ -18888,7 +18888,7 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get mcpBlockedDraft => 'DSH не принимает эту конфигурацию:';
+  String get mcpBlockedDraft => 'Shubu не принимает эту конфигурацию:';
 
   @override
   String get connectorsOfficial => 'Официальные коннекторы';
@@ -19649,7 +19649,7 @@ class L10nRu extends L10n {
   String get modeWork => 'Работа';
 
   @override
-  String get modeWorkSubtitle => 'Решайте задачи вместе с DSH';
+  String get modeWorkSubtitle => 'Решайте задачи вместе с Shubu';
 
   @override
   String get modeCompanionShort => 'Компаньон';
@@ -19842,7 +19842,7 @@ class L10nRu extends L10n {
   String get phoneDiagnosticsSave => 'Сохранить в «Загрузки»';
 
   @override
-  String get phoneDiagnosticsSaveHint => 'Сохранить в Загрузки/DSH-Go';
+  String get phoneDiagnosticsSaveHint => 'Сохранить в Загрузки/Shubu-Go';
 
   @override
   String get phoneDiagnosticsNote =>
@@ -19888,7 +19888,7 @@ class L10nRu extends L10n {
   String get phoneEngineLogs => 'Журнал';
 
   @override
-  String get phoneEngineAutoStart => 'Запускать при открытии DSH Go';
+  String get phoneEngineAutoStart => 'Запускать при открытии Shubu';
 
   @override
   String get phoneEngineKeepAlive => 'Работа в фоне';
@@ -20004,7 +20004,7 @@ class L10nRu extends L10n {
   String get phoneLogEmpty => 'Журнал пока пуст';
 
   @override
-  String get phoneLogShareTitle => 'Журнал движка DSH';
+  String get phoneLogShareTitle => 'Журнал движка Shubu';
 
   @override
   String get phoneLogCopyAll => 'Скопировать всё';
@@ -20094,7 +20094,7 @@ class L10nRu extends L10n {
   String get phoneActionLogEmpty => 'Записей пока нет';
 
   @override
-  String get phoneActionLogEmptyHint => 'Здесь отображается каждый шаг DSH на вашем телефоне';
+  String get phoneActionLogEmptyHint => 'Здесь отображается каждый шаг Shubu на вашем телефоне';
 
   @override
   String get phoneAppRuleDeny => 'Не трогать';
@@ -20167,7 +20167,7 @@ class L10nRu extends L10n {
 
   @override
   String get phoneAlwaysAllowWarning =>
-      'После включения DSH будет отправлять контент в эти приложения без запроса, а отправку нельзя отменить.';
+      'После включения Shubu будет отправлять контент в эти приложения без запроса, а отправку нельзя отменить.';
 
   @override
   String get phoneAlwaysAllowConfirm => 'Включить';
@@ -20204,7 +20204,7 @@ class L10nRu extends L10n {
 
   @override
   String get phoneDndShizukuPermissionFailed =>
-      'Нет разрешения — разрешите DSH Go в разделе «Управление приложениями» Shizuku';
+      'Нет разрешения — разрешите Shubu в разделе «Управление приложениями» Shizuku';
 
   @override
   String get phoneDndPairedConnect => 'Сопряжение выполнено — нажмите «Подключить»';
@@ -20314,7 +20314,7 @@ class L10nRu extends L10n {
       'Root подключён. После обрыва выберите его здесь снова или включите «Сохранять канал Root» в «Доп. настройках» для автоматического повторного запроса.';
 
   @override
-  String get phoneDndRootConnectedKept => 'Root подключён — при обрыве DSH Go сам запросит доступ снова.';
+  String get phoneDndRootConnectedKept => 'Root подключён — при обрыве Shubu сам запросит доступ снова.';
 
   @override
   String get phoneDndRootRetry => 'Запросить доступ Root снова';
@@ -20330,10 +20330,10 @@ class L10nRu extends L10n {
       'Откройте Shizuku по Wi‑Fi и выполните «Запуск через беспроводную отладку». При возврате страница обновится сама.';
 
   @override
-  String get phoneDndGrantShizukuHint => 'Shizuku запущен — осталось выдать разрешение для DSH Go.';
+  String get phoneDndGrantShizukuHint => 'Shizuku запущен — осталось выдать разрешение для Shubu.';
 
   @override
-  String get phoneDndGrantShizuku => 'Разрешить DSH Go';
+  String get phoneDndGrantShizuku => 'Разрешить Shubu';
 
   @override
   String get phoneDndShizukuAllSet => 'Shizuku запущен и разрешён — теперь подключите фоновый экран.';
@@ -20345,7 +20345,7 @@ class L10nRu extends L10n {
   String get phoneDndShizukuRunning => 'Shizuku запущен';
 
   @override
-  String get phoneDndShizukuGranted => 'DSH Go разрешён';
+  String get phoneDndShizukuGranted => 'Shubu разрешён';
 
   @override
   String get phoneDndShizukuCompatibility => 'У этой версии Android есть проблемы совместимости с официальным Shizuku.';
@@ -20368,7 +20368,7 @@ class L10nRu extends L10n {
       'Подключитесь к Wi‑Fi и включите «Беспроводная отладка» в разделе «Для разработчиков» (обычно в «Система» или «Расширенные настройки»).';
 
   @override
-  String get phoneDndStartPairingStep => 'Вернитесь сюда и нажмите «Начать сопряжение» — DSH пришлёт уведомление.';
+  String get phoneDndStartPairingStep => 'Вернитесь сюда и нажмите «Начать сопряжение» — Shubu пришлёт уведомление.';
 
   @override
   String get phoneDndGetPairingCodeStep =>
@@ -20376,7 +20376,7 @@ class L10nRu extends L10n {
 
   @override
   String get phoneDndEnterPairingCodeStep =>
-      'Откройте шторку уведомлений, введите код в уведомлении DSH, а после сопряжения нажмите «Подключить».';
+      'Откройте шторку уведомлений, введите код в уведомлении Shubu, а после сопряжения нажмите «Подключить».';
 
   @override
   String get phoneDndStartPairing => 'Начать сопряжение';
@@ -20457,10 +20457,10 @@ class L10nRu extends L10n {
 
   @override
   String get phoneOpenAccessibilityFailed =>
-      'Не удалось открыть настройки — найдите DSH в «Настройки → Специальные возможности»';
+      'Не удалось открыть настройки — найдите Shubu в «Настройки → Специальные возможности»';
 
   @override
-  String get phoneOpenAppInfoFailed => 'Не удалось открыть сведения — найдите DSH Go в «Настройки → Приложения»';
+  String get phoneOpenAppInfoFailed => 'Не удалось открыть сведения — найдите Shubu в «Настройки → Приложения»';
 
   @override
   String get phoneStopFailed => 'Не удалось остановить — нажмите «Стоп» на плавающей панели или в уведомлении';
@@ -20577,7 +20577,7 @@ class L10nRu extends L10n {
   String get phoneControlReadScreen => 'Прочитать текущий экран';
 
   @override
-  String get phoneControlReadScreenHint => 'Посмотрите, что видит DSH — данные не отправляются модели';
+  String get phoneControlReadScreenHint => 'Посмотрите, что видит Shubu — данные не отправляются модели';
 
   @override
   String get phoneControlEnableAccessibilityFirst => 'Сначала включите службу спецвозможностей';
@@ -20670,7 +20670,7 @@ class L10nRu extends L10n {
 
   @override
   String get phoneDisclosureIntro =>
-      'После включения DSH сможет видеть экран и нажимать за вас. Сначала ознакомьтесь с важными деталями:';
+      'После включения Shubu сможет видеть экран и нажимать за вас. Сначала ознакомьтесь с важными деталями:';
 
   @override
   String get phoneDisclosureRestartNote => 'После включения движок перезапустится, а текущий ответ будет прерван';
@@ -20707,13 +20707,13 @@ class L10nRu extends L10n {
 
   @override
   String get phoneRestrictedTryAccessibility =>
-      'Сначала нажмите переключатель DSH в «Специальных возможностях», а когда появится окно «Ограниченная настройка», нажмите «ОК» — только после этого появится нужный пункт ниже.';
+      'Сначала нажмите переключатель Shubu в «Специальных возможностях», а когда появится окно «Ограниченная настройка», нажмите «ОК» — только после этого появится нужный пункт ниже.';
 
   @override
   String get phoneRestrictedOpenInfoStep => 'Вернитесь сюда и нажмите «О приложении».';
 
   @override
-  String get phoneRestrictedBackAccessibility => 'Вернитесь в «Специальные возможности» и включите DSH.';
+  String get phoneRestrictedBackAccessibility => 'Вернитесь в «Специальные возможности» и включите Shubu.';
 
   @override
   String get phoneRestrictedMenuStep =>
@@ -20721,18 +20721,18 @@ class L10nRu extends L10n {
 
   @override
   String get phoneRestrictedTryOverlay =>
-      'Сначала нажмите переключатель DSH Go в настройках «Поверх других окон», затем «ОК» в окне «Ограниченная настройка» — только после этого появится пункт ниже.';
+      'Сначала нажмите переключатель Shubu в настройках «Поверх других окон», затем «ОК» в окне «Ограниченная настройка» — только после этого появится пункт ниже.';
 
   @override
-  String get phoneRestrictedBackOverlay => 'Вернитесь в настройки «Поверх других окон» и включите DSH Go.';
+  String get phoneRestrictedBackOverlay => 'Вернитесь в настройки «Поверх других окон» и включите Shubu.';
 
   @override
   String get phoneRestrictedHuaweiOverlay =>
-      'На HarmonyOS 4 и более ранних версиях этот шаг обычно не нужен — просто включите DSH Go в разделе «Поверх других окон».';
+      'На HarmonyOS 4 и более ранних версиях этот шаг обычно не нужен — просто включите Shubu в разделе «Поверх других окон».';
 
   @override
   String get phoneRestrictedHuaweiAccessibility =>
-      'На HarmonyOS 4 и более ранних версиях этот шаг обычно не нужен — просто включите DSH в «Специальных возможностях».';
+      'На HarmonyOS 4 и более ранних версиях этот шаг обычно не нужен — просто включите Shubu в «Специальных возможностях».';
 
   @override
   String get phoneRestrictedVivoNote =>
@@ -20744,7 +20744,7 @@ class L10nRu extends L10n {
 
   @override
   String get phoneRestrictedOppoNote =>
-      'Если в ColorOS этого пункта нет, откройте встроенный «Диспетчер файлов» и установите APK-файл DSH поверх текущей версии (удалять не нужно, данные сохранятся), затем включите спецвозможности.';
+      'Если в ColorOS этого пункта нет, откройте встроенный «Диспетчер файлов» и установите APK-файл Shubu поверх текущей версии (удалять не нужно, данные сохранятся), затем включите спецвозможности.';
 
   @override
   String get phoneRestrictedHuaweiNote =>
@@ -20860,13 +20860,13 @@ class L10nRu extends L10n {
   String get phoneFailureNoSpaceHint => 'Освободите немного места и попробуйте снова';
 
   @override
-  String get phoneFailureStartup => 'Не удалось запустить DSH';
+  String get phoneFailureStartup => 'Не удалось запустить Shubu';
 
   @override
-  String get phoneFailureCrashedEarly => 'DSH аварийно завершился вскоре после запуска';
+  String get phoneFailureCrashedEarly => 'Shubu аварийно завершился вскоре после запуска';
 
   @override
-  String get phoneFailureCrashedLate => 'DSH аварийно завершился во время работы';
+  String get phoneFailureCrashedLate => 'Shubu аварийно завершился во время работы';
 
   @override
   String get phoneFailureFatal => 'Движок сообщил о критической ошибке';
@@ -20933,7 +20933,7 @@ class L10nRu extends L10n {
       'Конфигурация применена, но движок ещё не остановился и пока не перезапущен. Дождитесь остановки и запустите вручную.';
 
   @override
-  String get phoneSafeRestoreIntro => 'DSH вернётся к последней рабочей конфигурации:';
+  String get phoneSafeRestoreIntro => 'Shubu вернётся к последней рабочей конфигурации:';
 
   @override
   String get phoneSafeRestoreSettings => '• Вернуть настройки к той версии (текущие сохранятся как резервная копия)';
@@ -21120,7 +21120,7 @@ class L10nRu extends L10n {
 
   @override
   String phoneAppRulesLoosenTitle(String app) {
-    return 'Разрешить DSH работу с «$app»?';
+    return 'Разрешить Shubu работу с «$app»?';
   }
 
   @override
@@ -21200,7 +21200,7 @@ class L10nRu extends L10n {
 
   @override
   String phoneControlRemoteHint(String host) {
-    return 'DSH на «$host» не может управлять этим телефоном — переключитесь на «Этот телефон»';
+    return 'Shubu на «$host» не может управлять этим телефоном — переключитесь на «Этот телефон»';
   }
 
   @override
@@ -21225,7 +21225,7 @@ class L10nRu extends L10n {
 
   @override
   String phoneSafeRestoreAt(String when) {
-    return 'DSH вернётся к рабочей конфигурации от $when:';
+    return 'Shubu вернётся к рабочей конфигурации от $when:';
   }
 
   @override
@@ -21271,7 +21271,7 @@ class L10nRu extends L10n {
 
   @override
   String get phoneAppRulesLoosenBody =>
-      'Банковские и платёжные приложения могут обнаруживать автоматизацию и ограничивать вход или блокировать аккаунты. По умолчанию DSH не вводит пароли и не совершает платежи.';
+      'Банковские и платёжные приложения могут обнаруживать автоматизацию и ограничивать вход или блокировать аккаунты. По умолчанию Shubu не вводит пароли и не совершает платежи.';
 
   @override
   String get phoneAppRulesSkipStepsBody =>
@@ -21320,7 +21320,7 @@ class L10nRu extends L10n {
   String get phoneControlEnabledPending => 'Включено · Заработает после запуска движка';
 
   @override
-  String get phoneReturnAfterDone => 'Возвращаться в DSH Go по завершении';
+  String get phoneReturnAfterDone => 'Возвращаться в Shubu по завершении';
 
   @override
   String get phoneReturnAfterDoneHint => 'Сворачивает панель и открывает чат с результатом';
@@ -21342,7 +21342,7 @@ class L10nRu extends L10n {
   String get phoneEdgeGlow => 'Подсветка краёв экрана';
 
   @override
-  String get phoneEdgeGlowHint => 'Свечение по периметру экрана во время работы DSH';
+  String get phoneEdgeGlowHint => 'Свечение по периметру экрана во время работы Shubu';
 
   @override
   String get phoneSystemIsland => 'Показывать на системном островке';
@@ -21598,7 +21598,7 @@ class L10nRu extends L10n {
   String get phoneSelfCheckSaving => 'Сохранение…';
 
   @override
-  String get phoneSelfCheckSaved => 'Отчёт сохранён в Загрузки/DSH-Go';
+  String get phoneSelfCheckSaved => 'Отчёт сохранён в Загрузки/Shubu-Go';
 
   @override
   String get phoneSelfCheckSaveFailed => 'Не удалось сохранить отчёт.';
@@ -21940,15 +21940,15 @@ class L10nRu extends L10n {
 
   @override
   String get phoneBackgroundGuideBody =>
-      'Когда потребуется ваше подтверждение, появится карточка DSH Go; если её нельзя показать, придёт уведомление или откроется приложение.\n\nРазрешите уведомления и всплывающие оповещения для управления телефоном в системных настройках.';
+      'Когда потребуется ваше подтверждение, появится карточка Shubu; если её нельзя показать, придёт уведомление или откроется приложение.\n\nРазрешите уведомления и всплывающие оповещения для управления телефоном в системных настройках.';
 
   @override
   String get phoneBackgroundOemHint =>
-      'В системных разрешениях DSH Go рекомендуем включить «Отображение всплывающих окон в фоне» (название зависит от модели), чтобы приложение плавно возвращалось после завершения задачи.';
+      'В системных разрешениях Shubu рекомендуем включить «Отображение всплывающих окон в фоне» (название зависит от модели), чтобы приложение плавно возвращалось после завершения задачи.';
 
   @override
   String get phoneBackgroundReturnHint =>
-      'Если приложение не вернулось само, нажмите на уведомление «Задача выполнена · Посмотреть результат». Если уведомления или всплывающие окна в фоне заблокированы, вернитесь в DSH Go вручную.';
+      'Если приложение не вернулось само, нажмите на уведомление «Задача выполнена · Посмотреть результат». Если уведомления или всплывающие окна в фоне заблокированы, вернитесь в Shubu вручную.';
 
   @override
   String get phoneBackgroundGotIt => 'Понятно';
@@ -21961,7 +21961,7 @@ class L10nRu extends L10n {
       'Разрешите всплывающие оповещения для уведомлений управления телефоном';
 
   @override
-  String get phonePrivilegedUpgrade => 'Эта версия не поддерживает выбранный привилегированный канал. Обновите DSH Go.';
+  String get phonePrivilegedUpgrade => 'Эта версия не поддерживает выбранный привилегированный канал. Обновите Shubu.';
 
   @override
   String get phonePrivilegedSui => 'Sui';
@@ -21996,11 +21996,11 @@ class L10nRu extends L10n {
   String get phonePrivilegedSuggested => 'Рекомендуется';
 
   @override
-  String get phonePrivilegedRootRiskTitle => 'Предоставить DSH Go доступ Root?';
+  String get phonePrivilegedRootRiskTitle => 'Предоставить Shubu доступ Root?';
 
   @override
   String get phonePrivilegedRootRiskBody =>
-      'Magisk, KernelSU или APatch запросит подтверждение. После одобрения DSH Go запустит фоновую службу с правами Root.\n\nПовторный запрос после обрыва или перезагрузки выполняется только при включённой опции «Сохранять канал Root».';
+      'Magisk, KernelSU или APatch запросит подтверждение. После одобрения Shubu запустит фоновую службу с правами Root.\n\nПовторный запрос после обрыва или перезагрузки выполняется только при включённой опции «Сохранять канал Root».';
 
   @override
   String phoneKeepTitle(String mode) {
@@ -22016,15 +22016,15 @@ class L10nRu extends L10n {
 
   @override
   String get phoneKeepRootDescription =>
-      'После обрыва, перезапуска приложения или перезагрузки телефона DSH Go сам снова запросит доступ у Root-менеджера — решение остаётся за ним.';
+      'После обрыва, перезапуска приложения или перезагрузки телефона Shubu сам снова запросит доступ у Root-менеджера — решение остаётся за ним.';
 
   @override
   String get phoneKeepSharedDescription =>
-      'После обрыва, перезапуска приложения или перезагрузки телефона DSH Go сам переподключится по уже выданному разрешению и не будет запрашивать доступ заново.';
+      'После обрыва, перезапуска приложения или перезагрузки телефона Shubu сам переподключится по уже выданному разрешению и не будет запрашивать доступ заново.';
 
   @override
   String get phoneKeepAdbDescription =>
-      'После обрыва, перезапуска приложения или перезагрузки телефона DSH Go сам переподключится по Wi‑Fi с существующей парой. Если выдано разрешение для «Автовосстановления спецвозможностей», он также один раз попробует включить беспроводную отладку.';
+      'После обрыва, перезапуска приложения или перезагрузки телефона Shubu сам переподключится по Wi‑Fi с существующей парой. Если выдано разрешение для «Автовосстановления спецвозможностей», он также один раз попробует включить беспроводную отладку.';
 
   @override
   String get phoneKeepRestoring => 'Переподключение';
@@ -22131,7 +22131,7 @@ class L10nRu extends L10n {
 
   @override
   String get phoneSkillsLearnHint =>
-      'Успешные действия оформляются в черновики навыков; DSH использует их только после вашего одобрения';
+      'Успешные действия оформляются в черновики навыков; Shubu использует их только после вашего одобрения';
 
   @override
   String get phoneSkillsLearnOffHint =>
@@ -22150,14 +22150,14 @@ class L10nRu extends L10n {
 
   @override
   String get phoneSkillsEmpty =>
-      'Навыков пока нет. Когда управление телефоном выполнит задачу, DSH подготовит черновик навыка на ваше одобрение.';
+      'Навыков пока нет. Когда управление телефоном выполнит задачу, Shubu подготовит черновик навыка на ваше одобрение.';
 
   @override
   String get phoneSkillsDraftsEmpty => 'Нет черновиков на проверку';
 
   @override
   String get phoneSkillsFootnote =>
-      'Навык — это инструкция для DSH: в следующий раз при похожей задаче он сначала прочтёт её. Чем чаще он им пользуется, тем увереннее действует.';
+      'Навык — это инструкция для Shubu: в следующий раз при похожей задаче он сначала прочтёт её. Чем чаще он им пользуется, тем увереннее действует.';
 
   @override
   String phoneSkillStateActive(int uses) {
@@ -22188,11 +22188,11 @@ class L10nRu extends L10n {
   String get phoneSkillUse => 'Использовать навык';
 
   @override
-  String get phoneSkillLearnedTitle => 'DSH освоил новый способ';
+  String get phoneSkillLearnedTitle => 'Shubu освоил новый способ';
 
   @override
   String phoneSkillUpdateTitle(String name) {
-    return 'DSH предлагает улучшить «$name»';
+    return 'Shubu предлагает улучшить «$name»';
   }
 
   @override
@@ -22222,7 +22222,7 @@ class L10nRu extends L10n {
   String get phoneSkillLegacyTitle => 'Сохранённые ранее';
 
   @override
-  String get phoneSkillLegacyHint => 'Шаблоны из старой версии. DSH их не использует — можно удалить';
+  String get phoneSkillLegacyHint => 'Шаблоны из старой версии. Shubu их не использует — можно удалить';
 
   @override
   String get phoneSkillDelete => 'Удалить навык';
@@ -22233,7 +22233,7 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get phoneSkillDeleteBody => 'После удаления DSH перестанет его использовать.';
+  String get phoneSkillDeleteBody => 'После удаления Shubu перестанет его использовать.';
 
   @override
   String get phoneSkillRestore => 'Вернуть предыдущую версию';
@@ -22273,7 +22273,7 @@ class L10nRu extends L10n {
 
   @override
   String get phoneSkillEditHint =>
-      'Конкретные имена, номера и текст записывайте как <параметр> — DSH подставит их из текущего запроса.';
+      'Конкретные имена, номера и текст записывайте как <параметр> — Shubu подставит их из текущего запроса.';
 
   @override
   String get phoneSkillRecent => 'Недавние запуски';
@@ -22598,7 +22598,7 @@ class L10nRu extends L10n {
 
   @override
   String get phoneModeAutoNote =>
-      'Системные настройки и экраны разрешений, пароли и коды подтверждения, а также сам DSH Go остаются за вами. Банковские и платёжные приложения по умолчанию не затрагиваются — это можно изменить в настройках.';
+      'Системные настройки и экраны разрешений, пароли и коды подтверждения, а также сам Shubu остаются за вами. Банковские и платёжные приложения по умолчанию не затрагиваются — это можно изменить в настройках.';
 
   @override
   String get phoneModeAutoUnlockNote =>
@@ -22617,7 +22617,7 @@ class L10nRu extends L10n {
   String get phoneYoursSecrets => 'Пароли и коды подтверждения';
 
   @override
-  String get phoneYoursOwnApp => 'Сам DSH Go';
+  String get phoneYoursOwnApp => 'Сам Shubu';
 
   @override
   String get phoneYoursDenyList =>
@@ -22642,10 +22642,10 @@ class L10nRu extends L10n {
   String get phoneUnlockSecretsHint => 'Ввод паролей, кодов подтверждения и платёжных паролей';
 
   @override
-  String get phoneUnlockOwnApp => 'Сам DSH Go';
+  String get phoneUnlockOwnApp => 'Сам Shubu';
 
   @override
-  String get phoneUnlockOwnAppHint => 'Чтение и открытие экранов DSH Go';
+  String get phoneUnlockOwnAppHint => 'Чтение и открытие экранов Shubu';
 
   @override
   String get phoneUnlockBusy => 'Выполняется задача — включить можно после завершения';
@@ -22686,7 +22686,7 @@ class L10nRu extends L10n {
   String get phoneUnlockConfirmSecretsTitle => 'Разрешить ИИ вводить пароли и коды?';
 
   @override
-  String get phoneUnlockConfirmOwnAppTitle => 'Разрешить ИИ читать экраны DSH Go?';
+  String get phoneUnlockConfirmOwnAppTitle => 'Разрешить ИИ читать экраны Shubu?';
 
   @override
   String get phoneUnlockCanTitle => 'После включения ИИ сможет';
@@ -22733,10 +22733,10 @@ class L10nRu extends L10n {
   String get phoneUnlockSecretsRisk2 => 'Может быть выполнен нежелательный платёж или перевод';
 
   @override
-  String get phoneUnlockOwnAppCan1 => 'Открывать страницы DSH Go; нажатия и ввод остаются заблокированными';
+  String get phoneUnlockOwnAppCan1 => 'Открывать страницы Shubu; нажатия и ввод остаются заблокированными';
 
   @override
-  String get phoneUnlockOwnAppCan2 => 'Читать чаты и настройки на экранах DSH Go';
+  String get phoneUnlockOwnAppCan2 => 'Читать чаты и настройки на экранах Shubu';
 
   @override
   String get phoneUnlockOwnAppRisk1 => 'Текст на этих экранах может содержать инструкции, вводящие ИИ в заблуждение';
@@ -22754,7 +22754,7 @@ class L10nRu extends L10n {
 
   @override
   String get phoneUnlockDisclaimer3 =>
-      'Ответственность за возможную потерю аккаунтов, средств, данных или повреждение устройства несёте вы. DSH Go и его разработчики не несут ответственности.';
+      'Ответственность за возможную потерю аккаунтов, средств, данных или повреждение устройства несёте вы. Shubu и его разработчики не несут ответственности.';
 
   @override
   String get phoneUnlockDisclaimer4 =>
@@ -22781,7 +22781,7 @@ class L10nRu extends L10n {
 
   @override
   String get searchKwPhoneUnlock =>
-      'снятие ограничений,разблокировка,пароли,коды,системные настройки,сам DSH Go,риски,отказ от ответственности';
+      'снятие ограничений,разблокировка,пароли,коды,системные настройки,сам Shubu,риски,отказ от ответственности';
 
   @override
   String get pluginConfigUnsaved => 'Не сохранено';
@@ -23247,7 +23247,7 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get pluginsImportLocalInvalid => 'Выберите пакет плагина DSH в формате .tgz, собранный через npm pack.';
+  String get pluginsImportLocalInvalid => 'Выберите пакет плагина Shubu в формате .tgz, собранный через npm pack.';
 
   @override
   String get pluginsImportLocalTooLarge => 'Пакет слишком большой: максимум 32 МБ в архиве и 128 МБ после распаковки.';
@@ -23293,7 +23293,7 @@ class L10nRu extends L10n {
   String get pluginsFileWriteFailed => 'Не удалось записать файл';
 
   @override
-  String get pluginsProfileTitle => 'Настройки DSH Go';
+  String get pluginsProfileTitle => 'Настройки Shubu';
 
   @override
   String get pluginsGistTokenInvalid => 'Токен GitHub недействителен или не имеет права gist';
@@ -23328,7 +23328,7 @@ class L10nRu extends L10n {
   String get pluginsReadingPlugins => 'Загрузка плагинов…';
 
   @override
-  String get pluginsDshOfficial => 'Официальный DSH';
+  String get pluginsDshOfficial => 'Официальный Shubu';
 
   @override
   String get pluginsOfficialToggleOnly =>
@@ -23341,7 +23341,7 @@ class L10nRu extends L10n {
   String get pluginsNoThirdParty => 'Сторонних плагинов пока нет';
 
   @override
-  String get pluginsPluginsDescription => 'Плагины добавляют в DSH инструменты, память и модели';
+  String get pluginsPluginsDescription => 'Плагины добавляют в Shubu инструменты, память и модели';
 
   @override
   String get pluginsBrowseMarket => 'Открыть каталог плагинов';
@@ -23422,7 +23422,7 @@ class L10nRu extends L10n {
 
   @override
   String pluginsInstalledRemoteRestart(String name, String host) {
-    return 'Плагин «$name» установлен. Перезапустите DSH на $host, чтобы применить.';
+    return 'Плагин «$name» установлен. Перезапустите Shubu на $host, чтобы применить.';
   }
 
   @override
@@ -23457,7 +23457,7 @@ class L10nRu extends L10n {
 
   @override
   String pluginsBuildScriptWarning(String host) {
-    return 'Скрипты выполняются на $host с правами DSH и могут читать/записывать файлы и выходить в сеть.\n\nРазрешайте только для доверенных плагинов.';
+    return 'Скрипты выполняются на $host с правами Shubu и могут читать/записывать файлы и выходить в сеть.\n\nРазрешайте только для доверенных плагинов.';
   }
 
   @override
@@ -23503,7 +23503,7 @@ class L10nRu extends L10n {
 
   @override
   String get pluginsCommandAfterInstall =>
-      'После установки перезапустите DSH на том компьютере и обновите список здесь';
+      'После установки перезапустите Shubu на том компьютере и обновите список здесь';
 
   @override
   String get pluginsError => 'Ошибка';
@@ -23643,14 +23643,14 @@ class L10nRu extends L10n {
   String get pluginsMissingFiles => 'Файлы плагина отсутствуют. Переустановите его.';
 
   @override
-  String get pluginsNotDshPlugin => 'Это не плагин DSH — загрузка невозможна';
+  String get pluginsNotDshPlugin => 'Это не плагин Shubu — загрузка невозможна';
 
   @override
-  String get pluginsIncompatible => 'Несовместимо с этой версией DSH — не загружено';
+  String get pluginsIncompatible => 'Несовместимо с этой версией Shubu — не загружено';
 
   @override
   String pluginsRequiresDshVersion(String requiredVersion, String currentVersion) {
-    return 'Требуется DSH $requiredVersion, установлена $currentVersion — не загружено';
+    return 'Требуется Shubu $requiredVersion, установлена $currentVersion — не загружено';
   }
 
   @override
@@ -23929,7 +23929,7 @@ class L10nRu extends L10n {
 
   @override
   String get pluginsNotificationSettingsFailed =>
-      'Не удалось открыть системные настройки. Включите уведомления в «Настройки › Приложения › DSH Go › Уведомления».';
+      'Не удалось открыть системные настройки. Включите уведомления в «Настройки › Приложения › Shubu › Уведомления».';
 
   @override
   String get pluginsSystemNotificationsOff => 'Системные уведомления отключены';
@@ -23971,7 +23971,7 @@ class L10nRu extends L10n {
   String get pluginsTestNotificationBody => 'Уведомления, звук и баннеры работают корректно';
 
   @override
-  String get pluginsTestNotificationPublic => 'Тест уведомлений DSH';
+  String get pluginsTestNotificationPublic => 'Тест уведомлений Shubu';
 
   @override
   String get pluginsTestNotificationSent => 'Тестовое уведомление отправлено';
@@ -24159,7 +24159,7 @@ class L10nRu extends L10n {
 
   @override
   String pluginsRemoteRestartToApply(String host) {
-    return 'Перезапустите DSH на $host, чтобы применить';
+    return 'Перезапустите Shubu на $host, чтобы применить';
   }
 
   @override
@@ -24277,7 +24277,7 @@ class L10nRu extends L10n {
   String get pluginsShareOpenFailed => 'Не удалось открыть этот код конфигурации';
 
   @override
-  String get pluginsPluginShareTitle => 'Плагин DSH Go';
+  String get pluginsPluginShareTitle => 'Плагин Shubu';
 
   @override
   String get pluginsShareSheetOpenFailed => 'Не удалось открыть меню «Поделиться»';
@@ -24329,7 +24329,7 @@ class L10nRu extends L10n {
 
   @override
   String pluginsUninstalledRestartRemote(String title, String host) {
-    return 'Плагин «$title» удалён. Перезапустите DSH на $host для полного удаления.';
+    return 'Плагин «$title» удалён. Перезапустите Shubu на $host для полного удаления.';
   }
 
   @override
@@ -24343,7 +24343,7 @@ class L10nRu extends L10n {
 
   @override
   String pluginsEnabledRestartRemote(String host) {
-    return 'Включено. Перезапустите DSH на $host, чтобы применить.';
+    return 'Включено. Перезапустите Shubu на $host, чтобы применить.';
   }
 
   @override
@@ -24351,7 +24351,7 @@ class L10nRu extends L10n {
 
   @override
   String pluginsDisabledRestartRemote(String host) {
-    return 'Отключено. Перезапустите DSH на $host, чтобы применить.';
+    return 'Отключено. Перезапустите Shubu на $host, чтобы применить.';
   }
 
   @override
@@ -24361,19 +24361,19 @@ class L10nRu extends L10n {
 
   @override
   String get pluginsPermissionLocalThirdParty =>
-      'Работает с правами DSH вне песочницы рабочей области: может читать и изменять файлы, выполнять команды, получать доступ к API-ключам и разрешённому хранилищу телефона.\nСторонний плагин — не проверен DSH.';
+      'Работает с правами Shubu вне песочницы рабочей области: может читать и изменять файлы, выполнять команды, получать доступ к API-ключам и разрешённому хранилищу телефона.\nСторонний плагин — не проверен Shubu.';
 
   @override
   String get pluginsPermissionLocalTrusted =>
-      'Работает с правами DSH вне песочницы рабочей области: может читать и изменять файлы, выполнять команды, получать доступ к API-ключам и разрешённому хранилищу телефона.\nУстанавливайте только доверенные плагины.';
+      'Работает с правами Shubu вне песочницы рабочей области: может читать и изменять файлы, выполнять команды, получать доступ к API-ключам и разрешённому хранилищу телефона.\nУстанавливайте только доверенные плагины.';
 
   @override
   String get pluginsPermissionRemoteThirdParty =>
-      'Работает с правами DSH вне песочницы рабочей области: может читать и изменять файлы, выполнять команды и получать доступ к API-ключам.\nСторонний плагин — не проверен DSH.';
+      'Работает с правами Shubu вне песочницы рабочей области: может читать и изменять файлы, выполнять команды и получать доступ к API-ключам.\nСторонний плагин — не проверен Shubu.';
 
   @override
   String get pluginsPermissionRemoteTrusted =>
-      'Работает с правами DSH вне песочницы рабочей области: может читать и изменять файлы, выполнять команды и получать доступ к API-ключам.\nУстанавливайте только доверенные плагины.';
+      'Работает с правами Shubu вне песочницы рабочей области: может читать и изменять файлы, выполнять команды и получать доступ к API-ключам.\nУстанавливайте только доверенные плагины.';
 
   @override
   String pluginsSelectedQrCount(int count) {
@@ -24711,7 +24711,7 @@ class L10nRu extends L10n {
 
   @override
   String plugslotsIssueNeedsApp(String version) {
-    return 'Требуется DSH Go $version или новее';
+    return 'Требуется Shubu $version или новее';
   }
 
   @override
@@ -24878,7 +24878,7 @@ class L10nRu extends L10n {
   String get plugslotsPickerFailed => 'Не удалось передать файлы плагину. Попробуйте снова';
 
   @override
-  String get plugslotsWebPlacesTitle => 'В DSH Web';
+  String get plugslotsWebPlacesTitle => 'В Shubu Web';
 
   @override
   String get plugslotsPlaceBesideComposer => 'Рядом с полем ввода';
@@ -25316,17 +25316,17 @@ class L10nRu extends L10n {
 
   @override
   String get remoteManagedHelp =>
-      'Автоматически запускает или использует управляемый DSH. Живой экземпляр, который нельзя переиспользовать, не заменяется автоматически.';
+      'Автоматически запускает или использует управляемый Shubu. Живой экземпляр, который нельзя переиспользовать, не заменяется автоматически.';
 
   @override
   String get remoteAttachOnlyHelp =>
-      'Только перенаправляет трафик на заданный порт 127.0.0.1 на сервере — не запускает, не останавливает и не перезапускает DSH.';
+      'Только перенаправляет трафик на заданный порт 127.0.0.1 на сервере — не запускает, не останавливает и не перезапускает Shubu.';
 
   @override
-  String get remoteDshPort => 'Удалённый порт DSH';
+  String get remoteDshPort => 'Удалённый порт Shubu';
 
   @override
-  String get remoteDshToken => 'Токен входа DSH';
+  String get remoteDshToken => 'Токен входа Shubu';
 
   @override
   String get remoteDshTokenHelp =>
@@ -25334,7 +25334,7 @@ class L10nRu extends L10n {
 
   @override
   String get remoteAttachWorkingDirectoryHelp =>
-      'Для существующих экземпляров домашняя папка не определяется автоматически. Укажите абсолютный путь или оставьте пустым для папки DSH по умолчанию.';
+      'Для существующих экземпляров домашняя папка не определяется автоматически. Укажите абсолютный путь или оставьте пустым для папки Shubu по умолчанию.';
 
   @override
   String get remoteSshCompression => 'Сжатие SSH';
@@ -25344,21 +25344,21 @@ class L10nRu extends L10n {
       'Включено по умолчанию. Согласуется после авторизации; если сервер не поддерживает, автоматически отключается.';
 
   @override
-  String get remoteRestartManaged => 'Перезапустить управляемый DSH';
+  String get remoteRestartManaged => 'Перезапустить управляемый Shubu';
 
   @override
   String get remoteRestartManagedWarning =>
-      'Удалённый DSH, отслеживаемый приложением, будет остановлен и перезапущен — это может прервать другие клиенты и активные чаты.\n\nУбедитесь, что им сейчас никто не пользуется. Обычная проверка подключения этого не делает.';
+      'Удалённый Shubu, отслеживаемый приложением, будет остановлен и перезапущен — это может прервать другие клиенты и активные чаты.\n\nУбедитесь, что им сейчас никто не пользуется. Обычная проверка подключения этого не делает.';
 
   @override
   String get remoteErrSharedInstance =>
-      'Управляемый DSH уже запущен на хосте, но его команда запуска отличается или отсутствует журнал запуска.\n\nЧтобы не мешать общему использованию, он не был перезапущен автоматически. Проверьте настройки, выберите «Только подключение» или нажмите «Перезапустить управляемый DSH» в «Изменить хост».';
+      'Управляемый Shubu уже запущен на хосте, но его команда запуска отличается или отсутствует журнал запуска.\n\nЧтобы не мешать общему использованию, он не был перезапущен автоматически. Проверьте настройки, выберите «Только подключение» или нажмите «Перезапустить управляемый Shubu» в «Изменить хост».';
 
   @override
-  String get remoteErrAttachSettings => 'Укажите корректный удалённый порт DSH и токен запуска';
+  String get remoteErrAttachSettings => 'Укажите корректный удалённый порт Shubu и токен запуска';
 
   @override
-  String get remoteDshAttached => 'Подключено к существующему DSH';
+  String get remoteDshAttached => 'Подключено к существующему Shubu';
 
   @override
   String get remoteConnectionSettings => 'Настройки подключения';
@@ -25376,7 +25376,7 @@ class L10nRu extends L10n {
   String get remoteStepVerifyHostKey => 'Проверка отпечатка хоста';
 
   @override
-  String get remoteStepStartDsh => 'Запуск DSH';
+  String get remoteStepStartDsh => 'Запуск Shubu';
 
   @override
   String get remoteStepTunnel => 'Создание туннеля';
@@ -25434,10 +25434,10 @@ class L10nRu extends L10n {
   String get remoteErrHostNotOwned => 'Хост не принадлежит вашему аккаунту DSH Remote';
 
   @override
-  String get remoteErrUpdateNeeded => 'Несовпадение версий. Обновите DSH Go и плагин Remote на хосте';
+  String get remoteErrUpdateNeeded => 'Несовпадение версий. Обновите Shubu и плагин Remote на хосте';
 
   @override
-  String get remoteErrVersionIncompatible => 'Нужно обновить DSH или плагин Remote на хосте';
+  String get remoteErrVersionIncompatible => 'Нужно обновить Shubu или плагин Remote на хосте';
 
   @override
   String get remoteErrSignInTimeout => 'Время ожидания входа истекло';
@@ -25474,11 +25474,11 @@ class L10nRu extends L10n {
 
   @override
   String remoteBootstrapReusePort(int port) {
-    return 'Используется запущенный DSH (порт $port)';
+    return 'Используется запущенный Shubu (порт $port)';
   }
 
   @override
-  String get remoteBootstrapStarting => 'Запуск удалённого DSH…';
+  String get remoteBootstrapStarting => 'Запуск удалённого Shubu…';
 
   @override
   String remoteErrCommandNotFound(String command) {
@@ -25493,13 +25493,13 @@ class L10nRu extends L10n {
   String get remoteStartCommandExample => 'Пример команды запуска: ~/.nvm/versions/node/v22.0.0/bin/dsh web';
 
   @override
-  String get remoteErrDshStartTimeout => 'Превышено время запуска удалённого DSH';
+  String get remoteErrDshStartTimeout => 'Превышено время запуска удалённого Shubu';
 
   @override
-  String get remoteErrDshExited => 'Удалённый DSH сразу завершился после запуска';
+  String get remoteErrDshExited => 'Удалённый Shubu сразу завершился после запуска';
 
   @override
-  String get remoteErrDshStart => 'Не удалось запустить удалённый DSH';
+  String get remoteErrDshStart => 'Не удалось запустить удалённый Shubu';
 
   @override
   String remoteExitCode(int code) {
@@ -25519,32 +25519,32 @@ class L10nRu extends L10n {
   String get remoteHostTrustCancelled => 'Доверие к хосту отменено';
 
   @override
-  String get remoteCheckingDsh => 'Проверка удалённого DSH…';
+  String get remoteCheckingDsh => 'Проверка удалённого Shubu…';
 
   @override
-  String get remoteErrDshPort => 'Удалённый порт DSH недоступен';
+  String get remoteErrDshPort => 'Удалённый порт Shubu недоступен';
 
   @override
-  String get remoteDshReused => 'Используется уже запущенный на хосте DSH';
+  String get remoteDshReused => 'Используется уже запущенный на хосте Shubu';
 
   @override
-  String get remoteDshStarted => 'DSH запущен на хосте';
+  String get remoteDshStarted => 'Shubu запущен на хосте';
 
   @override
   String get remoteErrDshTokenRejected =>
-      'Удалённый DSH отклонил токен и не был перезапущен автоматически. Проверьте токен или перезапустите управляемый экземпляр в «Изменить хост».';
+      'Удалённый Shubu отклонил токен и не был перезапущен автоматически. Проверьте токен или перезапустите управляемый экземпляр в «Изменить хост».';
 
   @override
-  String get remoteErrDshSignIn => 'Не удалось войти в удалённый DSH';
+  String get remoteErrDshSignIn => 'Не удалось войти в удалённый Shubu';
 
   @override
-  String get remoteErrDshTunnel => 'Не удалось подключиться к DSH через туннель';
+  String get remoteErrDshTunnel => 'Не удалось подключиться к Shubu через туннель';
 
   @override
-  String get remoteErrDshSignInExpired => 'Сессия удалённого DSH истекла';
+  String get remoteErrDshSignInExpired => 'Сессия удалённого Shubu истекла';
 
   @override
-  String get remoteErrDshStopped => 'Удалённый DSH остановлен';
+  String get remoteErrDshStopped => 'Удалённый Shubu остановлен';
 
   @override
   String get remoteErrSshDisconnected => 'SSH-соединение разорвано';
@@ -26181,7 +26181,7 @@ class L10nRu extends L10n {
   String get remoteSwitchHost => 'Сменить хост';
 
   @override
-  String get remoteThisPhoneDsh => 'DSH на этом телефоне';
+  String get remoteThisPhoneDsh => 'Shubu на этом телефоне';
 
   @override
   String get remoteRemoteLabel => 'Удалённо';
@@ -26236,13 +26236,13 @@ class L10nRu extends L10n {
   String get remoteConsole => 'Удалённая консоль';
 
   @override
-  String get remoteHostsIntro => 'Продолжайте работать с DSH на компьютере или сервере прямо с телефона';
+  String get remoteHostsIntro => 'Продолжайте работать с Shubu на компьютере или сервере прямо с телефона';
 
   @override
   String get remoteSshHosts => 'SSH-хосты';
 
   @override
-  String get remoteSshRequirements => 'На хосте должен быть включён SSH и установлен DSH';
+  String get remoteSshRequirements => 'На хосте должен быть включён SSH и установлен Shubu';
 
   @override
   String get remoteAddSshHost => 'Добавить SSH-хост';
@@ -26312,7 +26312,7 @@ class L10nRu extends L10n {
 
   @override
   String remoteHostOfflineHint(String name) {
-    return '«$name» не в сети. Запустите DSH на этом компьютере и попробуйте снова.';
+    return '«$name» не в сети. Запустите Shubu на этом компьютере и попробуйте снова.';
   }
 
   @override
@@ -26328,14 +26328,14 @@ class L10nRu extends L10n {
   String get remoteNoHosts => 'Хостов пока нет';
 
   @override
-  String get remoteRelaySetupHelp => 'Установите плагин Remote в DSH на хосте и войдите в аккаунт';
+  String get remoteRelaySetupHelp => 'Установите плагин Remote в Shubu на хосте и войдите в аккаунт';
 
   @override
   String get remoteRelaySignOutTitle => 'Выйти из DSH Remote?';
 
   @override
   String get remoteRelaySignOutBody =>
-      'Этот телефон будет удалён из аккаунта. DSH и чаты на ваших хостах не пострадают, вы сможете войти снова в любой момент.';
+      'Этот телефон будет удалён из аккаунта. Shubu и чаты на ваших хостах не пострадают, вы сможете войти снова в любой момент.';
 
   @override
   String get remoteRelaySignInTitle => 'Вход в DSH Remote';
@@ -26392,7 +26392,7 @@ class L10nRu extends L10n {
 
   @override
   String get remoteDeleteHostBody =>
-      'Настройки хоста, сохранённый пароль и приватный ключ будут удалены с телефона. DSH и чаты на хосте не пострадают.';
+      'Настройки хоста, сохранённый пароль и приватный ключ будут удалены с телефона. Shubu и чаты на хосте не пострадают.';
 
   @override
   String remoteErrReadKey(String error) {
@@ -26410,7 +26410,7 @@ class L10nRu extends L10n {
   String get remoteEditHost => 'Изменить хост';
 
   @override
-  String get remoteSshHostIntro => 'Подключение к DSH на компьютере или сервере';
+  String get remoteSshHostIntro => 'Подключение к Shubu на компьютере или сервере';
 
   @override
   String get remoteHostBasicInfo => 'Основное';
@@ -26872,12 +26872,12 @@ class L10nRu extends L10n {
 
   @override
   String remoteHostKeyVerifyCommand(String command) {
-    return 'Выполните $command на хосте, чтобы сверить этот отпечаток. Если отпечаток изменится, DSH заблокирует подключение.';
+    return 'Выполните $command на хосте, чтобы сверить этот отпечаток. Если отпечаток изменится, Shubu заблокирует подключение.';
   }
 
   @override
   String remoteSshInstallCommand(String command) {
-    return 'DSH ещё не установлен? Выполните на хосте $command';
+    return 'Shubu ещё не установлен? Выполните на хосте $command';
   }
 
   @override
@@ -27246,7 +27246,7 @@ class L10nRu extends L10n {
   String get execHostLocal => 'Этот хост';
 
   @override
-  String get execHostLocalHint => 'Команды и файлы остаются на машине, где запущен DSH';
+  String get execHostLocalHint => 'Команды и файлы остаются на машине, где запущен Shubu';
 
   @override
   String get execHostHint =>
@@ -27285,7 +27285,7 @@ class L10nRu extends L10n {
   String get execHostEmptyTitle => 'Пока нет компьютеров для выполнения';
 
   @override
-  String get execHostEmptyRemote => 'Добавьте Host в ~/.ssh/config на компьютере с DSH, и он появится здесь.';
+  String get execHostEmptyRemote => 'Добавьте Host в ~/.ssh/config на компьютере с Shubu, и он появится здесь.';
 
   @override
   String get execHostEmptyLocal =>
@@ -27379,7 +27379,7 @@ class L10nRu extends L10n {
 
   @override
   String get remotePairNeedsDeepSeekBody =>
-      'Сначала войдите в аккаунт DeepSeek в DSH Go.\n\nПри сопряжении передаётся только ID аккаунта для подписи этого телефона — без пароля, Cookie и токенов.';
+      'Сначала войдите в аккаунт DeepSeek в Shubu.\n\nПри сопряжении передаётся только ID аккаунта для подписи этого телефона — без пароля, Cookie и токенов.';
 
   @override
   String get remotePairScanHint => 'Наведите камеру на QR-код сопряжения в плагине Remote на компьютере';
@@ -27487,7 +27487,7 @@ class L10nRu extends L10n {
   String get remotePairScanAgain => 'Сканировать снова';
 
   @override
-  String get remotePairErrInvalidCode => 'Это не QR-код сопряжения DSH Go';
+  String get remotePairErrInvalidCode => 'Это не QR-код сопряжения Shubu';
 
   @override
   String get remotePairErrOtherServer => 'Этот QR-код от другого сервера Remote';
@@ -27562,13 +27562,13 @@ class L10nRu extends L10n {
   String get stateRemoteUploadTooLarge => 'Файл превышает лимит размера протокола удалённой загрузки';
 
   @override
-  String get remoteWebTitle => 'DSH Web';
+  String get remoteWebTitle => 'Shubu Web';
 
   @override
-  String get remoteWebOpening => 'Открытие DSH Web…';
+  String get remoteWebOpening => 'Открытие Shubu Web…';
 
   @override
-  String get remoteWebFailed => 'Не удалось открыть DSH Web';
+  String get remoteWebFailed => 'Не удалось открыть Shubu Web';
 
   @override
   String get remoteWebRefresh => 'Обновить главную';
@@ -27581,7 +27581,7 @@ class L10nRu extends L10n {
 
   @override
   String get remoteWebHostNotReady =>
-      'Веб-версия хоста ещё не готова. Запустите DSH Web и обновите плагин Remote до версии 0.6.6 или выше.';
+      'Веб-версия хоста ещё не готова. Запустите Shubu Web и обновите плагин Remote до версии 0.6.6 или выше.';
 
   @override
   String get remoteWebReconnect => 'Подключение прервано. Переподключитесь к хосту и откройте снова.';
@@ -27651,7 +27651,7 @@ class L10nRu extends L10n {
 
   @override
   String get riskPetOverlayBody =>
-      'Включите «Поверх других приложений» для DSH Go в настройках, чтобы питомец мог отображаться в любых приложениях.';
+      'Включите «Поверх других приложений» для Shubu в настройках, чтобы питомец мог отображаться в любых приложениях.';
 
   @override
   String get riskPetOverlayAction => 'Открыть настройки';
@@ -27667,19 +27667,19 @@ class L10nRu extends L10n {
 
   @override
   String askAiAboutApp(String question) {
-    return 'О приложении DSH Go: $question';
+    return 'О приложении Shubu: $question';
   }
 
   @override
   String askAiWithGuide(String question) {
-    return 'О приложении DSH Go: $question\nОтветьте по приложенному руководству.';
+    return 'О приложении Shubu: $question\nОтветьте по приложенному руководству.';
   }
 
   @override
-  String get askAiNoGuide => 'На этом хосте нет руководства DSH Go, поэтому ответы могут быть неточными';
+  String get askAiNoGuide => 'На этом хосте нет руководства Shubu, поэтому ответы могут быть неточными';
 
   @override
-  String get askAiQuestionOverview => 'Что умеет DSH Go и с чего лучше начать?';
+  String get askAiQuestionOverview => 'Что умеет Shubu и с чего лучше начать?';
 
   @override
   String get askAiQuestionPhoneControl => 'Как работает управление телефоном и какие есть риски?';
@@ -27806,7 +27806,7 @@ class L10nRu extends L10n {
   String get searchKwDnd => 'не беспокоить,Shizuku,Sui,Root,ADB,фон,виртуальный экран';
 
   @override
-  String get searchKwEngine => 'движок,среда,запуск,остановка,перезапуск,DSH';
+  String get searchKwEngine => 'движок,среда,запуск,остановка,перезапуск,Shubu';
 
   @override
   String get searchKwBackground => 'работа в фоне,фон,батарея,оптимизация батареи,автозапуск,выгружает';
@@ -27837,7 +27837,7 @@ class L10nRu extends L10n {
   String get searchKwWebSearch => 'поиск,интернет,веб,API-ключ';
 
   @override
-  String get searchKwGeneral => 'общие,настройки веба,DSH Web';
+  String get searchKwGeneral => 'общие,настройки веба,Shubu Web';
 
   @override
   String get searchKwPluginInventory => 'список плагинов,установленные плагины,пакеты';
@@ -27892,7 +27892,7 @@ class L10nRu extends L10n {
   String get searchKwShareConfig => 'поделиться,экспорт настроек,код конфигурации,настройки';
 
   @override
-  String get searchKwOpenWeb => 'веб,браузер,DSH Web,веб-интерфейс';
+  String get searchKwOpenWeb => 'веб,браузер,Shubu Web,веб-интерфейс';
 
   @override
   String get searchKwSafeMode => 'безопасный режим,выход из безопасного режима,диагностика,сбой плагинов';
@@ -28646,7 +28646,7 @@ class L10nRu extends L10n {
 
   @override
   String get shellOfficialChannelsMessage =>
-      'Появились поддельные сайты и модифицированные сборки, выдающие себя за DSH Go — они могут содержать вредоносный код. Скачивайте приложение только по официальным ссылкам ниже и никогда из сторонних источников.';
+      'Появились поддельные сайты и модифицированные сборки, выдающие себя за Shubu — они могут содержать вредоносный код. Скачивайте приложение только по официальным ссылкам ниже и никогда из сторонних источников.';
 
   @override
   String get shellOfficialDownloadSection => 'Единственные официальные каналы загрузки';
@@ -28673,7 +28673,7 @@ class L10nRu extends L10n {
 
   @override
   String get shellUsageTermsBody =>
-      'DSH Go — неофициальное приложение с открытым исходным кодом на базе DeepSeek Harness (AGPL-3.0). Для выбранных моделей, удалённых хостов и плагинов действуют их собственные условия.';
+      'Shubu — неофициальное приложение с открытым исходным кодом на базе DeepSeek Harness (AGPL-3.0). Для выбранных моделей, удалённых хостов и плагинов действуют их собственные условия.';
 
   @override
   String get shellUsageDisclaimerTitle => 'Риски и отказ от ответственности';
@@ -29119,7 +29119,7 @@ class L10nRu extends L10n {
   String get shellSeatIsland => 'Встроенный веб';
 
   @override
-  String get shellSeatWeb => 'Открыть в DSH Web';
+  String get shellSeatWeb => 'Открыть в Shubu Web';
 
   @override
   String get shellPlugins => 'Плагины';
@@ -29351,7 +29351,7 @@ class L10nRu extends L10n {
   String get shellConfigSlotName => 'Неверный формат имени слота';
 
   @override
-  String get shellConfigUnknownSlot => 'В текущей версии DSH такого слота пока нет — сохранено на будущее';
+  String get shellConfigUnknownSlot => 'В текущей версии Shubu такого слота пока нет — сохранено на будущее';
 
   @override
   String get shellConfigUnseatableSlot => 'Здесь нельзя размещать плагины';
@@ -29442,12 +29442,12 @@ class L10nRu extends L10n {
 
   @override
   String shellSkillInstallPrompt(String skill) {
-    return 'Установите на этом хосте навык интерфейса DSH Go $skill:';
+    return 'Установите на этом хосте навык интерфейса Shubu $skill:';
   }
 
   @override
   String shellSkillInstallDirectory(String skill) {
-    return '1. Создайте целевую папку `\$DSH_HOME/skills/$skill/` при необходимости (или `~/.dsh/skills/$skill/`, если переменная DSH_HOME не задана).';
+    return '1. Создайте целевую папку `\$Shubu_HOME/skills/$skill/` при необходимости (или `~/.dsh/skills/$skill/`, если переменная Shubu_HOME не задана).';
   }
 
   @override
@@ -29642,7 +29642,7 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get autoResumeWaitingBody => 'Если продолжить, DSH возобновит работу с места остановки';
+  String get autoResumeWaitingBody => 'Если продолжить, Shubu возобновит работу с места остановки';
 
   @override
   String autoResumeMoving(int count) {
@@ -29772,7 +29772,7 @@ class L10nRu extends L10n {
 
   @override
   String get slimStepMessage =>
-      'DSH Go умеет многое. Ненужное можно скрыть и вернуть в любой момент в Настройках › Интерфейс.';
+      'Shubu умеет многое. Ненужное можно скрыть и вернуть в любой момент в Настройках › Интерфейс.';
 
   @override
   String get slimStepFull => 'Полный';
@@ -30227,7 +30227,7 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get porchPairWaitingBody => 'Они ответят при следующем открытии DSH Go, после чего появятся в списке соседей';
+  String get porchPairWaitingBody => 'Они ответят при следующем открытии Shubu, после чего появятся в списке соседей';
 
   @override
   String get porchPairRefused => 'Не удалось связаться';
@@ -30526,7 +30526,7 @@ class L10nRu extends L10n {
 
   @override
   String get speechCallEndNoRecognizerSignedIn =>
-      'Не удалось распознать речь в звонке: при этом подключении аккаунт не может оплачивать голос DeepSeek (устаревший DSH или соединение через DSH Remote).\n\nДобавьте API-ключ DeepSeek в настройках или скачайте голосовую модель в «Настройки › Голос».';
+      'Не удалось распознать речь в звонке: при этом подключении аккаунт не может оплачивать голос DeepSeek (устаревший Shubu или соединение через DSH Remote).\n\nДобавьте API-ключ DeepSeek в настройках или скачайте голосовую модель в «Настройки › Голос».';
 
   @override
   String get speechCallEndNoRecognizer =>
@@ -30652,39 +30652,39 @@ class L10nRu extends L10n {
     String _temp0 = intl.Intl.pluralLogic(
       hours,
       locale: localeName,
-      other: 'Китёнок уже $hours часа составляет тебе компанию в DSH Go~',
-      many: 'Китёнок уже $hours часов составляет тебе компанию в DSH Go~',
-      few: 'Китёнок уже $hours часа составляет тебе компанию в DSH Go~',
-      one: 'Китёнок уже $hours час составляет тебе компанию в DSH Go~',
-      zero: 'Китёнок уже полчаса составляет тебе компанию в DSH Go~',
+      other: 'Китёнок уже $hours часа составляет тебе компанию в Shubu~',
+      many: 'Китёнок уже $hours часов составляет тебе компанию в Shubu~',
+      few: 'Китёнок уже $hours часа составляет тебе компанию в Shubu~',
+      one: 'Китёнок уже $hours час составляет тебе компанию в Shubu~',
+      zero: 'Китёнок уже полчаса составляет тебе компанию в Shubu~',
     );
     return '$_temp0';
   }
 
   @override
   String get starPromptBody =>
-      'DSH Go — бесплатный проект с открытым исходным кодом. Если он сделал твой телефон чуть удобнее, поставь, пожалуйста, Star — для этого китёнка это огромная поддержка!';
+      'Shubu — бесплатный проект с открытым исходным кодом. Если он сделал твой телефон чуть удобнее, поставь, пожалуйста, Star — для этого китёнка это огромная поддержка!';
 
   @override
   String get starPromptPlea => 'Ну пожа-алуйста~ Это правда очень важно!!';
 
   @override
   String get starPromptBody2 =>
-      'Похоже, тебе здесь нравится! Поставить Star — дело пары секунд, а DSH Go сможет найти больше людей, и у китёнка прибавится сил!';
+      'Похоже, тебе здесь нравится! Поставить Star — дело пары секунд, а Shubu сможет найти больше людей, и у китёнка прибавится сил!';
 
   @override
   String get starPromptPlea2 => 'Не хватает только твоей звёздочки~';
 
   @override
   String get starPromptBody3 =>
-      'DSH Go бесплатен и без рекламы — о нём узнают именно благодаря звёздам. Если он тебе помог, подари китёнку звёздочку!';
+      'Shubu бесплатен и без рекламы — о нём узнают именно благодаря звёздам. Если он тебе помог, подари китёнку звёздочку!';
 
   @override
   String get starPromptPlea3 => 'Китёнок ждёт с надеждой~';
 
   @override
   String get starPromptBody4 =>
-      'Китёнок был рядом всё это время. Если DSH Go стал приложением, которое ты открываешь каждый день, Star — лучшая благодарность автору.';
+      'Китёнок был рядом всё это время. Если Shubu стал приложением, которое ты открываешь каждый день, Star — лучшая благодарность автору.';
 
   @override
   String get starPromptPlea4 => 'Ну пожалуйста, всего одно нажатие~';
@@ -30706,14 +30706,14 @@ class L10nRu extends L10n {
   String get starPromptLater => 'Как-нибудь потом';
 
   @override
-  String get starSettingsTitle => 'Поставить Star DSH Go на GitHub';
+  String get starSettingsTitle => 'Поставить Star Shubu на GitHub';
 
   @override
-  String get starMonthTitle => 'DSH Go исполнился месяц~';
+  String get starMonthTitle => 'Shubu исполнился месяц~';
 
   @override
   String get starMonthBody =>
-      'За первый месяц открытого бета-теста вышло более 20 обновлений и множество новых функций, а DSH Go по-прежнему бесплатен и с открытым кодом. Чем больше звёзд, тем больше людей узнают о нём — поддержишь нас звёздочкой в этот день?';
+      'За первый месяц открытого бета-теста вышло более 20 обновлений и множество новых функций, а Shubu по-прежнему бесплатен и с открытым кодом. Чем больше звёзд, тем больше людей узнают о нём — поддержишь нас звёздочкой в этот день?';
 
   @override
   String get starMonthPlea =>
@@ -30747,7 +30747,7 @@ class L10nRu extends L10n {
   String get phoneStartupPortNotReady => 'Сигнал запуска получен, но локальный порт сервиса не готов. Проверьте логи.';
 
   @override
-  String get stateDiagnosticsSubject => 'Пакет диагностики DSH Go';
+  String get stateDiagnosticsSubject => 'Пакет диагностики Shubu';
 
   @override
   String get stateStoragePermission => 'Нет доступа к хранилищу для сохранения в «Загрузки»';
@@ -31029,7 +31029,7 @@ class L10nRu extends L10n {
   String get statePrivateKeyTooLarge => 'Файл слишком большой для закрытого ключа';
 
   @override
-  String get stateBotTeamBusy => 'Эту команду использует другой экземпляр DSH';
+  String get stateBotTeamBusy => 'Эту команду использует другой экземпляр Shubu';
 
   @override
   String get stateBotOperationFailed => 'Не удалось выполнить. Попробуйте снова.';
@@ -31175,7 +31175,7 @@ class L10nRu extends L10n {
   String get stateAllFeatures => 'Все функции';
 
   @override
-  String get stateCommandFeaturesDescription => 'Доступ ко всем функциям DSH Web';
+  String get stateCommandFeaturesDescription => 'Доступ ко всем функциям Shubu Web';
 
   @override
   String get stateCompactLabel => 'Сжать';
@@ -31330,7 +31330,7 @@ class L10nRu extends L10n {
   String get stateInventoryConditional => 'По условию';
 
   @override
-  String get stateBundleBuiltIn => 'Встроен в DSH';
+  String get stateBundleBuiltIn => 'Встроен в Shubu';
 
   @override
   String get stateBundleHeadless => 'Без интерфейса';
@@ -31402,7 +31402,7 @@ class L10nRu extends L10n {
   String get stateRegistryMirror => 'Зеркало npmmirror';
 
   @override
-  String get statePluginIncompatible => 'Этот плагин не поддерживает текущую версию DSH.';
+  String get statePluginIncompatible => 'Этот плагин не поддерживает текущую версию Shubu.';
 
   @override
   String get statePluginInstallCancelled => 'Установка отменена';
@@ -31411,7 +31411,7 @@ class L10nRu extends L10n {
   String get statePluginNoChanges => 'Изменений не внесено';
 
   @override
-  String get statePluginIncompatibleTitle => 'Несовместим с этой версией DSH';
+  String get statePluginIncompatibleTitle => 'Несовместим с этой версией Shubu';
 
   @override
   String get statePluginNetworkFailed => 'Нет соединения';
@@ -31480,7 +31480,7 @@ class L10nRu extends L10n {
   String get statePluginUninstallFirst => 'Для смены версии сначала удалите плагин';
 
   @override
-  String get statePluginInvalid => 'Это не плагин DSH';
+  String get statePluginInvalid => 'Это не плагин Shubu';
 
   @override
   String get statePluginNoEntry => 'В пакете нет точки входа плагина — установка отменена.';
@@ -31989,12 +31989,12 @@ class L10nRu extends L10n {
 
   @override
   String statePluginRuntimeIncompatible(String version) {
-    return 'Этот плагин не поддерживает текущую версию DSH ($version).';
+    return 'Этот плагин не поддерживает текущую версию Shubu ($version).';
   }
 
   @override
   String statePluginRequiredVersion(String wanted, String current) {
-    return 'Этому плагину требуется DSH $wanted. Текущая версия: $current.';
+    return 'Этому плагину требуется Shubu $wanted. Текущая версия: $current.';
   }
 
   @override
@@ -32045,7 +32045,7 @@ class L10nRu extends L10n {
 
   @override
   String stateSafeRepairPrompt(String what) {
-    return 'У моего DSH проблема в обычном режиме ($what). Следуй инструкциям безопасного режима, чтобы найти причину. Исправь веб-конфигурацию обратимыми правками, проверь запуск через dsh-app-plugins trial и расскажи, что было изменено.';
+    return 'У моего Shubu проблема в обычном режиме ($what). Следуй инструкциям безопасного режима, чтобы найти причину. Исправь веб-конфигурацию обратимыми правками, проверь запуск через dsh-app-plugins trial и расскажи, что было изменено.';
   }
 
   @override
@@ -32123,7 +32123,7 @@ class L10nRu extends L10n {
   String get systemActionsWaitingEngine => 'Включено, ожидание локального движка';
 
   @override
-  String get systemActionsOffScreen => 'Включено, заработает при возврате в DSH Go';
+  String get systemActionsOffScreen => 'Включено, заработает при возврате в Shubu';
 
   @override
   String get systemActionsConnecting => 'Подключение';
@@ -32144,11 +32144,11 @@ class L10nRu extends L10n {
   String get systemActionsRemoteHint => 'Системные действия работают только в чатах локального движка';
 
   @override
-  String get systemActionsOnScreenTitle => 'Работает только когда DSH Go на экране';
+  String get systemActionsOnScreenTitle => 'Работает только когда Shubu на экране';
 
   @override
   String get systemActionsOnScreenBody =>
-      'Система запрещает фоновым приложениям выполнять такие действия. Открыв другое приложение, ИИ подождёт вашего возврата в DSH Go.';
+      'Система запрещает фоновым приложениям выполнять такие действия. Открыв другое приложение, ИИ подождёт вашего возврата в Shubu.';
 
   @override
   String get systemActionsCanTitle => 'Что умеет';
@@ -32256,7 +32256,7 @@ class L10nRu extends L10n {
 
   @override
   String get systemActionsDisclosureWhenBody =>
-      'Только по запросу в чате и когда DSH Go открыт на экране. По умолчанию спрашивает каждый раз, кроме чатов с «Полным доступом».';
+      'Только по запросу в чате и когда Shubu открыт на экране. По умолчанию спрашивает каждый раз, кроме чатов с «Полным доступом».';
 
   @override
   String get systemActionsDisclosureWhoTitle => 'Куда передаются данные';
@@ -32283,7 +32283,7 @@ class L10nRu extends L10n {
 
   @override
   String get systemActionsHandoffNote =>
-      'Завершив действие, вернитесь в DSH Go и нажмите «Продолжить». Это лишь подтверждает готовность — ИИ не видит, что происходило в других приложениях.';
+      'Завершив действие, вернитесь в Shubu и нажмите «Продолжить». Это лишь подтверждает готовность — ИИ не видит, что происходило в других приложениях.';
 
   @override
   String get systemActionsHandoffFailed => 'Не сработало. Если карточка ещё на экране, нажмите снова.';
@@ -32313,7 +32313,7 @@ class L10nRu extends L10n {
   String get systemActionsResultUnsupported => 'HarmonyOS не поддерживает это действие. Ничего не выполнено.';
 
   @override
-  String get systemActionsResultOffScreen => 'DSH Go не на экране. Ничего не выполнено.';
+  String get systemActionsResultOffScreen => 'Shubu не на экране. Ничего не выполнено.';
 
   @override
   String get systemActionsResultUnavailable =>
@@ -33541,7 +33541,7 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get tavernStorybookMadeWith => 'Написано в Таверне DSH Go';
+  String get tavernStorybookMadeWith => 'Написано в Таверне Shubu';
 
   @override
   String get tavernStorybookContents => 'Содержание';
@@ -36536,7 +36536,7 @@ class L10nRu extends L10n {
 
   @override
   String get updateSettingsOpenFailedMessage =>
-      'Разрешите «Установку неизвестных приложений» в «Настройки → Приложения → DSH Go», затем вернитесь к установке.';
+      'Разрешите «Установку неизвестных приложений» в «Настройки → Приложения → Shubu», затем вернитесь к установке.';
 
   @override
   String get updateInstallCancelled => 'Установка отменена';
@@ -36559,7 +36559,7 @@ class L10nRu extends L10n {
       'Установленная версия имеет другую подпись (вероятно, тестовая сборка), поэтому перед установкой её нужно удалить.\n\nВнимание: удаление сотрёт все чаты, среду Linux и настройки.';
 
   @override
-  String get updateWrongPackage => 'Это не пакет DSH';
+  String get updateWrongPackage => 'Это не пакет Shubu';
 
   @override
   String get updateWrongPackageMessage => 'Скачан неверный файл; он удалён. Повторите позже.';
@@ -36568,7 +36568,7 @@ class L10nRu extends L10n {
   String get updateDowngradeBlocked => 'Нельзя установить более старую версию';
 
   @override
-  String get updateDowngradeBlockedMessage => 'На телефоне установлена более новая версия DSH, чем в этом пакете.';
+  String get updateDowngradeBlockedMessage => 'На телефоне установлена более новая версия Shubu, чем в этом пакете.';
 
   @override
   String get updateIncompatible => 'Несовместимо с этим телефоном';
@@ -36621,7 +36621,7 @@ class L10nRu extends L10n {
   String get updateNoReleaseNotes => 'Для этой версии нет описания изменений.';
 
   @override
-  String get updateInstallKeepsData => 'При установке DSH Go закроется; чаты и настройки сохранятся.';
+  String get updateInstallKeepsData => 'При установке Shubu закроется; чаты и настройки сохранятся.';
 
   @override
   String get updateNoCompatiblePackage => 'Нет подходящего пакета для этого устройства';
@@ -36656,7 +36656,7 @@ class L10nRu extends L10n {
   String get updateReadyToInstall => 'Проверка пройдена, можно устанавливать.';
 
   @override
-  String get updateAllowInstall => 'Разрешите DSH Go установку приложений';
+  String get updateAllowInstall => 'Разрешите Shubu установку приложений';
 
   @override
   String get updateAllowInstallMessage =>
@@ -36685,7 +36685,7 @@ class L10nRu extends L10n {
 
   @override
   String get updateExportApkMessage =>
-      'Скопирует проверенный пакет в «Загрузки/DSH-Go», чтобы вы могли переподписать и установить его (например, через MT Manager).\n\nВнимание: подпись самоподписанных сборок отличается от официальной, поэтому последующие обновления в приложении будут выдавать ошибку несовпадения подписи и требовать ручной переподписи.\n\nЕсли система просто блокирует установку (например, на Xiaomi), сначала попробуйте Shizuku или локальный ADB в разделе «Способ установки» — переподпись не потребуется.';
+      'Скопирует проверенный пакет в «Загрузки/Shubu-Go», чтобы вы могли переподписать и установить его (например, через MT Manager).\n\nВнимание: подпись самоподписанных сборок отличается от официальной, поэтому последующие обновления в приложении будут выдавать ошибку несовпадения подписи и требовать ручной переподписи.\n\nЕсли система просто блокирует установку (например, на Xiaomi), сначала попробуйте Shizuku или локальный ADB в разделе «Способ установки» — переподпись не потребуется.';
 
   @override
   String updateExportApkDone(String path) {
@@ -36730,7 +36730,7 @@ class L10nRu extends L10n {
   String get usageStatsTitle => 'Отправлять анонимную статистику';
 
   @override
-  String get usageStatsSection => 'Улучшение DSH Go';
+  String get usageStatsSection => 'Улучшение Shubu';
 
   @override
   String get usageStatsFooter =>
@@ -36741,7 +36741,7 @@ class L10nRu extends L10n {
 
   @override
   String get usageUpgradeNotice =>
-      'Новое: анонимная статистика использования, чтобы сделать DSH Go лучше.\nБез чатов и личных данных.';
+      'Новое: анонимная статистика использования, чтобы сделать Shubu лучше.\nБез чатов и личных данных.';
 
   @override
   String get usageV4Welcome => 'Ежедневные сводки по функциям и токенам. Без чатов. Можно отключить в любой момент.';
@@ -37629,7 +37629,7 @@ class L10nRu extends L10n {
   String get viewTipFolderNewChat => 'Удерживайте папку в боковой панели, чтобы сразу начать новый чат в ней';
 
   @override
-  String get viewTipSwitchHost => 'Нажмите на имя хоста внизу боковой панели, чтобы переключиться на DSH на компьютере';
+  String get viewTipSwitchHost => 'Нажмите на имя хоста внизу боковой панели, чтобы переключиться на Shubu на компьютере';
 
   @override
   String get viewTipPasteImage => 'Скриншоты и стикеры из клавиатуры можно вставлять прямо в поле ввода';
@@ -37659,7 +37659,7 @@ class L10nRu extends L10n {
   String get viewTipKeyboard => 'С клавиатурой: Ctrl+Enter отправляет, двойной Esc останавливает';
 
   @override
-  String get viewTipShareIn => 'Отправьте текст или фото в DSH Go из другого приложения, чтобы сразу начать чат';
+  String get viewTipShareIn => 'Отправьте текст или фото в Shubu из другого приложения, чтобы сразу начать чат';
 
   @override
   String get viewTipShareSelect =>
@@ -37929,7 +37929,7 @@ class L10nRu extends L10n {
 
   @override
   String viewContinueHeader(String value) {
-    return '> Общий чат DSH Go · $value\n';
+    return '> Общий чат Shubu · $value\n';
   }
 
   @override
@@ -37991,7 +37991,7 @@ class L10nRu extends L10n {
 
   @override
   String viewShareLinkText(String first, String second) {
-    return '«$first» · Чат DSH Go\n$second';
+    return '«$first» · Чат Shubu\n$second';
   }
 
   @override
@@ -38024,7 +38024,7 @@ class L10nRu extends L10n {
   }
 
   @override
-  String get viewShareFileHint => 'Воспроизвести и продолжить в DSH Go';
+  String get viewShareFileHint => 'Воспроизвести и продолжить в Shubu';
 
   @override
   String get viewShareWebHint => 'Открывается в любом браузере, даже офлайн';
@@ -38166,10 +38166,10 @@ class L10nRu extends L10n {
   String get viewShareProjectQr => 'QR-код проекта';
 
   @override
-  String get viewShareBrandLine => 'DSH на вашем телефоне · Сканируйте для установки';
+  String get viewShareBrandLine => 'Shubu на вашем телефоне · Сканируйте для установки';
 
   @override
-  String get viewShareBrandLineNoQr => 'DSH на вашем телефоне';
+  String get viewShareBrandLineNoQr => 'Shubu на вашем телефоне';
 
   @override
   String viewShareSteps(int count) {
@@ -38219,7 +38219,7 @@ class L10nRu extends L10n {
 
   @override
   String viewSharePluginTitle(String value) {
-    return 'Плагин DSH «$value»';
+    return 'Плагин Shubu «$value»';
   }
 
   @override
@@ -38558,7 +38558,7 @@ class L10nRu extends L10n {
 
   @override
   String viewUiDialectWebOnly(String kind) {
-    return '$kind · Открыть в DSH Web';
+    return '$kind · Открыть в Shubu Web';
   }
 
   @override
@@ -38592,10 +38592,10 @@ class L10nRu extends L10n {
   String get viewUiDialectKindOther => 'Этот раздел';
 
   @override
-  String get viewUiDialectInvalid => 'Этот блок отображается в DSH Web';
+  String get viewUiDialectInvalid => 'Этот блок отображается в Shubu Web';
 
   @override
-  String get viewUiDialectNote => 'Показано в DSH Web';
+  String get viewUiDialectNote => 'Показано в Shubu Web';
 
   @override
   String get viewShowSource => 'Исходник';
@@ -39425,7 +39425,7 @@ class L10nRu extends L10n {
 
   @override
   String get viewTimerAlarmOff =>
-      'Уведомления отключены — таймер не сможет оповестить о завершении, пока DSH Go в фоне';
+      'Уведомления отключены — таймер не сможет оповестить о завершении, пока Shubu в фоне';
 
   @override
   String get viewTimerAlarmSettings => 'Включить';
@@ -40102,7 +40102,7 @@ class L10nRu extends L10n {
       'фон,обои,фон чата,свои обои,размытие,картинка,анимация,gif,живые обои,видеообои,mp4,звук обоев';
 
   @override
-  String get webTitle => 'DSH Web';
+  String get webTitle => 'Shubu Web';
 
   @override
   String get webSshAppOnly => 'Адреса через SSH-туннель открываются только в приложении';
@@ -40133,10 +40133,10 @@ class L10nRu extends L10n {
   String get webEngineProblem => 'В движке возникла ошибка';
 
   @override
-  String get webStartingSoon => 'Подождите немного, DSH Web скоро откроется';
+  String get webStartingSoon => 'Подождите немного, Shubu Web скоро откроется';
 
   @override
-  String get webStartToOpen => 'DSH Web работает от локального движка — запустите его, чтобы открыть';
+  String get webStartToOpen => 'Shubu Web работает от локального движка — запустите его, чтобы открыть';
 
   @override
   String get webRestart => 'Перезапустить';
@@ -40145,7 +40145,7 @@ class L10nRu extends L10n {
   String get webStartEngine => 'Запустить движок';
 
   @override
-  String get webSwitchToWeb => 'Перейти в DSH Web';
+  String get webSwitchToWeb => 'Перейти в Shubu Web';
 
   @override
   String get webNativeFeatures => 'Нативные функции';
@@ -40160,16 +40160,16 @@ class L10nRu extends L10n {
   String get webSwitchHost => 'Сменить хост';
 
   @override
-  String get webAttachmentTooLarge => 'Вложение слишком большое для DSH Web';
+  String get webAttachmentTooLarge => 'Вложение слишком большое для Shubu Web';
 
   @override
   String get webTextCopied => 'Текст скопирован — вставьте его в поле ввода';
 
   @override
-  String get webAttachmentFailed => 'Не удалось передать вложение в DSH Web';
+  String get webAttachmentFailed => 'Не удалось передать вложение в Shubu Web';
 
   @override
-  String get webHostUnavailable => 'DSH Web недоступен на этом хосте';
+  String get webHostUnavailable => 'Shubu Web недоступен на этом хосте';
 
   @override
   String get webChatGone => 'Этот чат больше не существует';
@@ -40199,10 +40199,10 @@ class L10nRu extends L10n {
   String get webCheckConnection => 'Проверьте сеть или статус движка и попробуйте снова';
 
   @override
-  String get webTargetSessionMissing => 'Этот чат не найден в DSH Web. Открыта главная страница.';
+  String get webTargetSessionMissing => 'Этот чат не найден в Shubu Web. Открыта главная страница.';
 
   @override
-  String get webTargetNotLoaded => 'DSH Web ещё не загрузился';
+  String get webTargetNotLoaded => 'Shubu Web ещё не загрузился';
 
   @override
   String get webTargetSettingsMissing => 'Эта страница настроек не найдена. Возможно, нужно войти или включить плагин.';
@@ -40212,20 +40212,20 @@ class L10nRu extends L10n {
 
   @override
   String get webTargetSidebarFailed =>
-      'Не удалось открыть боковую панель. Откройте этот чат в DSH Web и попробуйте снова.';
+      'Не удалось открыть боковую панель. Откройте этот чат в Shubu Web и попробуйте снова.';
 
   @override
   String get webTargetCordisMissing => 'Панель Cordis не найдена — возможно, плагин удалён.';
 
   @override
-  String get webTargetNewChatFailed => 'Не удалось создать чат. Открыта главная страница DSH Web.';
+  String get webTargetNewChatFailed => 'Не удалось создать чат. Открыта главная страница Shubu Web.';
 
   @override
-  String get webTargetPageFailed => 'Не удалось открыть эту страницу. Открыта главная страница DSH Web.';
+  String get webTargetPageFailed => 'Не удалось открыть эту страницу. Открыта главная страница Shubu Web.';
 
   @override
   String webConnectHostFirst(String name) {
-    return 'Сначала подключитесь к «$name», чтобы открыть DSH Web';
+    return 'Сначала подключитесь к «$name», чтобы открыть Shubu Web';
   }
 
   @override
@@ -40277,7 +40277,7 @@ class L10nRu extends L10n {
   String get workshopCategoryAnime => 'Аниме';
 
   @override
-  String get workshopCategoryDsh => 'DSH';
+  String get workshopCategoryDsh => 'Shubu';
 
   @override
   String get workshopCategoryFandom => 'Фандом';
@@ -40364,7 +40364,7 @@ class L10nRu extends L10n {
 
   @override
   String workshopMinApp(String version) {
-    return 'Требуется DSH Go $version или новее.';
+    return 'Требуется Shubu $version или новее.';
   }
 
   @override

@@ -396,7 +396,7 @@ class PhoneCore(
         }
         if (!env.enabled()) {
             // l10n:keep agent tool result
-            return ToolOutput("手机操控已在 DSH 设置里关闭。请用户在 设置 → 手机操控 里打开后重启引擎。", isError = true)
+            return ToolOutput("手机操控已在舒布设置里关闭。请用户在 设置 → 手机操控 里打开后重启引擎。", isError = true)
         }
         return null
     }
@@ -1900,7 +1900,7 @@ class PhoneCore(
         val mainFront = runCatching { env.driver(PhoneScreen.MAIN, owner)?.foregroundPackage() }.getOrNull()
         var decision = "allowed"
         if (mainFront == app.packageName) {
-            val v = safety.confirmation(ui.get("phone_move_background", "这会把「%1\$s」从你的屏幕挪到后台屏，让 DSH 在那里操作。", app.label), app.packageName, app.label, "move-to-background") // l10n:keep test default
+            val v = safety.confirmation(ui.get("phone_move_background", "这会把「%1\$s」从你的屏幕挪到后台屏，让舒布在那里操作。", app.label), app.packageName, app.label, "move-to-background") // l10n:keep test default
             when (val r = safety.resolve(v, scope, owner)) {
                 is SafetyGate.Result.No -> return Out(r.message, error = true, app = app.label, summary = ui.get("phone_log_open_background", "后台屏打开 %1\$s", app.packageName), decision = r.decision) // l10n:keep test default
                 is SafetyGate.Result.Go -> decision = r.decision
@@ -1908,7 +1908,7 @@ class PhoneCore(
         }
         if (!tasks.isCurrent(owner) || Thread.currentThread().isInterrupted) return stoppedOut("open")
         lastScreen = PhoneScreen.BACKGROUND
-        say(owner, ui.get("phone_opening_background", "DSH 正在后台屏打开「%1\$s」", app.label)) // l10n:keep test default
+        say(owner, ui.get("phone_opening_background", "舒布正在后台屏打开「%1\$s」", app.label)) // l10n:keep test default
         if (!current(owner)) return stoppedOut("open")
         // The user may tighten the app list while the original move confirmation is waiting.
         safety.checkOpen(app.packageName, app.label)?.let {
@@ -1956,7 +1956,7 @@ class PhoneCore(
                 val note = env.beforeHandoff(screen, owner)
                 if (!current(owner)) return stoppedAfterSystem(r, summary)
                 val reason = r.message + "\n" + (note?.let { "$it\n" } ?: "") + ui.get("phone_system_review_notice",
-                    "请先核对原操作是否已完成；如未完成，请自行完成后点「继续」。DSH 不会再次发送原请求。") // l10n:keep test default
+                    "请先核对原操作是否已完成；如未完成，请自行完成后点「继续」。舒布不会再次发送原请求。") // l10n:keep test default
                 scope.userWait { awaitHandoff(owner, screen == PhoneScreen.BACKGROUND) { gate.handoff(reason, HANDOFF_MS, null, owner, it) } }
                     .let { (choice, moved) -> userTookOver = moved; choice }
             } catch (_: InterruptedException) {
@@ -1992,7 +1992,7 @@ class PhoneCore(
         val screen = try {
             if (r.ok) {
                 if (!current(owner)) return stoppedAfterSystem(r, summary)
-                say(owner, ui.get("phone_reading_screen", "DSH 正在看屏幕")) // l10n:keep test default
+                say(owner, ui.get("phone_reading_screen", "舒布正在看屏幕")) // l10n:keep test default
                 mainScreenAfter(owner, waitForStable = true)
             } else null
         } catch (_: InterruptedException) {
@@ -2172,7 +2172,7 @@ class PhoneCore(
             else -> {
                 env.notifyFix("a11y")
                 // l10n:keep agent tool result
-                "无障碍没开，暂时看不了屏幕：已请用户在 系统设置 → 无障碍 里打开「DSH 手机操控」，打开后再读屏就行。仍可调用 apps / open / intent / notify / clipboard / calendar_list。"
+                "无障碍没开，暂时看不了屏幕：已请用户在 系统设置 → 无障碍 里打开「舒布手机操控」，打开后再读屏就行。仍可调用 apps / open / intent / notify / clipboard / calendar_list。"
             }
         }
     }
@@ -2242,7 +2242,7 @@ class PhoneCore(
 
     private fun locked(summary: String) =
         // l10n:keep agent tool result
-        Out("手机锁着屏，DSH 不在锁屏状态下操作。请用户解锁后再说一声。", error = true, summary = summary, decision = "refused:locked")
+        Out("手机锁着屏，舒布不在锁屏状态下操作。请用户解锁后再说一声。", error = true, summary = summary, decision = "refused:locked")
 
     /** Filter an observation for this invocation. The final tool output separately commits its public id. */
     private fun returnedScreen(driver: PhoneDriver, snapshot: ScreenSnapshot, owner: PhoneTasks.Owner,
@@ -2383,7 +2383,7 @@ class PhoneCore(
         }
         if (env.isLocked()) return locked(summary)
         lastScreen = which
-        say(owner, if (which == PhoneScreen.BACKGROUND) ui.get("phone_reading_background", "DSH 正在看后台屏") else ui.get("phone_reading_screen", "DSH 正在看屏幕")) // l10n:keep test default
+        say(owner, if (which == PhoneScreen.BACKGROUND) ui.get("phone_reading_background", "舒布正在看后台屏") else ui.get("phone_reading_screen", "舒布正在看屏幕")) // l10n:keep test default
         if (!current(owner)) return stoppedOut(summary)
         val snap = driver.observe(detail = a.bool("detail") == true, image = a.strictBool("image") == true,
             automaticImage = !a.provided("image"))
@@ -2428,7 +2428,7 @@ class PhoneCore(
         }
         if (driver.runtimeFrame(sid!!)?.formatted?.element(list)?.coordinate != null)
             return Out("文字区域只支持 tap 或长按，不能用于输入、滚动或收集。", error = true, summary = summary) // l10n:keep
-        say(owner, ui.get("phone_reading_list", "DSH 正在滚动读取列表")) // l10n:keep test default
+        say(owner, ui.get("phone_reading_list", "舒布正在滚动读取列表")) // l10n:keep test default
         if (!current(owner)) return stoppedOut(summary)
         // The driver's paging is not a replay route, but ordinary paging needn't discard
         // the rest of an otherwise useful text draft.
@@ -2849,7 +2849,7 @@ class PhoneCore(
         }
         if (!tasks.isCurrent(owner) || Thread.currentThread().isInterrupted) return stoppedOut(summary)
         if (!tasks.setAppIfCurrent(owner, appLabel ?: pkg)) return stoppedOut(summary)
-        say(owner, ui.get("phone_acting", "DSH 正在操作 · %1\$s", statusLine(kind, target, if (secret) SafetyRules.MASK else typed))) // l10n:keep test default
+        say(owner, ui.get("phone_acting", "舒布正在操作 · %1\$s", statusLine(kind, target, if (secret) SafetyRules.MASK else typed))) // l10n:keep test default
         if (!current(owner)) return stoppedOut(summary)
         fun actionSourcesAllowed(sources: Set<String>): Boolean {
             if (policyFailure.get() != null) return false
@@ -3048,7 +3048,7 @@ class PhoneCore(
         }
         if (env.isLocked()) return locked(summary)
         lastScreen = which
-        say(owner, ui.get("phone_status_press", "DSH 正在操作 · 按%1\$s", when (key) { // l10n:keep test default
+        say(owner, ui.get("phone_status_press", "舒布正在操作 · 按%1\$s", when (key) { // l10n:keep test default
             PhoneAction.GlobalKey.BACK -> ui.get("phone_key_back", "返回") // l10n:keep test default
             PhoneAction.GlobalKey.HOME -> ui.get("phone_key_home", "桌面") // l10n:keep test default
             PhoneAction.GlobalKey.RECENTS -> ui.get("phone_key_recents", "最近任务") // l10n:keep test default
@@ -3083,7 +3083,7 @@ class PhoneCore(
         val reason = a.str("reason") ?: return Out("handoff 需要 reason：一句话告诉用户要做什么。", error = true)
         val gate = env.gate() ?: return Out(
             // l10n:keep agent tool result
-            "现在没办法把手机交给用户（DSH 不能发通知，悬浮条也没开）。直接在回复里告诉用户要做什么。",
+            "现在没办法把手机交给用户（舒布不能发通知，悬浮条也没开）。直接在回复里告诉用户要做什么。",
             error = true,
             summary = ui.get("phone_log_handoff", "交还用户"), // l10n:keep test default
             decision = "refused:no-gate",
@@ -3216,7 +3216,7 @@ class PhoneCore(
         internal const val REPLAY = "replay"
         internal const val FOCUS_TEXT = "focus_text"
 
-        /** Under DSH's 660 s MCP timeout, so the bridge always answers first. */
+        /** Under舒布's 660 s MCP timeout, so the bridge always answers first. */
         const val MAX_TOTAL_MS = 640_000L
         const val PAUSE_WAIT_MS = 600_000L
         const val HANDOFF_MS = 600_000L

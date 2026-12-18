@@ -50,7 +50,7 @@ import 'exec_host_sheet.dart';
 import 'pull_request_panel.dart';
 import 'session_detail_page.dart';
 
-/// 舒布侧载版只保留模型、权限和版本；工作区、思考深度、计划模式、
+///舒布侧载版只保留模型、权限和版本；工作区、思考深度、计划模式、
 /// Agent 预设、主机、执行在、定时任务和插件动作在这个精简界面里没有用处。
 const bool _shubuSimpleSidebar = true;
 
@@ -694,7 +694,7 @@ class _Basics extends ConsumerWidget {
             key: const ValueKey('overview-version'),
             icon: AppIcons.info,
             title: l10n.commonVersion,
-            value: 'DSH v$version',
+            value: '舒布v$version',
           ),
         if (!_shubuSimpleSidebar && schedules.isNotEmpty)
           setting(

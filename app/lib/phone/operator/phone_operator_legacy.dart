@@ -263,8 +263,8 @@ class PhoneOperatorLegacy {
     if (output.isError) {
       final reason = output.text.split('\n').first;
       if (const {
-        '这是密码 / 验证码一类的输入框，DSH 不替用户点或填。请用 handoff 让用户自己来。',
-        '这是密码框，DSH 不代填。请用 handoff 让用户自己输入。',
+        '这是密码 / 验证码一类的输入框，舒布不替用户点或填。请用 handoff 让用户自己来。',
+        '这是密码框，舒布不代填。请用 handoff 让用户自己输入。',
       }.contains(reason)) {
         return PhoneOperatorStepResult(PhoneOperatorOutcome.sensitive, frame ?? last, detail: reason);
       }

@@ -19,10 +19,10 @@ class L10nZh extends L10n {
   String get a11yRestoreNeedsGrant => '需要授权';
 
   @override
-  String get a11yRestoreNotice => '开启后，在系统设置里关掉无障碍会被自动打开；要关闭手机操控，请在 DSH Go 里关。';
+  String get a11yRestoreNotice => '开启后，在系统设置里关掉无障碍会被自动打开；要关闭手机操控，请在舒布里关。';
 
   @override
-  String get a11yRestoreForceStop => '被强制停止后，重新打开 DSH Go 才能恢复。';
+  String get a11yRestoreForceStop => '被强制停止后，重新打开舒布才能恢复。';
 
   @override
   String get a11yRestoreGrant => '授权并开启';
@@ -58,7 +58,7 @@ class L10nZh extends L10n {
   String get a11yRestoreCopied => '授权命令已复制';
 
   @override
-  String get accessPickTitle => '想让 DSH Go 帮你做哪些事';
+  String get accessPickTitle => '想让舒布帮你做哪些事';
 
   @override
   String get accessPickMessage => '选好后逐项开启';
@@ -203,7 +203,7 @@ class L10nZh extends L10n {
   String get accessPopupTitle => '允许后台弹出界面';
 
   @override
-  String get accessPopupWhy => '手机操控做完能回到 DSH Go';
+  String get accessPopupWhy => '手机操控做完能回到舒布';
 
   @override
   String accessVivoPopupPath(String app) {
@@ -228,7 +228,7 @@ class L10nZh extends L10n {
   String get accessRestrictedTitle => '先允许受限制的设置';
 
   @override
-  String get accessRestrictedTap => '在无障碍里点一下「DSH 手机操控」，出现「受限制的设置」时点确定';
+  String get accessRestrictedTap => '在无障碍里点一下「舒布手机操控」，出现「受限制的设置」时点确定';
 
   @override
   String get accessRestrictedMenu => '在应用信息里点右上角的三个点，选「允许受限制的设置」';
@@ -237,7 +237,7 @@ class L10nZh extends L10n {
   String get accessRestrictedAdvanced => '在应用信息的「高级设置」里打开「允许受限制的设置」';
 
   @override
-  String get accessRestrictedBack => '回到无障碍，打开「DSH 手机操控」';
+  String get accessRestrictedBack => '回到无障碍，打开「舒布手机操控」';
 
   @override
   String get accessRestrictedHelp => '看图示';
@@ -1685,7 +1685,7 @@ class L10nZh extends L10n {
   String get activityTipArchiveRestore => '已归档对话能在搜索里找回';
 
   @override
-  String get activityTipWebMode => '可随时切到完整 DSH 网页模式';
+  String get activityTipWebMode => '可随时切到完整舒布网页模式';
 
   @override
   String get activityTipRemoteHosts => '能连电脑 DSH Remote 或 SSH';
@@ -1839,10 +1839,10 @@ class L10nZh extends L10n {
   String get agentBackendGroup => 'Agent 引擎';
 
   @override
-  String get agentBackendDsh => 'DSH';
+  String get agentBackendDsh => '舒布';
 
   @override
-  String get agentBackendDshSubtitle => 'DSH Go 自带';
+  String get agentBackendDshSubtitle => '舒布自带';
 
   @override
   String get agentBackendDetecting => '正在检测这台主机上的 Agent…';
@@ -2123,7 +2123,7 @@ class L10nZh extends L10n {
   String get modelChannelsAll => '管理全部渠道';
 
   @override
-  String get modelChannelsDshHint => 'DSH 自己的渠道和订阅';
+  String get modelChannelsDshHint => '舒布自己的渠道和订阅';
 
   @override
   String modelChannelsRunsOn(String name) {
@@ -2165,10 +2165,10 @@ class L10nZh extends L10n {
   String get modelChannelSwitches => '打开后，它的新对话改走这条渠道';
 
   @override
-  String get modelChannelDshNote => 'DSH 自己保管 Key：要打开，先在上面再填一次这个 Key';
+  String get modelChannelDshNote => '舒布自己保管 Key：要打开，先在上面再填一次这个 Key';
 
   @override
-  String get modelChannelDshNeedsKey => '给 DSH 用需要再填一次这个 Key';
+  String get modelChannelDshNeedsKey => '给舒布用需要再填一次这个 Key';
 
   @override
   String modelChannelGiveFailed(String names) {
@@ -3140,7 +3140,7 @@ class L10nZh extends L10n {
   String get agentHostAutoUpdate => '自动更新';
 
   @override
-  String get agentHostAutoUpdateHint => '跟随 DSH Go，Agent 空闲时换上新版';
+  String get agentHostAutoUpdateHint => '跟随舒布，Agent 空闲时换上新版';
 
   @override
   String get agentHostRemove => '从电脑上移除';
@@ -3204,7 +3204,7 @@ class L10nZh extends L10n {
   String get agentInventoryUpdateHost => '需要更新主机';
 
   @override
-  String get agentInventoryUpdateHostHint => '更新主机上的 DSH Go 后就能看到';
+  String get agentInventoryUpdateHostHint => '更新主机上的舒布后就能看到';
 
   @override
   String get agentInventoryFailed => '没读到';
@@ -3420,7 +3420,7 @@ class L10nZh extends L10n {
   String get agentSettingsUpdate => '更新';
 
   @override
-  String get agentSettingsUpdateHint => '这个版本太旧，更新到 DSH Go 适配的版本';
+  String get agentSettingsUpdateHint => '这个版本太旧，更新到舒布适配的版本';
 
   @override
   String get agentSettingsUpdating => '正在更新…';
@@ -3540,7 +3540,7 @@ class L10nZh extends L10n {
   String get agentApiKeysLoadFailed => '读不到保存的 Key';
 
   @override
-  String get agentApiKeysUnsupported => '这台主机还不支持 API Key，更新主机上的 DSH Go 后再试';
+  String get agentApiKeysUnsupported => '这台主机还不支持 API Key，更新主机上的舒布后再试';
 
   @override
   String get agentsTitle => 'Agent';
@@ -5043,7 +5043,7 @@ class L10nZh extends L10n {
   String get botsForumSubtitle => '提问、分享、找同好';
 
   @override
-  String get botsProjectHome => 'DSH Go 项目主页';
+  String get botsProjectHome => '舒布项目主页';
 
   @override
   String get botsOpenSource => '开源项目';
@@ -5248,7 +5248,7 @@ class L10nZh extends L10n {
   String get botsPets => '宠物';
 
   @override
-  String get botsPetSource => '来自 DSH-TUI';
+  String get botsPetSource => '来自舒布-TUI';
 
   @override
   String get botsPetImport => '导入';
@@ -5303,7 +5303,7 @@ class L10nZh extends L10n {
   String get botsPetCodexFps => '帧率换算成毫秒时取了整';
 
   @override
-  String get botsPetCodexOneShot => '只播一次的动作，播完回到哪里由 DSH 决定';
+  String get botsPetCodexOneShot => '只播一次的动作，播完回到哪里由舒布决定';
 
   @override
   String get botsPetCodexMissingAuthor => '包里没写作者';
@@ -5944,7 +5944,7 @@ class L10nZh extends L10n {
   String get catalogDiagnosticsSummary => '导出诊断包';
 
   @override
-  String get catalogWebSummary => 'DSH 官方界面';
+  String get catalogWebSummary => '舒布官方界面';
 
   @override
   String get catalogPluginPanel => '插件面板';
@@ -6266,7 +6266,7 @@ class L10nZh extends L10n {
   String get chatGeneratingSteerHint => '生成中 · 可直接插话';
 
   @override
-  String get chatComposerHint => '给 DSH 发消息…';
+  String get chatComposerHint => '给舒布发消息…';
 
   @override
   String get chatStopGenerating => '停止生成';
@@ -6456,7 +6456,7 @@ class L10nZh extends L10n {
   String get chatImageNotFound => '找不到图片';
 
   @override
-  String get chatImageOffline => '未连接 DSH';
+  String get chatImageOffline => '未连接舒布';
 
   @override
   String get chatImageTooLarge => '图片过大';
@@ -6609,7 +6609,7 @@ class L10nZh extends L10n {
   String get chatOpenInDefaultApp => '用默认应用打开';
 
   @override
-  String get chatDownloadsFolderHint => '下载/DSH-Go 文件夹';
+  String get chatDownloadsFolderHint => '下载/舒布-Go 文件夹';
 
   @override
   String chatSavedToDownloadsPath(String path) {
@@ -7261,16 +7261,16 @@ class L10nZh extends L10n {
   String get chatTimelineResumePlan => '继续整个计划';
 
   @override
-  String get chatTimelinePauseHint => 'DSH 会在安全的节点停下，已做的进度都保留';
+  String get chatTimelinePauseHint => '舒布会在安全的节点停下，已做的进度都保留';
 
   @override
-  String get chatTimelineResumeHint => 'DSH 会从停下的地方接着做';
+  String get chatTimelineResumeHint => '舒布会从停下的地方接着做';
 
   @override
   String get chatTimelineDiscuss => '留言';
 
   @override
-  String get chatTimelineDiscussHint => '留言存进时间线，DSH 会在安全的节点看并回复';
+  String get chatTimelineDiscussHint => '留言存进时间线，舒布会在安全的节点看并回复';
 
   @override
   String get chatTimelinePriority => '优先级';
@@ -7287,7 +7287,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get chatTimelineNoteHint => '想让 DSH 知道什么…';
+  String get chatTimelineNoteHint => '想让舒布知道什么…';
 
   @override
   String get chatTimelineNoteSend => '发送';
@@ -7296,13 +7296,13 @@ class L10nZh extends L10n {
   String get chatTimelineYou => '你';
 
   @override
-  String get chatTimelineAsked => '已告诉 DSH，它会在安全的节点处理';
+  String get chatTimelineAsked => '已告诉舒布，它会在安全的节点处理';
 
   @override
-  String get chatTimelineNoted => '留言已发给 DSH';
+  String get chatTimelineNoted => '留言已发给舒布';
 
   @override
-  String get chatTimelineSavedOnly => '已存进时间线，但没能告诉 DSH，稍后可以再说一次';
+  String get chatTimelineSavedOnly => '已存进时间线，但没能告诉舒布，稍后可以再说一次';
 
   @override
   String get chatTimelineUnavailable => '这台主机不能在手机上改时间线';
@@ -7311,7 +7311,7 @@ class L10nZh extends L10n {
   String get chatTimelineEditFailed => '没改成，请重试';
 
   @override
-  String get chatTimelineReceiptWaiting => '等 DSH 处理';
+  String get chatTimelineReceiptWaiting => '等舒布处理';
 
   @override
   String get chatTimelineReceiptSending => '发送中';
@@ -7423,7 +7423,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get chatTimelineAwaitingReply => '等 DSH 回复';
+  String get chatTimelineAwaitingReply => '等舒布回复';
 
   @override
   String get chatTimelineOpenDetails => '详情';
@@ -7838,7 +7838,7 @@ class L10nZh extends L10n {
   String get companionAssistantChoose => '选择默认数字助理';
 
   @override
-  String get companionAssistantChooseHint => '在系统设置里把「DSH Go 小屋伙伴」设为默认助理，就能用手势或按键随时叫她。';
+  String get companionAssistantChooseHint => '在系统设置里把「舒布小屋伙伴」设为默认助理，就能用手势或按键随时叫她。';
 
   @override
   String get companionAssistantSelected => '她已经是默认助理了，点这里可以换回别的。';
@@ -8038,7 +8038,7 @@ class L10nZh extends L10n {
   String get companionGreetEasterEgg => '刚才听见你在关于页敲了十下门……找到藏起来的船票啦？';
 
   @override
-  String get companionGreetStargazer => '哇，看到你给 DSH Go 点亮的那颗星星啦！有你在前面打光，深海一点都不黑了。';
+  String get companionGreetStargazer => '哇，看到你给舒布点亮的那颗星星啦！有你在前面打光，深海一点都不黑了。';
 
   @override
   String companionGreetWorkshopLikes(int total) {
@@ -8297,7 +8297,7 @@ class L10nZh extends L10n {
   String get companionModeFull => '完整';
 
   @override
-  String get companionModeFullHint => '主机上的 DSH 引擎，带工具和手机操控';
+  String get companionModeFullHint => '主机上的舒布引擎，带工具和手机操控';
 
   @override
   String get companionModelTitle => '她的模型';
@@ -10218,7 +10218,7 @@ class L10nZh extends L10n {
   String get companionNoticesHint => '你选的 App 来了通知，她看一眼，值得说的才开口';
 
   @override
-  String get companionNoticesNeedsAccess => '还差一步：允许 DSH Go 读取通知';
+  String get companionNoticesNeedsAccess => '还差一步：允许舒布读取通知';
 
   @override
   String get companionNoticesAllow => '去授权';
@@ -10612,36 +10612,36 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get computerNoDshTitle => '这台电脑上没有 DSH。其他 Agent 和蜂巢照常可用，对话、文件这些要 DSH。';
+  String get computerNoDshTitle => '这台电脑上没有舒布。其他 Agent 和蜂巢照常可用，对话、文件这些要舒布。';
 
   @override
-  String get computerDshIdleTitle => 'DSH 还没启动。其他 Agent 和蜂巢照常可用，对话和文件要先启动它。';
+  String get computerDshIdleTitle => '舒布还没启动。其他 Agent 和蜂巢照常可用，对话和文件要先启动它。';
 
   @override
-  String get computerNoChatsYet => '启动 DSH 后，对话会列在这里';
+  String get computerNoChatsYet => '启动舒布后，对话会列在这里';
 
   @override
-  String get computerStartDsh => '启动 DSH';
+  String get computerStartDsh => '启动舒布';
 
   @override
-  String get computerInstallDsh => '安装 DSH';
+  String get computerInstallDsh => '安装舒布';
 
   @override
   String computerDshFailed(String error) {
-    return 'DSH 没能启动：$error';
+    return '舒布没能启动：$error';
   }
 
   @override
   String get computerSectionTitle => '电脑';
 
   @override
-  String get computerSectionFooter => '装有 DSH Go 桌面版的电脑，扫它的配对二维码即可，不需要账号和 SSH。';
+  String get computerSectionFooter => '装有舒布桌面版的电脑，扫它的配对二维码即可，不需要账号和 SSH。';
 
   @override
   String get computerPairEntry => '扫码配对电脑';
 
   @override
-  String get computerPairSubtitle => '扫描电脑上 DSH Go 显示的二维码，或粘贴它的配对链接';
+  String get computerPairSubtitle => '扫描电脑上舒布显示的二维码，或粘贴它的配对链接';
 
   @override
   String get computerPairAddress => '地址';
@@ -10768,7 +10768,7 @@ class L10nZh extends L10n {
   String get desktopPairTitle => '连接手机';
 
   @override
-  String get desktopPairHint => '用手机版 DSH Go 扫一扫';
+  String get desktopPairHint => '用手机版舒布扫一扫';
 
   @override
   String desktopPairExpires(String time) {
@@ -10861,7 +10861,7 @@ class L10nZh extends L10n {
   String get desktopNeedsPart => '还差一个运行组件';
 
   @override
-  String get desktopWelcome => '欢迎使用 DSH Go';
+  String get desktopWelcome => '欢迎使用舒布';
 
   @override
   String get desktopWelcomeText => '先看看这台电脑上有什么，再连上手机';
@@ -10964,7 +10964,7 @@ class L10nZh extends L10n {
   String get desktopFirewallMissingTitle => '允许局域网访问';
 
   @override
-  String get desktopFirewallMissingBody => '要让同一个 Wi-Fi 里的手机找到这台电脑，Windows 需要允许 DSH Go 主机接入专用网络，要你确认一次。';
+  String get desktopFirewallMissingBody => '要让同一个 Wi-Fi 里的手机找到这台电脑，Windows 需要允许舒布主机接入专用网络，要你确认一次。';
 
   @override
   String get desktopFirewallMissingAction => '允许通过防火墙';
@@ -11015,7 +11015,7 @@ class L10nZh extends L10n {
   String get desktopWindowTrayQuit => '退出';
 
   @override
-  String get desktopWindowTrayTip => 'DSH Go';
+  String get desktopWindowTrayTip => '舒布';
 
   @override
   String get automaticDiagnosticsRecover => '恢复本地记录';
@@ -11292,7 +11292,7 @@ class L10nZh extends L10n {
   String get engineAccountFinishInBrowser => '在浏览器中完成登录';
 
   @override
-  String get engineAccountReturnToDsh => '登录完成后回到 DSH Go';
+  String get engineAccountReturnToDsh => '登录完成后回到舒布';
 
   @override
   String get engineAccountFinishingSignIn => '正在完成登录';
@@ -11325,7 +11325,7 @@ class L10nZh extends L10n {
   String get engineAccountUsageFact => '用量从账号余额中扣除';
 
   @override
-  String get engineAccountBrowserFact => '在浏览器中登录，密码不经过 DSH';
+  String get engineAccountBrowserFact => '在浏览器中登录，密码不经过舒布';
 
   @override
   String get engineAccountCredentialsFact => '登录凭据只保存在本机';
@@ -11415,7 +11415,7 @@ class L10nZh extends L10n {
   String get engineGeneralMissing => '这台主机没有通用设置';
 
   @override
-  String get engineSettingsVersionRequired => '需要 DSH 0.2.1 或更新版本';
+  String get engineSettingsVersionRequired => '需要舒布0.2.1 或更新版本';
 
   @override
   String get engineGeneralWebDisplay => '网页版显示';
@@ -11986,7 +11986,7 @@ class L10nZh extends L10n {
 
   @override
   String get engineProvidersUnavailableBody =>
-      '主机没有提供自定义渠道的设置。常见原因是模型插件没有启动成功，比如导入的模型配置有误；也可能是主机上的 DSH 低于 0.2.1。可以到插件页看看哪个插件没加载成功，或重启引擎后再试。';
+      '主机没有提供自定义渠道的设置。常见原因是模型插件没有启动成功，比如导入的模型配置有误；也可能是主机上的舒布低于 0.2.1。可以到插件页看看哪个插件没加载成功，或重启引擎后再试。';
 
   @override
   String get engineProvidersNotConfiguredHere => '未在这台主机上配置';
@@ -12570,7 +12570,7 @@ class L10nZh extends L10n {
   String get featuresPresetMinimalDescription => '只用终端和读图，适合测试对比';
 
   @override
-  String get featuresPresetCreatorDescription => '让 Agent 写插件，定制 DSH 本身';
+  String get featuresPresetCreatorDescription => '让 Agent 写插件，定制舒布本身';
 
   @override
   String featuresHostUnreachable(String name) {
@@ -12623,7 +12623,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get featuresJobOutputSubject => 'DSH 任务输出';
+  String get featuresJobOutputSubject => '舒布任务输出';
 
   @override
   String get featuresJobOutputReadFailed => '没能读取输出';
@@ -13489,7 +13489,7 @@ class L10nZh extends L10n {
   String get featuresExportSaveDownloads => '存到「下载」';
 
   @override
-  String get featuresExportDownloadsHint => '存进 下载/DSH-Go';
+  String get featuresExportDownloadsHint => '存进 下载/舒布-Go';
 
   @override
   String get featuresExportContents => '含这个对话和子代理的全部记录与附件';
@@ -13759,7 +13759,7 @@ class L10nZh extends L10n {
 
   @override
   String get fileSharingEnableRootBody =>
-      '开启后将先彻底停止 Ubuntu 与 DSH 引擎，维护期间会锁定引擎启动入口，防止外部修改系统文件时冲突。\n\n完整 rootfs（含系统库、脚本和配置目录）将通过 SAF 对你授权的外部文件管理器开放读写。抢修或替换文件完成后，请立即关闭维护模式恢复启动。';
+      '开启后将先彻底停止 Ubuntu 与舒布引擎，维护期间会锁定引擎启动入口，防止外部修改系统文件时冲突。\n\n完整 rootfs（含系统库、脚本和配置目录）将通过 SAF 对你授权的外部文件管理器开放读写。抢修或替换文件完成后，请立即关闭维护模式恢复启动。';
 
   @override
   String get fileSharingEnableRootConfirm => '停机并开启维护模式';
@@ -13783,11 +13783,11 @@ class L10nZh extends L10n {
   String get fileSharingBannerExitOnly => '仅关闭维护模式';
 
   @override
-  String get fileSharingMountGuideTitle => '如何挂载 DSH Go 目录';
+  String get fileSharingMountGuideTitle => '如何挂载舒布目录';
 
   @override
   String get fileSharingMountGuideBody =>
-      '当前系统未提供原生文件选择器入口（常见于部分国产定制系统），请使用支持 SAF 的外部文件管理器手动挂载：\n\n1. 打开 MT 管理器或 Material Files\n2. 在侧边栏选择「添加本地存储」/「存储访问框架」\n3. 在列表中选择「DSH Go」对应的工作区或根目录完成授权\n\n提示：电脑通过 USB（MTP）连接手机时不会显示此目录；关闭上方开关后会立即断开旧书签权限。';
+      '当前系统未提供原生文件选择器入口（常见于部分国产定制系统），请使用支持 SAF 的外部文件管理器手动挂载：\n\n1. 打开 MT 管理器或 Material Files\n2. 在侧边栏选择「添加本地存储」/「存储访问框架」\n3. 在列表中选择「舒布」对应的工作区或根目录完成授权\n\n提示：电脑通过 USB（MTP）连接手机时不会显示此目录；关闭上方开关后会立即断开旧书签权限。';
 
   @override
   String get fileSharingMountGuideEnableFirst => '请先开启「开放工作区共享」或「Ubuntu 根目录（维护模式）」，再前往外部文件管理器挂载。';
@@ -13891,7 +13891,7 @@ class L10nZh extends L10n {
   String get harmonyPageUnavailable => '这个版本没有这个页面';
 
   @override
-  String get harmonyNotificationSettingsFailed => '没能打开系统设置。到「设置 → 通知和状态栏 → DSH Go」里开启';
+  String get harmonyNotificationSettingsFailed => '没能打开系统设置。到「设置 → 通知和状态栏 →舒布」里开启';
 
   @override
   String get harmonySearchUnavailable => '这个版本没有这项功能';
@@ -14024,7 +14024,7 @@ class L10nZh extends L10n {
   String get harmonyLiveBlockedTitle => '系统没有允许进度通知';
 
   @override
-  String get harmonyLiveBlockedText => '在系统设置里为 DSH Go 打开通知';
+  String get harmonyLiveBlockedText => '在系统设置里为舒布打开通知';
 
   @override
   String get harmonyAlertsOffTitle => '提醒通知已关闭';
@@ -14139,7 +14139,7 @@ class L10nZh extends L10n {
 
   @override
   String harmonySafeRepairPrompt(String what) {
-    return '我的 DSH 正常模式出了问题（$what）。现在是安全模式，用的是随包的默认配置，我原来的配置没有动。请帮我找原因，动手改之前先告诉我要改什么。';
+    return '我的舒布正常模式出了问题（$what）。现在是安全模式，用的是随包的默认配置，我原来的配置没有动。请帮我找原因，动手改之前先告诉我要改什么。';
   }
 
   @override
@@ -14988,7 +14988,7 @@ class L10nZh extends L10n {
   String get hubSettingsStorageAllow => '允许读写';
 
   @override
-  String get hubSettingsStorageDenied => '没有拿到存储权限。到系统设置里给 DSH Go 开启「所有文件访问」后再试';
+  String get hubSettingsStorageDenied => '没有拿到存储权限。到系统设置里给舒布开启「所有文件访问」后再试';
 
   @override
   String get hubSettingsRestartRequired => '重启引擎后生效';
@@ -15114,7 +15114,7 @@ class L10nZh extends L10n {
   String get hubPluginInstalledVersion => '已装版本';
 
   @override
-  String get hubPluginRequiresDsh => '需要 DSH';
+  String get hubPluginRequiresDsh => '需要舒布';
 
   @override
   String get hubPluginPackageName => '包名';
@@ -15150,7 +15150,7 @@ class L10nZh extends L10n {
   String get hubPluginRetryInstall => '重试安装';
 
   @override
-  String get hubPluginOfficial => 'DSH 官方';
+  String get hubPluginOfficial => '舒布官方';
 
   @override
   String get hubPluginNotLoaded => '没有正常加载';
@@ -15319,7 +15319,7 @@ class L10nZh extends L10n {
   String get hubInterfaceHome => '首页';
 
   @override
-  String get hubInterfaceWebHint => 'DSH 官方网页版';
+  String get hubInterfaceWebHint => '舒布官方网页版';
 
   @override
   String get hubInterfaceOpenWeb => '打开网页版';
@@ -15349,10 +15349,10 @@ class L10nZh extends L10n {
   String get hubTableTintNoneHint => '只剩网格线，最轻';
 
   @override
-  String get hubAbout => '关于 DSH Go';
+  String get hubAbout => '关于舒布';
 
   @override
-  String get hubAboutAuthor => 'DSH Go 原作者';
+  String get hubAboutAuthor => '舒布原作者';
 
   @override
   String get hubAboutWebsite => '个人网站';
@@ -15447,7 +15447,7 @@ class L10nZh extends L10n {
   String get easterEggTicketTitle => '你敲开了烟囱底下的暗门';
 
   @override
-  String get easterEggTicketBody => '谢谢你一路点到这里。DSH Go 是一条在手机里自己游起来的小飞鱼，愿它陪你把奇思妙想都变成现实。';
+  String get easterEggTicketBody => '谢谢你一路点到这里。舒布是一条在手机里自己游起来的小飞鱼，愿它陪你把奇思妙想都变成现实。';
 
   @override
   String get easterEggTicketFirstEcho => '相逢日';
@@ -15523,7 +15523,7 @@ class L10nZh extends L10n {
 
   @override
   String stargazerBadgeDesc(String login) {
-    return '在 GitHub 为 DSH Go 点亮星光 · 已镌刻 @$login';
+    return '在 GitHub 为舒布点亮星光 · 已镌刻 @$login';
   }
 
   @override
@@ -15770,7 +15770,7 @@ class L10nZh extends L10n {
   String get iosSaveToFiles => '存到「文件」';
 
   @override
-  String get iosFilesFolderHint => '文件 App 的 DSH Go 文件夹';
+  String get iosFilesFolderHint => '文件 App 的舒布文件夹';
 
   @override
   String get iosSavingToFiles => '正在存到「文件」…';
@@ -15782,7 +15782,7 @@ class L10nZh extends L10n {
   String get iosEnableBanners => '横幅不弹时，到系统设置打开「横幅」';
 
   @override
-  String get iosNotificationSettingsFailed => '没能打开系统设置。到「设置 → DSH Go → 通知」里开启';
+  String get iosNotificationSettingsFailed => '没能打开系统设置。到「设置 →舒布→ 通知」里开启';
 
   @override
   String get iosRemoteAlertsRequirement => '远程主机提醒需保持 App 在前台，切到后台片刻后会被系统挂起；本机任务可借助后台保活继续运行';
@@ -15794,10 +15794,10 @@ class L10nZh extends L10n {
   String get iosVoiceAllowSystem => '请在系统设置里允许语音识别';
 
   @override
-  String get iosPluginsPermissionLocalThirdParty => '插件与 DSH 同权：可读写文件、执行命令、读 API Key，不受工作区沙箱限制。\n\n第三方提供，未经 DSH 官方审核。';
+  String get iosPluginsPermissionLocalThirdParty => '插件与舒布同权：可读写文件、执行命令、读 API Key，不受工作区沙箱限制。\n\n第三方提供，未经舒布官方审核。';
 
   @override
-  String get iosPluginsPermissionLocalTrusted => '插件与 DSH 同权：可读写文件、执行命令、读 API Key，不受工作区沙箱限制。\n\n请只装你信任的插件。';
+  String get iosPluginsPermissionLocalTrusted => '插件与舒布同权：可读写文件、执行命令、读 API Key，不受工作区沙箱限制。\n\n请只装你信任的插件。';
 
   @override
   String get iosIconChanged => '桌面图标已更换';
@@ -16255,7 +16255,7 @@ class L10nZh extends L10n {
   String get iconShortcutAdd => '添加到桌面';
 
   @override
-  String get iconShortcutNote => '系统不允许把桌面图标换成任意图片，这里会另放一个打开 DSH Go 的快捷方式；部分桌面会在它的角上加一个小标';
+  String get iconShortcutNote => '系统不允许把桌面图标换成任意图片，这里会另放一个打开舒布的快捷方式；部分桌面会在它的角上加一个小标';
 
   @override
   String get iconShortcutAdded => '已添加到桌面';
@@ -16264,7 +16264,7 @@ class L10nZh extends L10n {
   String get iconShortcutConfirm => '在弹出的窗口里确认';
 
   @override
-  String get iconShortcutNoDialog => '没有弹窗？在系统设置里允许 DSH Go 创建桌面快捷方式';
+  String get iconShortcutNoDialog => '没有弹窗？在系统设置里允许舒布创建桌面快捷方式';
 
   @override
   String get iconShortcutSettings => '去设置';
@@ -16492,16 +16492,16 @@ class L10nZh extends L10n {
   String get liveDecline => '拒绝';
 
   @override
-  String get livePublicRunning => 'DSH 正在干活';
+  String get livePublicRunning => '舒布正在干活';
 
   @override
-  String get livePublicWaiting => 'DSH 在等你处理';
+  String get livePublicWaiting => '舒布在等你处理';
 
   @override
-  String get livePublicDone => 'DSH 做完了';
+  String get livePublicDone => '舒布做完了';
 
   @override
-  String get livePublicFailed => 'DSH 出错了';
+  String get livePublicFailed => '舒布出错了';
 
   @override
   String get liveSettingsTitle => '实时活动';
@@ -16523,19 +16523,19 @@ class L10nZh extends L10n {
   String get liveBlockedTitle => '实时活动权限未开';
 
   @override
-  String get liveBlockedText => '请到系统设置为 DSH Go 开启「实时活动」（部分机型叫「流体云」）。';
+  String get liveBlockedText => '请到系统设置为舒布开启「实时活动」（部分机型叫「流体云」）。';
 
   @override
-  String get liveBlockedTextXiaomi => '请在系统设置为 DSH Go 开启「实时活动」或「焦点通知」（超级岛）。';
+  String get liveBlockedTextXiaomi => '请在系统设置为舒布开启「实时活动」或「焦点通知」（超级岛）。';
 
   @override
-  String get liveBlockedTextOppo => '请在系统设置为 DSH Go 开启「流体云」（实时活动）。';
+  String get liveBlockedTextOppo => '请在系统设置为舒布开启「流体云」（实时活动）。';
 
   @override
-  String get liveBlockedTextHonor => '请在系统设置为 DSH Go 开启「灵动胶囊」（实时活动）。';
+  String get liveBlockedTextHonor => '请在系统设置为舒布开启「灵动胶囊」（实时活动）。';
 
   @override
-  String get liveBlockedTextSamsung => '请在系统设置为 DSH Go 开启「实时通知」（Now Bar）。';
+  String get liveBlockedTextSamsung => '请在系统设置为舒布开启「实时通知」（Now Bar）。';
 
   @override
   String get liveChannelBlockedTitle => '实时活动通知渠道已关闭或静默';
@@ -16547,7 +16547,7 @@ class L10nZh extends L10n {
   String get liveFocusBlockedTitle => 'HyperOS 焦点通知未开启';
 
   @override
-  String get liveFocusBlockedText => '请在系统通知设置为 DSH Go 开启「焦点通知」或「超级岛」权限。';
+  String get liveFocusBlockedText => '请在系统通知设置为舒布开启「焦点通知」或「超级岛」权限。';
 
   @override
   String get liveDiagBackendAndroid16 => 'Android 16 Live Updates';
@@ -16592,7 +16592,7 @@ class L10nZh extends L10n {
   String get liveIosUnsupported => '需要 iOS 16.2 或更高版本';
 
   @override
-  String get liveIosBlockedText => '在「设置」→「DSH Go」里打开「实时活动」';
+  String get liveIosBlockedText => '在「设置」→「舒布」里打开「实时活动」';
 
   @override
   String get localeTitle => '语言';
@@ -16619,7 +16619,7 @@ class L10nZh extends L10n {
   String get localeKo => '한국어';
 
   @override
-  String get localEnvChooseTitle => 'DSH 在哪里运行？';
+  String get localEnvChooseTitle => '舒布在哪里运行？';
 
   @override
   String get localEnvChooseMessage => '之后可以在设置里更改';
@@ -16640,10 +16640,10 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get localEnvRemoteDetail => '连接电脑或服务器上的 DSH';
+  String get localEnvRemoteDetail => '连接电脑或服务器上的舒布';
 
   @override
-  String get localEnvUnavailable => '这台设备暂时不能在本机运行 DSH';
+  String get localEnvUnavailable => '这台设备暂时不能在本机运行舒布';
 
   @override
   String get localEnvUnsupported => '暂不支持';
@@ -16655,7 +16655,7 @@ class L10nZh extends L10n {
   String get localEnvInstallTitle => '安装本机运行环境';
 
   @override
-  String get localEnvInstallMessage => '在这台手机上运行 DSH';
+  String get localEnvInstallMessage => '在这台手机上运行舒布';
 
   @override
   String localEnvFactStorage(int storage) {
@@ -16755,7 +16755,7 @@ class L10nZh extends L10n {
 
   @override
   String get marketDisclaimerBody =>
-      '第三方插件由各自的开发者提交和维护。收录、上架或通过自动检查不代表 DSH Go 官方推荐，也不保证插件的安全性、隐私保护或兼容性。插件内的外部链接、推广及付费服务不是 DSH Go 官方服务。\n\n插件可能联网、加载远程内容，或在其运行权限范围内读取、修改或传输数据。安装或更新前，请核对开发者、插件来源、所需权限和隐私说明。不要向不可信的插件提供密码、API 密钥或其他敏感信息，也不要通过不明链接登录或付款。\n\n第三方开发者依法对其插件及服务承担相应责任。本声明不限制用户依法享有的权利，也不免除 DSH Go 依法应承担的责任。发现异常时，请停用插件并通过项目反馈渠道提交插件名称、版本和问题描述。请勿附带密钥或未脱敏的日志。';
+      '第三方插件由各自的开发者提交和维护。收录、上架或通过自动检查不代表舒布官方推荐，也不保证插件的安全性、隐私保护或兼容性。插件内的外部链接、推广及付费服务不是舒布官方服务。\n\n插件可能联网、加载远程内容，或在其运行权限范围内读取、修改或传输数据。安装或更新前，请核对开发者、插件来源、所需权限和隐私说明。不要向不可信的插件提供密码、API 密钥或其他敏感信息，也不要通过不明链接登录或付款。\n\n第三方开发者依法对其插件及服务承担相应责任。本声明不限制用户依法享有的权利，也不免除舒布依法应承担的责任。发现异常时，请停用插件并通过项目反馈渠道提交插件名称、版本和问题描述。请勿附带密钥或未脱敏的日志。';
 
   @override
   String get marketDisclaimerLeave => '暂不进入';
@@ -16767,7 +16767,7 @@ class L10nZh extends L10n {
   String get marketSectionOfficial => '官方';
 
   @override
-  String get marketSectionAdapted => '适配 DSH Go';
+  String get marketSectionAdapted => '适配舒布';
 
   @override
   String get marketSectionAll => '全部';
@@ -16785,7 +16785,7 @@ class L10nZh extends L10n {
   String get marketTierOfficial => '官方';
 
   @override
-  String get marketTierAdapted => '适配 DSH Go';
+  String get marketTierAdapted => '适配舒布';
 
   @override
   String get marketRiskMedium => '中风险';
@@ -16830,10 +16830,10 @@ class L10nZh extends L10n {
   String get marketFlagObfuscatedBody => '有压缩或混淆过的大文件，看不出它做什么';
 
   @override
-  String get marketFlagNotAdapted => '未适配 DSH Go';
+  String get marketFlagNotAdapted => '未适配舒布';
 
   @override
-  String get marketFlagNotAdaptedBody => '没有声明 DSH Go 原生协议，在 App 里没有原生界面';
+  String get marketFlagNotAdaptedBody => '没有声明舒布原生协议，在 App 里没有原生界面';
 
   @override
   String get marketFlagOtherBody => '自动检查报告的其他特征';
@@ -16869,11 +16869,11 @@ class L10nZh extends L10n {
   String get marketPinnedVersion => '锁定版本';
 
   @override
-  String get marketRequiresApp => '需要 DSH Go';
+  String get marketRequiresApp => '需要舒布';
 
   @override
   String marketNeedsApp(String version) {
-    return '需要 DSH Go $version 或更高版本';
+    return '需要舒布$version 或更高版本';
   }
 
   @override
@@ -16927,7 +16927,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get marketViewOfficial => 'DSH Go 市场';
+  String get marketViewOfficial => '舒布市场';
 
   @override
   String get marketViewCommunity => '社区目录';
@@ -16942,7 +16942,7 @@ class L10nZh extends L10n {
   String get marketNoFilteredPlugins => '没有符合筛选条件的插件';
 
   @override
-  String get marketSourcePro => 'DSH Market Pro';
+  String get marketSourcePro => '舒布Market Pro';
 
   @override
   String get marketSourceDshfind => 'dshfind';
@@ -16951,10 +16951,10 @@ class L10nZh extends L10n {
   String get marketSwitchSource => '切换数据源';
 
   @override
-  String get marketSourceNotePro => '第三方社区目录由 Bruce Van 以 MIT 协议维护，非 DSH Go 官方服务，收录不代表安全审查。';
+  String get marketSourceNotePro => '第三方社区目录由 Bruce Van 以 MIT 协议维护，非舒布官方服务，收录不代表安全审查。';
 
   @override
-  String get marketSourceNoteDshfind => '第三方社区目录来自 dshfind，非 DSH Go 官方服务，收录不代表安全审查。';
+  String get marketSourceNoteDshfind => '第三方社区目录来自 dshfind，非舒布官方服务，收录不代表安全审查。';
 
   @override
   String get marketOfficialEmpty => '官方目录暂时没有插件';
@@ -17065,7 +17065,7 @@ class L10nZh extends L10n {
   String get mcpEnableFailed => '没能打开连接器插件';
 
   @override
-  String get mcpUnsupported => '这台主机的 DSH 不能在这里管理 MCP 服务器';
+  String get mcpUnsupported => '这台主机的舒布不能在这里管理 MCP 服务器';
 
   @override
   String get mcpChangedElsewhere => '这个服务器刚在别处改过，关掉重新打开再改';
@@ -17264,7 +17264,7 @@ class L10nZh extends L10n {
   String get mcpBlockedAppEntry => '由 Codex 应用提供，只能在 Codex 里运行';
 
   @override
-  String get mcpBlockedTemplate => '含有 DSH 留不住的 \${…} 表达式';
+  String get mcpBlockedTemplate => '含有舒布留不住的 \${…} 表达式';
 
   @override
   String get mcpBlockedDirectory => '所属的项目文件夹已经不在了';
@@ -17290,7 +17290,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get mcpBlockedDraft => 'DSH 不接受这项配置：';
+  String get mcpBlockedDraft => '舒布不接受这项配置：';
 
   @override
   String get connectorsOfficial => '官方连接器';
@@ -18012,7 +18012,7 @@ class L10nZh extends L10n {
   String get modeWork => '工作';
 
   @override
-  String get modeWorkSubtitle => '和 DSH 一起干活';
+  String get modeWorkSubtitle => '和舒布一起干活';
 
   @override
   String get modeCompanionShort => '伙伴';
@@ -18202,7 +18202,7 @@ class L10nZh extends L10n {
   String get phoneDiagnosticsSave => '存到「下载」';
 
   @override
-  String get phoneDiagnosticsSaveHint => '存进 下载/DSH-Go';
+  String get phoneDiagnosticsSaveHint => '存进 下载/舒布-Go';
 
   @override
   String get phoneDiagnosticsNote => '含版本、设备、日志和最近一次崩溃，不含 Key 和令牌';
@@ -18361,7 +18361,7 @@ class L10nZh extends L10n {
   String get phoneLogEmpty => '还没有日志';
 
   @override
-  String get phoneLogShareTitle => 'DSH 引擎日志';
+  String get phoneLogShareTitle => '舒布引擎日志';
 
   @override
   String get phoneLogCopyAll => '复制全部';
@@ -18451,7 +18451,7 @@ class L10nZh extends L10n {
   String get phoneActionLogEmpty => '还没有记录';
 
   @override
-  String get phoneActionLogEmptyHint => 'DSH 在手机上的每一步都会记在这里';
+  String get phoneActionLogEmptyHint => '舒布在手机上的每一步都会记在这里';
 
   @override
   String get phoneAppRuleDeny => '不碰';
@@ -18522,7 +18522,7 @@ class L10nZh extends L10n {
   String get phoneAlwaysAllowSwitchHint => '不再询问就把内容发到你选的应用';
 
   @override
-  String get phoneAlwaysAllowWarning => '开启后，DSH 会跳过确认直接向这些应用发送内容，且发出无法撤回。';
+  String get phoneAlwaysAllowWarning => '开启后，舒布会跳过确认直接向这些应用发送内容，且发出无法撤回。';
 
   @override
   String get phoneAlwaysAllowConfirm => '确认开启';
@@ -18558,7 +18558,7 @@ class L10nZh extends L10n {
   String get phoneDndEnabled => '不打扰模式已启用';
 
   @override
-  String get phoneDndShizukuPermissionFailed => '未获授权，请在 Shizuku「应用管理」里允许 DSH Go';
+  String get phoneDndShizukuPermissionFailed => '未获授权，请在 Shizuku「应用管理」里允许舒布';
 
   @override
   String get phoneDndPairedConnect => '配对成功，点「连接」';
@@ -18663,7 +18663,7 @@ class L10nZh extends L10n {
   String get phoneDndRootConnected => 'root 已连上。断开后需回这里重选；若在「更多设置」开启「保持 root 通道」，断开时会自动重新申请。';
 
   @override
-  String get phoneDndRootConnectedKept => 'root 已连上，断开后 DSH Go 会自动重新申请。';
+  String get phoneDndRootConnectedKept => 'root 已连上，断开后舒布会自动重新申请。';
 
   @override
   String get phoneDndRootRetry => '重新申请 root 授权';
@@ -18678,10 +18678,10 @@ class L10nZh extends L10n {
   String get phoneDndStartShizuku => '打开 Shizuku，连着 Wi‑Fi 按「通过无线调试启动」走一遍，回来后会自动刷新。';
 
   @override
-  String get phoneDndGrantShizukuHint => 'Shizuku 已在运行，还要给 DSH Go 授权。';
+  String get phoneDndGrantShizukuHint => 'Shizuku 已在运行，还要给舒布授权。';
 
   @override
-  String get phoneDndGrantShizuku => '授权给 DSH Go';
+  String get phoneDndGrantShizuku => '授权给舒布';
 
   @override
   String get phoneDndShizukuAllSet => 'Shizuku 已启动并授权，接下来连接后台屏。';
@@ -18693,7 +18693,7 @@ class L10nZh extends L10n {
   String get phoneDndShizukuRunning => 'Shizuku 正在运行';
 
   @override
-  String get phoneDndShizukuGranted => '已授权给 DSH Go';
+  String get phoneDndShizukuGranted => '已授权给舒布';
 
   @override
   String get phoneDndShizukuCompatibility => '这版 Android 与官方版 Shizuku 存在兼容问题。';
@@ -18714,13 +18714,13 @@ class L10nZh extends L10n {
   String get phoneDndWirelessDebuggingStep => '连上 Wi‑Fi，在开发者选项（多在「系统」或「其他设置」里）开启「无线调试」。';
 
   @override
-  String get phoneDndStartPairingStep => '回到这里点「开始配对」，DSH 会发一条通知。';
+  String get phoneDndStartPairingStep => '回到这里点「开始配对」，舒布会发一条通知。';
 
   @override
   String get phoneDndGetPairingCodeStep => '在「无线调试」点「使用配对码配对设备」，记下 6 位配对码。';
 
   @override
-  String get phoneDndEnterPairingCodeStep => '下拉通知栏把配对码填进 DSH 通知，配对后点「连接」。';
+  String get phoneDndEnterPairingCodeStep => '下拉通知栏把配对码填进舒布通知，配对后点「连接」。';
 
   @override
   String get phoneDndStartPairing => '开始配对';
@@ -18798,10 +18798,10 @@ class L10nZh extends L10n {
   String get phoneDisabled => '已关闭';
 
   @override
-  String get phoneOpenAccessibilityFailed => '打不开系统设置，请到「设置 → 无障碍」里找到 DSH';
+  String get phoneOpenAccessibilityFailed => '打不开系统设置，请到「设置 → 无障碍」里找到舒布';
 
   @override
-  String get phoneOpenAppInfoFailed => '打不开应用信息，请到「设置 → 应用」里找到 DSH Go';
+  String get phoneOpenAppInfoFailed => '打不开应用信息，请到「设置 → 应用」里找到舒布';
 
   @override
   String get phoneStopFailed => '没能停止，可以点悬浮条或通知上的「停止」';
@@ -18915,7 +18915,7 @@ class L10nZh extends L10n {
   String get phoneControlReadScreen => '读一下当前屏幕';
 
   @override
-  String get phoneControlReadScreenHint => '看看 DSH 读到了什么，不发给模型';
+  String get phoneControlReadScreenHint => '看看舒布读到了什么，不发给模型';
 
   @override
   String get phoneControlEnableAccessibilityFirst => '先打开无障碍服务';
@@ -19002,7 +19002,7 @@ class L10nZh extends L10n {
   String get phoneDisclosureTitle => '开启手机操控前';
 
   @override
-  String get phoneDisclosureIntro => '开启后，DSH 能看屏幕、帮你点按办事，先了解这几点：';
+  String get phoneDisclosureIntro => '开启后，舒布能看屏幕、帮你点按办事，先了解这几点：';
 
   @override
   String get phoneDisclosureRestartNote => '开启后引擎会重启一次，进行中的回复会中断';
@@ -19038,28 +19038,28 @@ class L10nZh extends L10n {
   String get phoneRestrictedOpenOverlay => '去开悬浮窗';
 
   @override
-  String get phoneRestrictedTryAccessibility => '先在「无障碍」里点一次 DSH 开关，弹出「受限制的设置」后点「确定」——这步做完才会出现下方选项。';
+  String get phoneRestrictedTryAccessibility => '先在「无障碍」里点一次舒布开关，弹出「受限制的设置」后点「确定」——这步做完才会出现下方选项。';
 
   @override
   String get phoneRestrictedOpenInfoStep => '回到这里，点「打开应用信息」。';
 
   @override
-  String get phoneRestrictedBackAccessibility => '回到「无障碍」，打开 DSH。';
+  String get phoneRestrictedBackAccessibility => '回到「无障碍」，打开舒布。';
 
   @override
   String get phoneRestrictedMenuStep => '点右上角三个点，选「允许受限制的设置」并验证锁屏密码。';
 
   @override
-  String get phoneRestrictedTryOverlay => '先在「悬浮窗」里点一次 DSH Go 开关，弹出「受限制的设置」后点「确定」——这步做完才会出现下方选项。';
+  String get phoneRestrictedTryOverlay => '先在「悬浮窗」里点一次舒布开关，弹出「受限制的设置」后点「确定」——这步做完才会出现下方选项。';
 
   @override
-  String get phoneRestrictedBackOverlay => '回到「悬浮窗」设置，打开 DSH Go。';
+  String get phoneRestrictedBackOverlay => '回到「悬浮窗」设置，打开舒布。';
 
   @override
-  String get phoneRestrictedHuaweiOverlay => '华为 HarmonyOS 4 及更早版本通常无需此步，直接去「悬浮窗」开启 DSH Go 即可。';
+  String get phoneRestrictedHuaweiOverlay => '华为 HarmonyOS 4 及更早版本通常无需此步，直接去「悬浮窗」开启舒布即可。';
 
   @override
-  String get phoneRestrictedHuaweiAccessibility => '华为 HarmonyOS 4 及更早版本通常无需此步，直接去「无障碍」开启 DSH 即可。';
+  String get phoneRestrictedHuaweiAccessibility => '华为 HarmonyOS 4 及更早版本通常无需此步，直接去「无障碍」开启舒布即可。';
 
   @override
   String get phoneRestrictedVivoNote => 'OriginOS 各版本位置可能不同；右上角没有三个点时，把应用信息页滑到底找找。';
@@ -19068,7 +19068,7 @@ class L10nZh extends L10n {
   String get phoneRestrictedAdvancedStep => '在「高级设置」里找到「允许受限制的设置」，打开它。';
 
   @override
-  String get phoneRestrictedOppoNote => 'ColorOS 若找不到该选项，请用自带「文件管理」找到 DSH 安装包覆盖安装一次（无需卸载，数据保留），再去开无障碍。';
+  String get phoneRestrictedOppoNote => 'ColorOS 若找不到该选项，请用自带「文件管理」找到舒布安装包覆盖安装一次（无需卸载，数据保留），再去开无障碍。';
 
   @override
   String get phoneRestrictedHuaweiNote => '如果在无障碍里看到「受限制的设置」提示，按「原生 / 其他」的步骤做。';
@@ -19176,13 +19176,13 @@ class L10nZh extends L10n {
   String get phoneFailureNoSpaceHint => '清理一些空间后重试';
 
   @override
-  String get phoneFailureStartup => 'DSH 启动失败';
+  String get phoneFailureStartup => '舒布启动失败';
 
   @override
-  String get phoneFailureCrashedEarly => 'DSH 启动后很快崩溃了';
+  String get phoneFailureCrashedEarly => '舒布启动后很快崩溃了';
 
   @override
-  String get phoneFailureCrashedLate => 'DSH 运行中崩溃了';
+  String get phoneFailureCrashedLate => '舒布运行中崩溃了';
 
   @override
   String get phoneFailureFatal => '引擎报告了致命错误';
@@ -19245,7 +19245,7 @@ class L10nZh extends L10n {
   String get phoneSafeRestartIncomplete => '配置已生效，但引擎尚未停止，暂未重启。请等它停稳后再启动。';
 
   @override
-  String get phoneSafeRestoreIntro => 'DSH 会回到上次正常运行时的配置：';
+  String get phoneSafeRestoreIntro => '舒布会回到上次正常运行时的配置：';
 
   @override
   String get phoneSafeRestoreSettings => '• 设置恢复到当时的版本（现在的另存为备份）';
@@ -19399,7 +19399,7 @@ class L10nZh extends L10n {
 
   @override
   String phoneAppRulesLoosenTitle(String app) {
-    return '让 DSH 操作「$app」？';
+    return '让舒布操作「$app」？';
   }
 
   @override
@@ -19463,7 +19463,7 @@ class L10nZh extends L10n {
 
   @override
   String phoneControlRemoteHint(String host) {
-    return '「$host」上的 DSH 操作不了这台手机，切回「本机」后可用';
+    return '「$host」上的舒布操作不了这台手机，切回「本机」后可用';
   }
 
   @override
@@ -19488,7 +19488,7 @@ class L10nZh extends L10n {
 
   @override
   String phoneSafeRestoreAt(String when) {
-    return 'DSH 会回到 $when 正常运行时的配置：';
+    return '舒布会回到 $when 正常运行时的配置：';
   }
 
   @override
@@ -19533,7 +19533,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get phoneAppRulesLoosenBody => '银行、支付类 App 可能检测自动操作并限制登录或冻结账号；DSH 默认不输密码、不付款。';
+  String get phoneAppRulesLoosenBody => '银行、支付类 App 可能检测自动操作并限制登录或冻结账号；舒布默认不输密码、不付款。';
 
   @override
   String get phoneAppRulesSkipStepsBody => '微信等 App 存在风控，自动操作可能触发强制下线。\n\n改为「照常」后，仅发消息等敏感操作会先问你。';
@@ -19577,7 +19577,7 @@ class L10nZh extends L10n {
   String get phoneControlEnabledPending => '已开启，引擎启动后生效';
 
   @override
-  String get phoneReturnAfterDone => '完成后返回 DSH Go';
+  String get phoneReturnAfterDone => '完成后返回舒布';
 
   @override
   String get phoneReturnAfterDoneHint => '收起悬浮条，回到对话看结果';
@@ -19836,7 +19836,7 @@ class L10nZh extends L10n {
   String get phoneSelfCheckSaving => '保存中…';
 
   @override
-  String get phoneSelfCheckSaved => '报告已存入 下载/DSH-Go';
+  String get phoneSelfCheckSaved => '报告已存入 下载/舒布-Go';
 
   @override
   String get phoneSelfCheckSaveFailed => '报告保存失败。';
@@ -20152,13 +20152,13 @@ class L10nZh extends L10n {
   String get phoneBackgroundGuideSubtitle => '让确认卡和任务结果及时出现';
 
   @override
-  String get phoneBackgroundGuideBody => '需要确认时会弹出 DSH Go 卡片；卡片不可用则发通知或切回 App。\n\n请在系统设置里允许手机操控通知与弹出提醒。';
+  String get phoneBackgroundGuideBody => '需要确认时会弹出舒布卡片；卡片不可用则发通知或切回 App。\n\n请在系统设置里允许手机操控通知与弹出提醒。';
 
   @override
   String get phoneBackgroundOemHint => '建议在系统权限页开启「后台弹出界面」（如有，名称因机型而异），可让任务结束后更顺畅地自动返回。';
 
   @override
-  String get phoneBackgroundReturnHint => '若任务结束没自动切回，点通知「任务完成 · 查看结果」即可；若系统屏蔽了通知或后台弹出，需手动切回 DSH Go。';
+  String get phoneBackgroundReturnHint => '若任务结束没自动切回，点通知「任务完成 · 查看结果」即可；若系统屏蔽了通知或后台弹出，需手动切回舒布。';
 
   @override
   String get phoneBackgroundGotIt => '知道了';
@@ -20170,7 +20170,7 @@ class L10nZh extends L10n {
   String get phoneBackgroundNotificationBlocked => '请允许手机操控通知的弹出提醒';
 
   @override
-  String get phonePrivilegedUpgrade => '当前版本暂不支持该特权通道，请更新 DSH Go。';
+  String get phonePrivilegedUpgrade => '当前版本暂不支持该特权通道，请更新舒布。';
 
   @override
   String get phonePrivilegedSui => 'Sui';
@@ -20203,11 +20203,11 @@ class L10nZh extends L10n {
   String get phonePrivilegedSuggested => '建议';
 
   @override
-  String get phonePrivilegedRootRiskTitle => '给 DSH Go root 权限？';
+  String get phonePrivilegedRootRiskTitle => '给舒布root 权限？';
 
   @override
   String get phonePrivilegedRootRiskBody =>
-      'Magisk、KernelSU 或 APatch 将弹出授权。允许后，DSH Go 以 root 运行后台服务。\n\n仅开启「保持 root 通道」时，断开或重启后才自动重新申请。';
+      'Magisk、KernelSU 或 APatch 将弹出授权。允许后，舒布以 root 运行后台服务。\n\n仅开启「保持 root 通道」时，断开或重启后才自动重新申请。';
 
   @override
   String phoneKeepTitle(String mode) {
@@ -20222,13 +20222,13 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get phoneKeepRootDescription => '断开、重开 App 或重启手机后，DSH Go 会自己再向 root 管理器申请；给不给仍由管理器决定。';
+  String get phoneKeepRootDescription => '断开、重开 App 或重启手机后，舒布会自己再向 root 管理器申请；给不给仍由管理器决定。';
 
   @override
-  String get phoneKeepSharedDescription => '断开、重开 App 或重启手机后，DSH Go 用已有的授权自己连回去，不会替你申请授权。';
+  String get phoneKeepSharedDescription => '断开、重开 App 或重启手机后，舒布用已有的授权自己连回去，不会替你申请授权。';
 
   @override
-  String get phoneKeepAdbDescription => '断开、重开 App 或重启手机后，DSH Go 用已有的配对在 Wi‑Fi 下自己连回去；有「自动恢复无障碍」的权限时，还会试着打开一次无线调试。';
+  String get phoneKeepAdbDescription => '断开、重开 App 或重启手机后，舒布用已有的配对在 Wi‑Fi 下自己连回去；有「自动恢复无障碍」的权限时，还会试着打开一次无线调试。';
 
   @override
   String get phoneKeepRestoring => '正在重新连接';
@@ -20330,13 +20330,13 @@ class L10nZh extends L10n {
   String get phoneSkillsTabDraftsNone => '待确认';
 
   @override
-  String get phoneSkillsEmpty => '还没有学会的技能。手机操控办成一件事后，DSH 会起草一份，等你收下。';
+  String get phoneSkillsEmpty => '还没有学会的技能。手机操控办成一件事后，舒布会起草一份，等你收下。';
 
   @override
   String get phoneSkillsDraftsEmpty => '没有要确认的草稿';
 
   @override
-  String get phoneSkillsFootnote => '技能是给 DSH 看的做事说明：下次做同类的事，它会先读一遍再动手。用得越多，它越熟练。';
+  String get phoneSkillsFootnote => '技能是给舒布看的做事说明：下次做同类的事，它会先读一遍再动手。用得越多，它越熟练。';
 
   @override
   String phoneSkillStateActive(int uses) {
@@ -20359,11 +20359,11 @@ class L10nZh extends L10n {
   String get phoneSkillUse => '使用这项技能';
 
   @override
-  String get phoneSkillLearnedTitle => 'DSH 学会了一个新做法';
+  String get phoneSkillLearnedTitle => '舒布学会了一个新做法';
 
   @override
   String phoneSkillUpdateTitle(String name) {
-    return 'DSH 想改进「$name」';
+    return '舒布想改进「$name」';
   }
 
   @override
@@ -20393,7 +20393,7 @@ class L10nZh extends L10n {
   String get phoneSkillLegacyTitle => '早期存下的';
 
   @override
-  String get phoneSkillLegacyHint => '旧版存下的模板，DSH 不会用它们，可以删掉';
+  String get phoneSkillLegacyHint => '旧版存下的模板，舒布不会用它们，可以删掉';
 
   @override
   String get phoneSkillDelete => '删除技能';
@@ -20404,7 +20404,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get phoneSkillDeleteBody => '删了以后 DSH 不再用它做事。';
+  String get phoneSkillDeleteBody => '删了以后舒布不再用它做事。';
 
   @override
   String get phoneSkillRestore => '恢复上一版';
@@ -20443,7 +20443,7 @@ class L10nZh extends L10n {
   String get phoneSkillFieldWhen => '什么时候用';
 
   @override
-  String get phoneSkillEditHint => '具体的人名、号码、内容写成 <参数>，DSH 做事时会按这次的要求填进去。';
+  String get phoneSkillEditHint => '具体的人名、号码、内容写成 <参数>，舒布做事时会按这次的要求填进去。';
 
   @override
   String get phoneSkillRecent => '最近几次';
@@ -20747,7 +20747,7 @@ class L10nZh extends L10n {
   String get phoneModeAutoNoteTitle => '这些仍由你来操作';
 
   @override
-  String get phoneModeAutoNote => '系统设置和权限页面、密码和验证码、DSH Go 自身仍由你来操作；银行、支付类 App 默认不碰，可在设置里调整。';
+  String get phoneModeAutoNote => '系统设置和权限页面、密码和验证码、舒布自身仍由你来操作；银行、支付类 App 默认不碰，可在设置里调整。';
 
   @override
   String get phoneModeAutoUnlockNote => '如需让 AI 操作系统设置、密码等，可在 设置 › 手机操控 › 解除限制 中开启。';
@@ -20765,7 +20765,7 @@ class L10nZh extends L10n {
   String get phoneYoursSecrets => '密码和验证码';
 
   @override
-  String get phoneYoursOwnApp => 'DSH Go 自身';
+  String get phoneYoursOwnApp => '舒布自身';
 
   @override
   String get phoneYoursDenyList => '应用名单里「不碰」的 App，默认含银行、支付类';
@@ -20789,10 +20789,10 @@ class L10nZh extends L10n {
   String get phoneUnlockSecretsHint => '填写密码、验证码和支付密码';
 
   @override
-  String get phoneUnlockOwnApp => 'DSH Go 自身';
+  String get phoneUnlockOwnApp => '舒布自身';
 
   @override
-  String get phoneUnlockOwnAppHint => '读取和打开 DSH Go 的界面';
+  String get phoneUnlockOwnAppHint => '读取和打开舒布的界面';
 
   @override
   String get phoneUnlockBusy => '任务进行中，结束后才能开启';
@@ -20825,7 +20825,7 @@ class L10nZh extends L10n {
   String get phoneUnlockConfirmSecretsTitle => '允许 AI 填写密码和验证码？';
 
   @override
-  String get phoneUnlockConfirmOwnAppTitle => '允许 AI 读取 DSH Go 自身？';
+  String get phoneUnlockConfirmOwnAppTitle => '允许 AI 读取舒布自身？';
 
   @override
   String get phoneUnlockCanTitle => '开启后，AI 可以';
@@ -20867,10 +20867,10 @@ class L10nZh extends L10n {
   String get phoneUnlockSecretsRisk2 => '可能完成你并不想要的付款或转账';
 
   @override
-  String get phoneUnlockOwnAppCan1 => '打开 DSH Go 的页面；点按和输入仍然不允许';
+  String get phoneUnlockOwnAppCan1 => '打开舒布的页面；点按和输入仍然不允许';
 
   @override
-  String get phoneUnlockOwnAppCan2 => '读取 DSH Go 界面上的对话和设置';
+  String get phoneUnlockOwnAppCan2 => '读取舒布界面上的对话和设置';
 
   @override
   String get phoneUnlockOwnAppRisk1 => '这些界面里的文字可能夹带误导 AI 的指令';
@@ -20885,7 +20885,7 @@ class L10nZh extends L10n {
   String get phoneUnlockDisclaimer2 => 'AI 可能被网页、消息或文件中的内容误导。';
 
   @override
-  String get phoneUnlockDisclaimer3 => '由此造成的账号、资金、数据或设备损失由你自行承担，DSH Go 及其开发者不承担责任。';
+  String get phoneUnlockDisclaimer3 => '由此造成的账号、资金、数据或设备损失由你自行承担，舒布及其开发者不承担责任。';
 
   @override
   String get phoneUnlockDisclaimer4 => '建议只在需要时临时开启，用完关闭。';
@@ -21404,7 +21404,7 @@ class L10nZh extends L10n {
   String get pluginsFileWriteFailed => '没能写入文件';
 
   @override
-  String get pluginsProfileTitle => 'DSH Go 配置';
+  String get pluginsProfileTitle => '舒布配置';
 
   @override
   String get pluginsGistTokenInvalid => 'GitHub 令牌无效或没有 Gist 权限';
@@ -21439,7 +21439,7 @@ class L10nZh extends L10n {
   String get pluginsReadingPlugins => '正在读取插件…';
 
   @override
-  String get pluginsDshOfficial => 'DSH 官方';
+  String get pluginsDshOfficial => '舒布官方';
 
   @override
   String get pluginsOfficialToggleOnly => '官方组件只能开关、不能卸载，对这台主机所有对话生效';
@@ -21451,7 +21451,7 @@ class L10nZh extends L10n {
   String get pluginsNoThirdParty => '还没装第三方插件';
 
   @override
-  String get pluginsPluginsDescription => '插件能给 DSH 加工具、记忆和模型';
+  String get pluginsPluginsDescription => '插件能给舒布加工具、记忆和模型';
 
   @override
   String get pluginsBrowseMarket => '逛逛插件市场';
@@ -21516,7 +21516,7 @@ class L10nZh extends L10n {
 
   @override
   String pluginsInstalledRemoteRestart(String name, String host) {
-    return '已安装「$name」，重启$host上的 DSH 后生效';
+    return '已安装「$name」，重启$host上的舒布后生效';
   }
 
   @override
@@ -21551,7 +21551,7 @@ class L10nZh extends L10n {
 
   @override
   String pluginsBuildScriptWarning(String host) {
-    return '脚本将以 DSH 权限在$host运行，可读写文件和联网。\n\n仅在你信任此插件时允许。';
+    return '脚本将以舒布权限在$host运行，可读写文件和联网。\n\n仅在你信任此插件时允许。';
   }
 
   @override
@@ -21596,7 +21596,7 @@ class L10nZh extends L10n {
   String get pluginsThatComputer => '那台电脑';
 
   @override
-  String get pluginsCommandAfterInstall => '装好后重启那台电脑上的 DSH，再回来刷新';
+  String get pluginsCommandAfterInstall => '装好后重启那台电脑上的舒布，再回来刷新';
 
   @override
   String get pluginsError => '出错';
@@ -21704,14 +21704,14 @@ class L10nZh extends L10n {
   String get pluginsMissingFiles => '插件文件缺失，重新安装可修复';
 
   @override
-  String get pluginsNotDshPlugin => '不是 DSH 插件，无法加载';
+  String get pluginsNotDshPlugin => '不是舒布插件，无法加载';
 
   @override
-  String get pluginsIncompatible => '与当前 DSH 版本不兼容，未加载';
+  String get pluginsIncompatible => '与当前舒布版本不兼容，未加载';
 
   @override
   String pluginsRequiresDshVersion(String requiredVersion, String currentVersion) {
-    return '需要 DSH $requiredVersion，当前 $currentVersion，未加载';
+    return '需要舒布$requiredVersion，当前 $currentVersion，未加载';
   }
 
   @override
@@ -21988,7 +21988,7 @@ class L10nZh extends L10n {
   String get pluginsNotifications => '通知';
 
   @override
-  String get pluginsNotificationSettingsFailed => '打不开系统设置，请前往「设置 › 应用 › DSH Go › 通知」开启';
+  String get pluginsNotificationSettingsFailed => '打不开系统设置，请前往「设置 › 应用 ›舒布› 通知」开启';
 
   @override
   String get pluginsSystemNotificationsOff => '系统通知已关闭';
@@ -22030,7 +22030,7 @@ class L10nZh extends L10n {
   String get pluginsTestNotificationBody => '通知、声音与横幅已正常工作';
 
   @override
-  String get pluginsTestNotificationPublic => 'DSH 通知测试';
+  String get pluginsTestNotificationPublic => '舒布通知测试';
 
   @override
   String get pluginsTestNotificationSent => '已发送测试通知';
@@ -22202,7 +22202,7 @@ class L10nZh extends L10n {
 
   @override
   String pluginsRemoteRestartToApply(String host) {
-    return '重启$host上的 DSH 后生效';
+    return '重启$host上的舒布后生效';
   }
 
   @override
@@ -22272,7 +22272,7 @@ class L10nZh extends L10n {
   String get pluginsShareOpenFailed => '没能打开这个分享码';
 
   @override
-  String get pluginsPluginShareTitle => 'DSH Go 插件';
+  String get pluginsPluginShareTitle => '舒布插件';
 
   @override
   String get pluginsShareSheetOpenFailed => '没能打开分享';
@@ -22324,7 +22324,7 @@ class L10nZh extends L10n {
 
   @override
   String pluginsUninstalledRestartRemote(String title, String host) {
-    return '已卸载「$title」，重启$host上的 DSH 后完全移除';
+    return '已卸载「$title」，重启$host上的舒布后完全移除';
   }
 
   @override
@@ -22338,7 +22338,7 @@ class L10nZh extends L10n {
 
   @override
   String pluginsEnabledRestartRemote(String host) {
-    return '已启用，重启$host上的 DSH 后生效';
+    return '已启用，重启$host上的舒布后生效';
   }
 
   @override
@@ -22346,7 +22346,7 @@ class L10nZh extends L10n {
 
   @override
   String pluginsDisabledRestartRemote(String host) {
-    return '已停用，重启$host上的 DSH 后生效';
+    return '已停用，重启$host上的舒布后生效';
   }
 
   @override
@@ -22356,16 +22356,16 @@ class L10nZh extends L10n {
 
   @override
   String get pluginsPermissionLocalThirdParty =>
-      '插件以 DSH 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取 API Key 与已授权手机存储。\n由第三方提供，DSH 官方未审核。';
+      '插件以舒布权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取 API Key 与已授权手机存储。\n由第三方提供，舒布官方未审核。';
 
   @override
-  String get pluginsPermissionLocalTrusted => '插件以 DSH 权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取 API Key 与已授权手机存储。\n请只安装你信任的插件。';
+  String get pluginsPermissionLocalTrusted => '插件以舒布权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取 API Key 与已授权手机存储。\n请只安装你信任的插件。';
 
   @override
-  String get pluginsPermissionRemoteThirdParty => '插件以 DSH 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取 API Key。\n由第三方提供，DSH 官方未审核。';
+  String get pluginsPermissionRemoteThirdParty => '插件以舒布权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取 API Key。\n由第三方提供，舒布官方未审核。';
 
   @override
-  String get pluginsPermissionRemoteTrusted => '插件以 DSH 权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取 API Key。\n请只安装你信任的插件。';
+  String get pluginsPermissionRemoteTrusted => '插件以舒布权限运行，不受工作区沙箱限制：可读写文件、执行命令并读取 API Key。\n请只安装你信任的插件。';
 
   @override
   String pluginsSelectedQrCount(int count) {
@@ -22645,7 +22645,7 @@ class L10nZh extends L10n {
 
   @override
   String plugslotsIssueNeedsApp(String version) {
-    return '需要 DSH Go $version 或更新版本';
+    return '需要舒布$version 或更新版本';
   }
 
   @override
@@ -23190,22 +23190,22 @@ class L10nZh extends L10n {
   String get remoteAttachOnly => '只连接';
 
   @override
-  String get remoteManagedHelp => '自动启动或复用托管 DSH；若已有实例无法复用，不会自动替换。';
+  String get remoteManagedHelp => '自动启动或复用托管舒布；若已有实例无法复用，不会自动替换。';
 
   @override
-  String get remoteAttachOnlyHelp => '仅转发到远端 127.0.0.1 指定端口，不启停或重启 DSH。';
+  String get remoteAttachOnlyHelp => '仅转发到远端 127.0.0.1 指定端口，不启停或重启舒布。';
 
   @override
-  String get remoteDshPort => '远端 DSH 端口';
+  String get remoteDshPort => '远端舒布端口';
 
   @override
-  String get remoteDshToken => 'DSH 登录令牌';
+  String get remoteDshToken => '舒布登录令牌';
 
   @override
   String get remoteDshTokenHelp => '填入既有实例启动链接中的 token，仅存于本机安全存储。';
 
   @override
-  String get remoteAttachWorkingDirectoryHelp => '既有实例不自动探测目录；请填远端绝对路径，留空则用 DSH 默认目录。';
+  String get remoteAttachWorkingDirectoryHelp => '既有实例不自动探测目录；请填远端绝对路径，留空则用舒布默认目录。';
 
   @override
   String get remoteSshCompression => 'SSH 压缩';
@@ -23214,20 +23214,20 @@ class L10nZh extends L10n {
   String get remoteSshCompressionHelp => '默认开启；认证后协商压缩，服务器不支持时自动回退无压缩。';
 
   @override
-  String get remoteRestartManaged => '重启托管 DSH';
+  String get remoteRestartManaged => '重启托管舒布';
 
   @override
-  String get remoteRestartManagedWarning => '将停止并重启 App 记录的远端 DSH，可能中断其他客户端和进行中的对话。\n\n请确认无人使用后再继续。普通测试连接不会触发此操作。';
+  String get remoteRestartManagedWarning => '将停止并重启 App 记录的远端舒布，可能中断其他客户端和进行中的对话。\n\n请确认无人使用后再继续。普通测试连接不会触发此操作。';
 
   @override
   String get remoteErrSharedInstance =>
-      '远端托管 DSH 仍在运行，但启动命令不一致或缺少启动日志。\n\n为保护共享实例未自动重启。请核对配置、改用「只连接」，或在「编辑主机」中手动选择「重启托管 DSH」。';
+      '远端托管舒布仍在运行，但启动命令不一致或缺少启动日志。\n\n为保护共享实例未自动重启。请核对配置、改用「只连接」，或在「编辑主机」中手动选择「重启托管舒布」。';
 
   @override
-  String get remoteErrAttachSettings => '请填写有效的远端 DSH 端口和登录令牌';
+  String get remoteErrAttachSettings => '请填写有效的远端舒布端口和登录令牌';
 
   @override
-  String get remoteDshAttached => '已连接既有 DSH';
+  String get remoteDshAttached => '已连接既有舒布';
 
   @override
   String get remoteConnectionSettings => '连接设置';
@@ -23245,7 +23245,7 @@ class L10nZh extends L10n {
   String get remoteStepVerifyHostKey => '验证主机指纹';
 
   @override
-  String get remoteStepStartDsh => '启动 DSH';
+  String get remoteStepStartDsh => '启动舒布';
 
   @override
   String get remoteStepTunnel => '建立隧道';
@@ -23303,10 +23303,10 @@ class L10nZh extends L10n {
   String get remoteErrHostNotOwned => '主机不在你的 DSH Remote 账号下';
 
   @override
-  String get remoteErrUpdateNeeded => '版本不匹配，请更新 DSH Go 和主机上的远程插件';
+  String get remoteErrUpdateNeeded => '版本不匹配，请更新舒布和主机上的远程插件';
 
   @override
-  String get remoteErrVersionIncompatible => '主机上的 DSH 或远程插件需要更新';
+  String get remoteErrVersionIncompatible => '主机上的舒布或远程插件需要更新';
 
   @override
   String get remoteErrSignInTimeout => '登录超时';
@@ -23343,11 +23343,11 @@ class L10nZh extends L10n {
 
   @override
   String remoteBootstrapReusePort(int port) {
-    return '复用已在运行的 DSH（端口 $port）';
+    return '复用已在运行的舒布（端口 $port）';
   }
 
   @override
-  String get remoteBootstrapStarting => '正在远端启动 DSH…';
+  String get remoteBootstrapStarting => '正在远端启动舒布…';
 
   @override
   String remoteErrCommandNotFound(String command) {
@@ -23361,13 +23361,13 @@ class L10nZh extends L10n {
   String get remoteStartCommandExample => '启动命令示例：~/.nvm/versions/node/v22.0.0/bin/dsh web';
 
   @override
-  String get remoteErrDshStartTimeout => '远端 DSH 启动超时';
+  String get remoteErrDshStartTimeout => '远端舒布启动超时';
 
   @override
-  String get remoteErrDshExited => '远端 DSH 启动后立即退出';
+  String get remoteErrDshExited => '远端舒布启动后立即退出';
 
   @override
-  String get remoteErrDshStart => '没能在远端启动 DSH';
+  String get remoteErrDshStart => '没能在远端启动舒布';
 
   @override
   String remoteExitCode(int code) {
@@ -23387,31 +23387,31 @@ class L10nZh extends L10n {
   String get remoteHostTrustCancelled => '已取消信任主机';
 
   @override
-  String get remoteCheckingDsh => '检查远端的 DSH…';
+  String get remoteCheckingDsh => '检查远端的舒布…';
 
   @override
-  String get remoteErrDshPort => '远端 DSH 端口连不上';
+  String get remoteErrDshPort => '远端舒布端口连不上';
 
   @override
-  String get remoteDshReused => '复用了远端已在运行的 DSH';
+  String get remoteDshReused => '复用了远端已在运行的舒布';
 
   @override
-  String get remoteDshStarted => '已在远端启动 DSH';
+  String get remoteDshStarted => '已在远端启动舒布';
 
   @override
-  String get remoteErrDshTokenRejected => '远端 DSH 拒绝了登录令牌，未自动重启。请检查令牌，或在「编辑主机」中手动重启托管实例';
+  String get remoteErrDshTokenRejected => '远端舒布拒绝了登录令牌，未自动重启。请检查令牌，或在「编辑主机」中手动重启托管实例';
 
   @override
-  String get remoteErrDshSignIn => '没能登录远端 DSH';
+  String get remoteErrDshSignIn => '没能登录远端舒布';
 
   @override
-  String get remoteErrDshTunnel => '没能通过隧道连接 DSH';
+  String get remoteErrDshTunnel => '没能通过隧道连接舒布';
 
   @override
-  String get remoteErrDshSignInExpired => '远端 DSH 登录已失效';
+  String get remoteErrDshSignInExpired => '远端舒布登录已失效';
 
   @override
-  String get remoteErrDshStopped => '远端 DSH 已停止运行';
+  String get remoteErrDshStopped => '远端舒布已停止运行';
 
   @override
   String get remoteErrSshDisconnected => 'SSH 连接已断开';
@@ -23968,7 +23968,7 @@ class L10nZh extends L10n {
   String get remoteSwitchHost => '切换主机';
 
   @override
-  String get remoteThisPhoneDsh => '这台手机上的 DSH';
+  String get remoteThisPhoneDsh => '这台手机上的舒布';
 
   @override
   String get remoteRemoteLabel => '远程';
@@ -24021,13 +24021,13 @@ class L10nZh extends L10n {
   String get remoteConsole => '远程控制台';
 
   @override
-  String get remoteHostsIntro => '在手机上接着用电脑或服务器上的 DSH';
+  String get remoteHostsIntro => '在手机上接着用电脑或服务器上的舒布';
 
   @override
   String get remoteSshHosts => 'SSH 主机';
 
   @override
-  String get remoteSshRequirements => '需要那台主机开着 SSH，并装好 DSH';
+  String get remoteSshRequirements => '需要那台主机开着 SSH，并装好舒布';
 
   @override
   String get remoteAddSshHost => '添加 SSH 主机';
@@ -24096,7 +24096,7 @@ class L10nZh extends L10n {
 
   @override
   String remoteHostOfflineHint(String name) {
-    return '「$name」离线中，请在电脑上启动 DSH 后重试';
+    return '「$name」离线中，请在电脑上启动舒布后重试';
   }
 
   @override
@@ -24112,13 +24112,13 @@ class L10nZh extends L10n {
   String get remoteNoHosts => '还没有主机';
 
   @override
-  String get remoteRelaySetupHelp => '在主机的 DSH 里装好远程插件并登录';
+  String get remoteRelaySetupHelp => '在主机的舒布里装好远程插件并登录';
 
   @override
   String get remoteRelaySignOutTitle => '退出 DSH Remote？';
 
   @override
-  String get remoteRelaySignOutBody => '将从账号移除这台手机；主机上的 DSH 和对话不受影响，随时可重登。';
+  String get remoteRelaySignOutBody => '将从账号移除这台手机；主机上的舒布和对话不受影响，随时可重登。';
 
   @override
   String get remoteRelaySignInTitle => '登录 DSH Remote';
@@ -24173,7 +24173,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get remoteDeleteHostBody => '将删除这台主机的配置及手机上保存的密码与私钥；主机上的 DSH 和对话不受影响。';
+  String get remoteDeleteHostBody => '将删除这台主机的配置及手机上保存的密码与私钥；主机上的舒布和对话不受影响。';
 
   @override
   String remoteErrReadKey(String error) {
@@ -24190,7 +24190,7 @@ class L10nZh extends L10n {
   String get remoteEditHost => '编辑主机';
 
   @override
-  String get remoteSshHostIntro => '连接你电脑或服务器上的 DSH';
+  String get remoteSshHostIntro => '连接你电脑或服务器上的舒布';
 
   @override
   String get remoteHostBasicInfo => '基本信息';
@@ -24572,7 +24572,7 @@ class L10nZh extends L10n {
 
   @override
   String remoteSshInstallCommand(String command) {
-    return '还没装 DSH？在主机上运行 $command';
+    return '还没装舒布？在主机上运行 $command';
   }
 
   @override
@@ -24906,7 +24906,7 @@ class L10nZh extends L10n {
   String get execHostLocal => '这台主机';
 
   @override
-  String get execHostLocalHint => '命令和文件读写都在 DSH 所在的机器上';
+  String get execHostLocalHint => '命令和文件读写都在舒布所在的机器上';
 
   @override
   String get execHostHint => '这个会话的命令和文件读写在哪台机器上进行。其他电脑通过 SSH 连接，选好电脑再选目录。';
@@ -24944,7 +24944,7 @@ class L10nZh extends L10n {
   String get execHostEmptyTitle => '还没有可以用来执行的电脑';
 
   @override
-  String get execHostEmptyRemote => '在 DSH 所在电脑的 ~/.ssh/config 里写一个 Host，它就会出现在这里。';
+  String get execHostEmptyRemote => '在舒布所在电脑的 ~/.ssh/config 里写一个 Host，它就会出现在这里。';
 
   @override
   String get execHostEmptyLocal => '在「远程」里添加的电脑会出现在这里。选中之后，命令在那台电脑上跑，对话还留在手机上。';
@@ -25026,7 +25026,7 @@ class L10nZh extends L10n {
   String get remotePairNeedsDeepSeek => '先登录 DeepSeek 账号';
 
   @override
-  String get remotePairNeedsDeepSeekBody => '请先在 DSH Go 登录 DeepSeek 账号。\n\n配对只附带账号 ID 来标记这台手机，不传密码、Cookie 或 Token。';
+  String get remotePairNeedsDeepSeekBody => '请先在舒布登录 DeepSeek 账号。\n\n配对只附带账号 ID 来标记这台手机，不传密码、Cookie 或 Token。';
 
   @override
   String get remotePairScanHint => '对准电脑 Remote 插件上的配对二维码';
@@ -25130,7 +25130,7 @@ class L10nZh extends L10n {
   String get remotePairScanAgain => '重新扫码';
 
   @override
-  String get remotePairErrInvalidCode => '这不是 DSH Go 的配对二维码';
+  String get remotePairErrInvalidCode => '这不是舒布的配对二维码';
 
   @override
   String get remotePairErrOtherServer => '这个二维码来自另一个 Remote 服务器';
@@ -25198,13 +25198,13 @@ class L10nZh extends L10n {
   String get stateRemoteUploadTooLarge => '文件超过远程上传协议的大小上限';
 
   @override
-  String get remoteWebTitle => 'DSH Web';
+  String get remoteWebTitle => '舒布Web';
 
   @override
-  String get remoteWebOpening => '正在打开 DSH Web…';
+  String get remoteWebOpening => '正在打开舒布Web…';
 
   @override
-  String get remoteWebFailed => '没能打开 DSH Web';
+  String get remoteWebFailed => '没能打开舒布Web';
 
   @override
   String get remoteWebRefresh => '刷新首页';
@@ -25216,7 +25216,7 @@ class L10nZh extends L10n {
   String get remoteWebPairingRequired => '连接授权失效，请重新连接或配对主机。';
 
   @override
-  String get remoteWebHostNotReady => '主机网页版尚未就绪。请启动 DSH Web，并将 Remote 插件更新到 0.6.6 或更新版本。';
+  String get remoteWebHostNotReady => '主机网页版尚未就绪。请启动舒布Web，并将 Remote 插件更新到 0.6.6 或更新版本。';
 
   @override
   String get remoteWebReconnect => '连接已断开，请重新连接主机后再打开。';
@@ -25282,7 +25282,7 @@ class L10nZh extends L10n {
   String get riskPetOverlayTitle => '显示在其他应用上层？';
 
   @override
-  String get riskPetOverlayBody => '在系统设置给 DSH Go 开「显示在其他应用上层」，宠物就能跨 App 出现。';
+  String get riskPetOverlayBody => '在系统设置给舒布开「显示在其他应用上层」，宠物就能跨 App 出现。';
 
   @override
   String get riskPetOverlayAction => '去设置';
@@ -25298,19 +25298,19 @@ class L10nZh extends L10n {
 
   @override
   String askAiAboutApp(String question) {
-    return '关于 DSH Go App：$question';
+    return '关于舒布App：$question';
   }
 
   @override
   String askAiWithGuide(String question) {
-    return '关于 DSH Go App：$question\n请按附件里的使用说明回答。';
+    return '关于舒布App：$question\n请按附件里的使用说明回答。';
   }
 
   @override
-  String get askAiNoGuide => '这台主机没有 DSH Go 使用说明，回答可能不准确';
+  String get askAiNoGuide => '这台主机没有舒布使用说明，回答可能不准确';
 
   @override
-  String get askAiQuestionOverview => 'DSH Go 能做什么？我该从哪里开始？';
+  String get askAiQuestionOverview => '舒布能做什么？我该从哪里开始？';
 
   @override
   String get askAiQuestionPhoneControl => '手机操控是怎么工作的？有什么风险？';
@@ -25428,7 +25428,7 @@ class L10nZh extends L10n {
   String get searchKwDnd => '免打扰,Shizuku,Sui,root,ADB,后台操作';
 
   @override
-  String get searchKwEngine => '引擎,运行环境,启动,停止,重启,DSH';
+  String get searchKwEngine => '引擎,运行环境,启动,停止,重启,舒布';
 
   @override
   String get searchKwBackground => '后台保活,保活,后台,电池优化,自启动,被杀,杀后台,省电';
@@ -26191,7 +26191,7 @@ class L10nZh extends L10n {
   String get shellOfficialChannelsTitle => '认准官方下载渠道';
 
   @override
-  String get shellOfficialChannelsMessage => '近期出现冒充 DSH Go 的盗版网站和改版安装包，存在投毒风险。请仅通过下方唯一官方渠道下载，切勿从第三方获取。';
+  String get shellOfficialChannelsMessage => '近期出现冒充舒布的盗版网站和改版安装包，存在投毒风险。请仅通过下方唯一官方渠道下载，切勿从第三方获取。';
 
   @override
   String get shellOfficialDownloadSection => '唯一官方下载渠道';
@@ -26217,7 +26217,7 @@ class L10nZh extends L10n {
   String get shellUsageTermsTitle => '开源许可与使用';
 
   @override
-  String get shellUsageTermsBody => 'DSH Go 是基于 DeepSeek Harness 的非官方开源应用（AGPL-3.0）。你所选的模型、远程主机和插件适用各自条款。';
+  String get shellUsageTermsBody => '舒布是基于 DeepSeek Harness 的非官方开源应用（AGPL-3.0）。你所选的模型、远程主机和插件适用各自条款。';
 
   @override
   String get shellUsageDisclaimerTitle => '风险提示与免责声明';
@@ -26795,7 +26795,7 @@ class L10nZh extends L10n {
   String get shellConfigSlotName => 'slot 名格式不对';
 
   @override
-  String get shellConfigUnknownSlot => '当前 DSH 没有这个 slot，先保留';
+  String get shellConfigUnknownSlot => '当前舒布没有这个 slot，先保留';
 
   @override
   String get shellConfigUnseatableSlot => '这个位置不放插件';
@@ -26886,12 +26886,12 @@ class L10nZh extends L10n {
 
   @override
   String shellSkillInstallPrompt(String skill) {
-    return '请在这台主机上安装 DSH Go 的界面技能 $skill：';
+    return '请在这台主机上安装舒布的界面技能 $skill：';
   }
 
   @override
   String shellSkillInstallDirectory(String skill) {
-    return '1. 目标目录是 `\$DSH_HOME/skills/$skill/`（没有设置 DSH_HOME 时是 `~/.dsh/skills/$skill/`），不存在就先建。';
+    return '1. 目标目录是 `\$舒布_HOME/skills/$skill/`（没有设置舒布_HOME 时是 `~/.dsh/skills/$skill/`），不存在就先建。';
   }
 
   @override
@@ -27028,7 +27028,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get autoResumeWaitingBody => '接着做的话，DSH 会从断开的地方继续';
+  String get autoResumeWaitingBody => '接着做的话，舒布会从断开的地方继续';
 
   @override
   String autoResumeMoving(int count) {
@@ -27140,7 +27140,7 @@ class L10nZh extends L10n {
   String get slimStepTitle => '要精简一点吗？';
 
   @override
-  String get slimStepMessage => 'DSH Go 能做的事不少，用不上的可以先收起来，随时能在 设置 › 界面 里改。';
+  String get slimStepMessage => '舒布能做的事不少，用不上的可以先收起来，随时能在 设置 › 界面 里改。';
 
   @override
   String get slimStepFull => '完整';
@@ -27575,7 +27575,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get porchPairWaitingBody => '对方打开 DSH Go 就会回应，结成了会出现在邻居里';
+  String get porchPairWaitingBody => '对方打开舒布就会回应，结成了会出现在邻居里';
 
   @override
   String get porchPairRefused => '没结成';
@@ -27857,7 +27857,7 @@ class L10nZh extends L10n {
 
   @override
   String get speechCallEndNoRecognizerSignedIn =>
-      '无法识别通话录音：当前连接不支持用已登录账号付 DeepSeek 语音（DSH 版本较旧或正走 DSH Remote）。\n\n请填写 DeepSeek API Key，或在「设置 › 语音」下载语音模型。';
+      '无法识别通话录音：当前连接不支持用已登录账号付 DeepSeek 语音（舒布版本较旧或正走 DSH Remote）。\n\n请填写 DeepSeek API Key，或在「设置 › 语音」下载语音模型。';
 
   @override
   String get speechCallEndNoRecognizer => '通话需要语音识别：登录 DeepSeek 账号、填 API Key 或下载语音模型。';
@@ -27978,9 +27978,9 @@ class L10nZh extends L10n {
     String _temp0 = intl.Intl.pluralLogic(
       hours,
       locale: localeName,
-      other: '本鱼已经在 DSH Go 里陪你 $hours 个小时啦⁠~',
-      one: '本鱼已经在 DSH Go 里陪你一个小时啦⁠~',
-      zero: '本鱼已经在 DSH Go 里陪你半个小时啦⁠~',
+      other: '本鱼已经在舒布里陪你 $hours 个小时啦⁠~',
+      one: '本鱼已经在舒布里陪你一个小时啦⁠~',
+      zero: '本鱼已经在舒布里陪你半个小时啦⁠~',
     );
     return '$_temp0';
   }
@@ -27992,19 +27992,19 @@ class L10nZh extends L10n {
   String get starPromptPlea => '拜托你啦~ 这真的很重要！！';
 
   @override
-  String get starPromptBody2 => '看来你挺喜欢这里嘛！点个 Star 只要几秒钟，却能让更多人发现 DSH Go，本鱼也会更有干劲！';
+  String get starPromptBody2 => '看来你挺喜欢这里嘛！点个 Star 只要几秒钟，却能让更多人发现舒布，本鱼也会更有干劲！';
 
   @override
   String get starPromptPlea2 => '就差你这一颗星星啦~';
 
   @override
-  String get starPromptBody3 => 'DSH Go 不收费、没有广告，全靠大家的 Star 让更多人看到。如果它帮到了你，就送本鱼一颗星星吧！';
+  String get starPromptBody3 => '舒布不收费、没有广告，全靠大家的 Star 让更多人看到。如果它帮到了你，就送本鱼一颗星星吧！';
 
   @override
   String get starPromptPlea3 => '本鱼眼巴巴地等着呢~';
 
   @override
-  String get starPromptBody4 => '这么久了，本鱼一直都在。如果 DSH Go 已经成了你每天都会打开的 App，点个 Star 就是给作者最好的回礼。';
+  String get starPromptBody4 => '这么久了，本鱼一直都在。如果舒布已经成了你每天都会打开的 App，点个 Star 就是给作者最好的回礼。';
 
   @override
   String get starPromptPlea4 => '求求你啦，就点一下下~';
@@ -28025,13 +28025,13 @@ class L10nZh extends L10n {
   String get starPromptLater => '下次再说';
 
   @override
-  String get starSettingsTitle => '给 DSH Go 点个 star';
+  String get starSettingsTitle => '给舒布点个 star';
 
   @override
-  String get starMonthTitle => 'DSH Go 满月啦⁠~';
+  String get starMonthTitle => '舒布满月啦⁠~';
 
   @override
-  String get starMonthBody => '公测一个月，DSH Go 发了 20 多个版本、加了超多新功能，而且一直免费开源。Star 越多，就有越多人能发现它——满月这天，能不能点一颗支持一下？';
+  String get starMonthBody => '公测一个月，舒布发了 20 多个版本、加了超多新功能，而且一直免费开源。Star 越多，就有越多人能发现它——满月这天，能不能点一颗支持一下？';
 
   @override
   String get starMonthPlea => '已经有 3.5 万多位朋友点亮了星星，就差你这一颗啦⁠~ 一起助力 AI 普惠的梦想！';
@@ -28063,7 +28063,7 @@ class L10nZh extends L10n {
   String get phoneStartupPortNotReady => '已收到启动标记，但本机端口未就绪，请查看日志。';
 
   @override
-  String get stateDiagnosticsSubject => 'DSH Go 诊断包';
+  String get stateDiagnosticsSubject => '舒布诊断包';
 
   @override
   String get stateStoragePermission => '没有存储权限，存不进「下载」';
@@ -28345,7 +28345,7 @@ class L10nZh extends L10n {
   String get statePrivateKeyTooLarge => '文件太大，不像是私钥';
 
   @override
-  String get stateBotTeamBusy => '另一个 DSH 正在使用这个团队';
+  String get stateBotTeamBusy => '另一个舒布正在使用这个团队';
 
   @override
   String get stateBotOperationFailed => '没能完成操作，再试一次';
@@ -28641,7 +28641,7 @@ class L10nZh extends L10n {
   String get stateInventoryConditional => '条件启用';
 
   @override
-  String get stateBundleBuiltIn => 'DSH 内置';
+  String get stateBundleBuiltIn => '舒布内置';
 
   @override
   String get stateBundleHeadless => '无界面运行';
@@ -28713,7 +28713,7 @@ class L10nZh extends L10n {
   String get stateRegistryMirror => 'npmmirror 镜像';
 
   @override
-  String get statePluginIncompatible => '这个插件不支持当前的 DSH 版本。';
+  String get statePluginIncompatible => '这个插件不支持当前的舒布版本。';
 
   @override
   String get statePluginInstallCancelled => '已取消安装';
@@ -28722,7 +28722,7 @@ class L10nZh extends L10n {
   String get statePluginNoChanges => '没有改动任何东西';
 
   @override
-  String get statePluginIncompatibleTitle => '和当前 DSH 不兼容';
+  String get statePluginIncompatibleTitle => '和当前舒布不兼容';
 
   @override
   String get statePluginNetworkFailed => '网络连不上';
@@ -28791,7 +28791,7 @@ class L10nZh extends L10n {
   String get statePluginUninstallFirst => '换版本需先卸载';
 
   @override
-  String get statePluginInvalid => '这不是 DSH 插件';
+  String get statePluginInvalid => '这不是舒布插件';
 
   @override
   String get statePluginNoEntry => '这个包没有插件入口，已撤销安装';
@@ -29202,12 +29202,12 @@ class L10nZh extends L10n {
 
   @override
   String statePluginRuntimeIncompatible(String version) {
-    return '这个插件不支持当前的 DSH 版本（$version）。';
+    return '这个插件不支持当前的舒布版本（$version）。';
   }
 
   @override
   String statePluginRequiredVersion(String wanted, String current) {
-    return '这个插件要求 DSH $wanted，当前是 $current。';
+    return '这个插件要求舒布$wanted，当前是 $current。';
   }
 
   @override
@@ -29258,7 +29258,7 @@ class L10nZh extends L10n {
 
   @override
   String stateSafeRepairPrompt(String what) {
-    return '我的 DSH 正常模式出了问题（$what）。请按「安全模式」说明排查原因，先用可逆的办法修好 web 配置，修完用 dsh-app-plugins trial 试启动验证，再告诉我改了什么。';
+    return '我的舒布正常模式出了问题（$what）。请按「安全模式」说明排查原因，先用可逆的办法修好 web 配置，修完用 dsh-app-plugins trial 试启动验证，再告诉我改了什么。';
   }
 
   @override
@@ -29335,7 +29335,7 @@ class L10nZh extends L10n {
   String get systemActionsWaitingEngine => '已开启，等本机引擎启动';
 
   @override
-  String get systemActionsOffScreen => '已开启，回到 DSH Go 才能用';
+  String get systemActionsOffScreen => '已开启，回到舒布才能用';
 
   @override
   String get systemActionsConnecting => '正在连接';
@@ -29356,10 +29356,10 @@ class L10nZh extends L10n {
   String get systemActionsRemoteHint => '系统操作只在本机引擎的对话里有效';
 
   @override
-  String get systemActionsOnScreenTitle => '只在 DSH Go 在屏幕上时有效';
+  String get systemActionsOnScreenTitle => '只在舒布在屏幕上时有效';
 
   @override
-  String get systemActionsOnScreenBody => '系统限制后台执行这些操作。AI 打开别的应用后，需等你切回 DSH Go 才能继续。';
+  String get systemActionsOnScreenBody => '系统限制后台执行这些操作。AI 打开别的应用后，需等你切回舒布才能继续。';
 
   @override
   String get systemActionsCanTitle => '能做的';
@@ -29461,7 +29461,7 @@ class L10nZh extends L10n {
   String get systemActionsDisclosureWhenTitle => '什么时候做';
 
   @override
-  String get systemActionsDisclosureWhenBody => '仅在对话需要且 DSH Go 位于前台时执行。默认每次询问，「完全权限」对话除外。';
+  String get systemActionsDisclosureWhenBody => '仅在对话需要且舒布位于前台时执行。默认每次询问，「完全权限」对话除外。';
 
   @override
   String get systemActionsDisclosureWhoTitle => '发给谁';
@@ -29485,7 +29485,7 @@ class L10nZh extends L10n {
   String get systemActionsHandoffTitle => '轮到你来操作';
 
   @override
-  String get systemActionsHandoffNote => '处理完切回 DSH Go 点「继续」。「继续」仅代表你已确认，AI 看不到其他应用里的操作。';
+  String get systemActionsHandoffNote => '处理完切回舒布点「继续」。「继续」仅代表你已确认，AI 看不到其他应用里的操作。';
 
   @override
   String get systemActionsHandoffFailed => '操作未生效，如果提示还在请再点一次';
@@ -29512,7 +29512,7 @@ class L10nZh extends L10n {
   String get systemActionsResultUnsupported => '鸿蒙版不支持这个动作，没有执行。';
 
   @override
-  String get systemActionsResultOffScreen => 'DSH Go 不在屏幕上，没有执行。';
+  String get systemActionsResultOffScreen => '舒布不在屏幕上，没有执行。';
 
   @override
   String get systemActionsResultUnavailable => '系统操作未开或暂连不上，未执行。请到「设置 → 系统操作」查看。';
@@ -30616,7 +30616,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get tavernStorybookMadeWith => '用 DSH Go 酒馆写成';
+  String get tavernStorybookMadeWith => '用舒布酒馆写成';
 
   @override
   String get tavernStorybookContents => '目录';
@@ -33469,7 +33469,7 @@ class L10nZh extends L10n {
   String get updateSettingsOpenFailed => '没能打开系统设置';
 
   @override
-  String get updateSettingsOpenFailedMessage => '到「设置 → 应用 → DSH Go」里允许「安装未知应用」，再回来安装。';
+  String get updateSettingsOpenFailedMessage => '到「设置 → 应用 →舒布」里允许「安装未知应用」，再回来安装。';
 
   @override
   String get updateInstallCancelled => '已取消安装';
@@ -33490,7 +33490,7 @@ class L10nZh extends L10n {
   String get updateSignatureMismatchMessage => '当前已装版本签名不同（多为测试包），需先卸载旧版再装新版。\n\n注意：卸载会清空所有对话、Linux 环境和设置。';
 
   @override
-  String get updateWrongPackage => '不是 DSH 的安装包';
+  String get updateWrongPackage => '不是舒布的安装包';
 
   @override
   String get updateWrongPackageMessage => '下载到的文件不对，已删除，请稍后重试。';
@@ -33499,7 +33499,7 @@ class L10nZh extends L10n {
   String get updateDowngradeBlocked => '不能降级安装';
 
   @override
-  String get updateDowngradeBlockedMessage => '手机上的 DSH 比这个安装包还新。';
+  String get updateDowngradeBlockedMessage => '手机上的舒布比这个安装包还新。';
 
   @override
   String get updateIncompatible => '和这台手机不兼容';
@@ -33550,7 +33550,7 @@ class L10nZh extends L10n {
   String get updateNoReleaseNotes => '这个版本没有写更新说明。';
 
   @override
-  String get updateInstallKeepsData => '安装时 DSH Go 会退出，对话和设置都会保留';
+  String get updateInstallKeepsData => '安装时舒布会退出，对话和设置都会保留';
 
   @override
   String get updateNoCompatiblePackage => '没有适合本机的安装包';
@@ -33585,7 +33585,7 @@ class L10nZh extends L10n {
   String get updateReadyToInstall => '校验通过，可以安装了。';
 
   @override
-  String get updateAllowInstall => '允许 DSH Go 安装应用';
+  String get updateAllowInstall => '允许舒布安装应用';
 
   @override
   String get updateAllowInstallMessage => '在系统设置里打开「安装未知应用」，回来后自动继续。';
@@ -33613,7 +33613,7 @@ class L10nZh extends L10n {
 
   @override
   String get updateExportApkMessage =>
-      '将已校验的安装包复制到「下载/DSH-Go」，供 MT 管理器等工具重签安装。\n\n注意：自签名与官方签名不同，之后 App 内更新都会提示「签名不一致」，每次需手动重签。\n\n若只是系统拦截（小米等机型），建议先试「安装路线」里的 Shizuku 或本机 ADB，无需重签。';
+      '将已校验的安装包复制到「下载/舒布-Go」，供 MT 管理器等工具重签安装。\n\n注意：自签名与官方签名不同，之后 App 内更新都会提示「签名不一致」，每次需手动重签。\n\n若只是系统拦截（小米等机型），建议先试「安装路线」里的 Shizuku 或本机 ADB，无需重签。';
 
   @override
   String updateExportApkDone(String path) {
@@ -33658,7 +33658,7 @@ class L10nZh extends L10n {
   String get usageStatsTitle => '发送匿名使用统计';
 
   @override
-  String get usageStatsSection => '改进 DSH Go';
+  String get usageStatsSection => '改进舒布';
 
   @override
   String get usageStatsFooter => '仅统计功能次数、token 用量和设备/版本信息，不含对话、角色卡、文件和账号。不影响 Google ML Kit SDK 的统计。';
@@ -33667,7 +33667,7 @@ class L10nZh extends L10n {
   String get usageNoticeBody => '不含对话和个人信息，可随时关闭';
 
   @override
-  String get usageUpgradeNotice => '新增匿名使用统计，帮我们把 DSH Go 做得更好。\n不含对话和个人信息。';
+  String get usageUpgradeNotice => '新增匿名使用统计，帮我们把舒布做得更好。\n不含对话和个人信息。';
 
   @override
   String get usageV4Welcome => '按日汇总功能与模型用量，不含对话，可随时关闭。';
@@ -34331,7 +34331,7 @@ class L10nZh extends L10n {
   String get viewTipFolderNewChat => '长按侧栏的文件夹，可以直接在里面开新对话';
 
   @override
-  String get viewTipSwitchHost => '点侧栏底部的主机名，可以切到电脑上的 DSH';
+  String get viewTipSwitchHost => '点侧栏底部的主机名，可以切到电脑上的舒布';
 
   @override
   String get viewTipPasteImage => '输入法里的截图和贴图，可以直接贴进输入框';
@@ -34358,7 +34358,7 @@ class L10nZh extends L10n {
   String get viewTipKeyboard => '接了键盘：Ctrl+Enter 发送，连按两次 Esc 停止';
 
   @override
-  String get viewTipShareIn => '从别的 App 分享文字或图片给 DSH Go，直接开新对话';
+  String get viewTipShareIn => '从别的 App 分享文字或图片给舒布，直接开新对话';
 
   @override
   String get viewTipShareSelect => '分享对话时长按再滑动，可以一次选中多条消息';
@@ -34595,7 +34595,7 @@ class L10nZh extends L10n {
 
   @override
   String viewContinueHeader(String value) {
-    return '> 分享的 DSH Go 对话 · $value\n';
+    return '> 分享的舒布对话 · $value\n';
   }
 
   @override
@@ -34649,7 +34649,7 @@ class L10nZh extends L10n {
 
   @override
   String viewShareLinkText(String first, String second) {
-    return '「$first」· DSH Go 对话\n$second';
+    return '「$first」·舒布对话\n$second';
   }
 
   @override
@@ -34666,7 +34666,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get viewShareFileHint => '在 DSH Go 里回放、接着聊';
+  String get viewShareFileHint => '在舒布里回放、接着聊';
 
   @override
   String get viewShareWebHint => '任何浏览器都能打开，不用联网';
@@ -34792,10 +34792,10 @@ class L10nZh extends L10n {
   String get viewShareProjectQr => '项目主页二维码';
 
   @override
-  String get viewShareBrandLine => '手机上的 DSH · 扫码获取';
+  String get viewShareBrandLine => '手机上的舒布· 扫码获取';
 
   @override
-  String get viewShareBrandLineNoQr => '手机上的 DSH';
+  String get viewShareBrandLineNoQr => '手机上的舒布';
 
   @override
   String viewShareSteps(int count) {
@@ -34837,7 +34837,7 @@ class L10nZh extends L10n {
 
   @override
   String viewSharePluginTitle(String value) {
-    return 'DSH 插件「$value」';
+    return '舒布插件「$value」';
   }
 
   @override
@@ -36318,7 +36318,7 @@ class L10nZh extends L10n {
   String get searchKwWallpaper => '背景,背景图,聊天背景,自定义背景,换背景,模糊,壁纸图片,动图,动态壁纸,GIF,视频壁纸,MP4,壁纸声音';
 
   @override
-  String get webTitle => 'DSH 网页版';
+  String get webTitle => '舒布网页版';
 
   @override
   String get webSshAppOnly => '经 SSH 隧道的地址只能在 App 内打开';
@@ -36491,7 +36491,7 @@ class L10nZh extends L10n {
   String get workshopCategoryAnime => '动漫';
 
   @override
-  String get workshopCategoryDsh => 'DSH';
+  String get workshopCategoryDsh => '舒布';
 
   @override
   String get workshopCategoryFandom => '同人';
@@ -36577,7 +36577,7 @@ class L10nZh extends L10n {
 
   @override
   String workshopMinApp(String version) {
-    return '需要 DSH Go $version 或更新的版本。';
+    return '需要舒布$version 或更新的版本。';
   }
 
   @override
