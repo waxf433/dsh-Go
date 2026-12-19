@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../desktop/platform.dart';
 import '../../desktop/ui/desktop_bits.dart';
+import '../../desktop/ui/desktop_layout_state.dart' show desktopFirstRunDoneProvider;
 import '../../desktop/window.dart';
 import '../../l10n/l10n.dart';
 import '../../runtime/local_footprint.dart';
@@ -101,11 +102,11 @@ class SettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final settings = ref.watch(settingsProvider);
-    final runtime = ref.watch(localRuntimeProvider);
-    final engine = EngineStatusView.of(runtime);
+    final desktop = isDesktop;
+    final runtime = desktop ? null : ref.watch(localRuntimeProvider);
+    final engine = runtime == null ? null : EngineStatusView.of(runtime);
     final colors = DshColors.of(context);
     final notifier = ref.read(settingsProvider.notifier);
-    final desktop = isDesktop;
     final android = !desktop && ref.watch(androidSystemFeaturesProvider);
     final ios = !desktop && ref.watch(operatingSystemProvider) == 'ios';
     final uiMode = ref.watch(uiModeProvider.select((s) => s.mode));
@@ -222,12 +223,74 @@ class SettingsScreen extends ConsumerWidget {
           title: l10n.hubGroupGeneral,
           children: [
             if (!desktop) const VoiceSettingsTile(tint: SettingsHues.general),
+            const PerformanceSettingsTile(tint: SettingsHues.general),
+            if (desktop) ...[
+              ValueListenableBuilder<bool>(
+                valueListenable: DesktopWindow.instance.autoStart,
+                builder: (context, autoStart, _) => SettingsSwitchTile(
+                  key: const ValueKey('settings-auto-start'),
+                  icon: AppIcons.autostart,
+                  tint: SettingsHues.general,
+                  title: l10n.desktopAutoStart,
+                  subtitle: l10n.desktopAutoStartHint,
+                  value: autoStart,
+                  onChanged: (v) => unawaited(DesktopWindow.instance.setAutoStart(v)),
+                ),
+              ),
+              ValueListenableBuilder<bool>(
+                valueListenable: DesktopWindow.instance.closeToTray,
+                builder: (context, closeToTray, _) => SettingsSwitchTile(
+                  key: const ValueKey('settings-close-to-tray'),
+                  icon: AppIcons.computer,
+                  tint: SettingsHues.general,
+                  title: l10n.desktopCloseToTray,
+                  subtitle: l10n.desktopCloseToTrayHint,
+                  value: closeToTray,
+                  onChanged: (v) => unawaited(DesktopWindow.instance.setCloseToTray(v)),
+                ),
+              ),
+              SettingsTile(
+                key: const ValueKey('settings-reopen-wizard'),
+                icon: AppIcons.featured,
+                tint: SettingsHues.general,
+                title: l10n.desktopReopenWizard,
+                subtitle: l10n.desktopReopenWizardHint,
+                onTap: () {
+                  unawaited(ref.read(desktopFirstRunDoneProvider.notifier).reopen());
+                  Navigator.of(context).maybePop();
+                },
+              ),
+            ],
+            if (!desktop) ...[
+              SettingsTile(
+                icon: AppIcons.keepAlive,
+                tint: SettingsHues.general,
+                spot: SettingsIndex.entry(SettingsPageId.background),
+                value: text(
+                  exempt == null ? null : (exempt ? l10n.hubValueAllowed : l10n.hubValueNeedsSetup),
+                  color: exempt == false ? colors.warning : null,
+                ),
+                onTap: () => _push(context, const BackgroundGuidePage()),
+              ),
+              SettingsTile(
+                icon: AppIcons.systemAccess,
+                tint: SettingsHues.general,
+                spot: SettingsIndex.entry(SettingsPageId.systemAccess),
+                onTap: () => _push(context, const SystemAccessPage()),
+              ),
+            ],
+            SettingsTile(
+              icon: AppIcons.privacy,
+              tint: SettingsHues.general,
+              spot: SettingsIndex.entry(SettingsPageId.privacy),
+              onTap: () => _push(context, const PrivacyPage()),
+            ),
           ],
         ),
         SettingsSection(
           title: l10n.hubGroupHosts,
           children: [
-            if (!desktop)
+            if (!desktop && engine != null)
               SettingsTile(
                 icon: AppIcons.engine,
                 tint: SettingsHues.hosts,

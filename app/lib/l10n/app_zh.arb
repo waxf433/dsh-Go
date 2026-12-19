@@ -474,7 +474,7 @@
   "activityTraceTitle": "本轮轨迹",
   "activityTraceNotLoaded": "本轮记录尚未加载",
   "activityTraceOutputLimit": "输出达到上限",
-  "activityTraceEngineRestarted": "引擎重启，已中断",
+  "activityTraceEngineRestarted": "本轮已中断",
   "activityTraceBlocked": "已被拦截",
   "activityTraceHeading": "本轮轨迹  ",
   "activityTraceWaiting": "等你",
@@ -1408,6 +1408,60 @@
   "agentLoginBusy": "另一个登录还没结束",
   "agentLoginExpired": "登录码过期了，再试一次吧",
   "agentLoginFailed": "这次没能登录",
+  "agentBackendChecking": "正在检测…",
+  "agentBackendBroken": "检测异常",
+  "agentBackendNeedsComponent": "已找到 CLI · 需装组件",
+  "agentScanRescan": "重新扫描",
+  "agentScanRescanning": "正在扫描…",
+  "agentScanCliGroup": "CLI 与路径",
+  "agentScanExecutablePath": "程序路径",
+  "agentScanSourceOverride": "自定义路径",
+  "agentScanSourceEnv": "环境变量",
+  "agentScanSourceNative": "官方安装",
+  "agentScanOffPathTag": "不在 PATH 中",
+  "agentScanOffPathHint": "这个 CLI 在本机常见工具目录中找到，但不在当前终端的 PATH 中。DSH Go 可以直接调用它。",
+  "agentScanNeedsComponentHint": "已检测到本机 {name} CLI，补装运行组件后即可在 DSH Go 中使用。",
+  "@agentScanNeedsComponentHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agentScanInstallComponent": "安装运行组件",
+  "agentScanBrokenFallback": "找到了程序，但检查版本或启动时出错。可以重试扫描，或在下方指定正确的可执行路径。",
+  "agentScanCustomPath": "自定义 CLI 路径",
+  "agentScanAutoDetect": "自动检测",
+  "agentScanCustomPathHint": "填入可执行文件的完整路径，留空将恢复自动检测。",
+  "agentScanBrowseFile": "选择文件",
+  "agentScanSaveAndCheck": "保存并检测",
+  "agentScanResetAuto": "恢复自动检测",
+  "agentScanPathSaved": "已更新 CLI 路径",
+  "agentScanPathReset": "已恢复自动检测",
+  "agentScanManualConfig": "手动配置引擎路径",
+  "agentScanManualConfigHint": "为 Claude、Codex 等指定主机上的可执行文件路径",
+  "agentWslTitle": "WSL 环境",
+  "agentWslScanToggle": "扫描 WSL 中的 CLI",
+  "agentWslNoAutoWake": "仅扫描正在运行的发行版；休眠中的发行版显示上次快照，不会自动唤醒。",
+  "agentWslRunning": "运行中",
+  "agentWslAsleep": "休眠中 · 快照",
+  "agentWslNoClis": "未发现 Agent CLI",
+  "agentWslNoDistros": "未检测到可扫描的 WSL 发行版",
+  "agentWslFoundIn": "WSL 中已安装",
+  "agentWslToggleFailed": "切换失败：{detail}",
+  "@agentWslToggleFailed": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "agentStartupTitle": "默认启动项",
+  "agentStartupSubtitle": "打开应用时直接进入的引擎",
+  "agentStartupNote": "按主机单独保存；临时切换聊天或打开历史会话不会覆盖此设置。",
+  "agentStartupLastUsed": "跟随上次",
+  "agentStartupLastUsedSubtitle": "启动时回到上次使用的引擎",
+  "agentStartupUnavailable": "当前未检测到，可保留或重新选择",
   "channelOfficial": "官方登录",
   "channelOfficialTitle": "官方登录（OAuth）",
   "channelOfficialHint": "用 Agent 自家的账号或订阅",
@@ -4363,7 +4417,7 @@
   "chatDeepSeekKeyMissing": "还没有 DeepSeek API Key",
   "chatOutputLimitReached": "已达单次输出上限",
   "chatTurnBlocked": "本轮已被拦截",
-  "chatTurnEngineRestarted": "引擎重启过，本轮已中断",
+  "chatTurnEngineRestarted": "本轮已中断，或仍在其他引擎进程中运行",
   "chatSignInAgain": "重新登录",
   "chatQuestionsTitle": "有 {count} 个问题想问你",
   "@chatQuestionsTitle": {
@@ -6733,10 +6787,86 @@
   "desktopEnterSends": "按 Enter 发送",
   "desktopEnterSendsHint": "开启后，Enter 发送、Shift+Enter 换行；关闭后，Ctrl/⌘+Enter 发送。",
   "desktopSoundsSection": "声音",
+  "desktopKeyPasteAttachment": "粘贴图片或文件",
+  "desktopDropTitle": "松手添加附件",
+  "desktopDropTitleCount": "松手添加 {count} 个附件",
+  "@desktopDropTitleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "desktopDropHint": "支持图片和常见文件",
+  "desktopDropImagesOnlyHint": "当前仅支持图片",
+  "desktopFoldersNotSupported": "暂不支持直接附加文件夹",
+  "desktopStepPrefs": "偏好",
+  "desktopBack": "上一步",
+  "desktopAutoStart": "开机自动启动",
+  "desktopAutoStartHint": "登录 Windows 时自动启动并最小化到系统托盘，保持本机主机随时在线",
+  "desktopReopenWizard": "重新打开安装向导",
+  "desktopReopenWizardHint": "再次检查本机 Agent、桌面偏好、手机配对与防火墙设置",
+  "desktopPrefsTitle": "按你的习惯配置桌面端",
+  "desktopPrefsText": "现在就能即时预览外观与后台习惯，之后随时可在设置里调整。",
+  "desktopPrefsAutoUpdate": "自动检查桌面端更新",
+  "desktopPrefsAutoUpdateHint": "每天静默检查新版本，支持应用内一键下载并无感覆盖升级",
+  "desktopScanSummaryReady": "{count} 个已就绪",
+  "@desktopScanSummaryReady": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "desktopScanSummaryInstallable": "{count} 个可一键安装",
+  "@desktopScanSummaryInstallable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "desktopScanSummarySignIn": "{count} 个待登录",
+  "@desktopScanSummarySignIn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "desktopPhoneStepsTitle": "三步完成配对",
+  "desktopPhoneStep1": "打开手机端 DSH Go，进入「设备」页",
+  "desktopPhoneStep2": "点右上角扫码，对准左侧二维码",
+  "desktopPhoneStep3": "同一局域网直连，外出自动切换加密中继",
+  "desktopFirewallAllowed": "已放行局域网入站连接",
+  "desktopReadyCardAgents": "本机 Agent",
+  "desktopReadyCardAgentsNone": "随时可在 Agent 页一键安装",
+  "desktopReadyCardDesktop": "桌面偏好",
+  "desktopReadyCardPhone": "手机配对",
+  "desktopReadyCardPhoneLater": "稍后可在设备页扫码",
+  "desktopUpdateAvailablePill": "发现新版本 {version}",
+  "@desktopUpdateAvailablePill": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "desktopUpdateReadyPill": "新版本 {version} 已就绪",
+  "@desktopUpdateReadyPill": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "desktopWindowTrayHardwareRender": "恢复硬件渲染并重启",
   "desktopWindowTrayOpen": "打开",
   "desktopWindowTrayPair": "配对手机",
   "desktopWindowTrayQuit": "退出",
+  "desktopWindowTraySoftwareRender": "使用软件渲染重启",
   "desktopWindowTrayTip": "舒布",
+  "desktopWindowTrayCheckUpdate": "检查更新",
   "automaticDiagnosticsRecover": "恢复本地记录",
   "automaticDiagnosticsRecoverHint": "仅恢复本机已有的分析记录，跳过旧故障，不会重新发起请求。",
   "automaticDiagnosticsTitle": "自动故障分析",
@@ -9359,6 +9489,62 @@
     }
   },
   "hiveMsgSessionReset": "原会话未恢复，已在新会话继续",
+  "roomSeatActions": "管理成员 {name}",
+  "@roomSeatActions": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "roomManage": "管理群",
+  "roomSeatRename": "改名",
+  "roomSeatRenameTitle": "重命名 {name}",
+  "@roomSeatRenameTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "roomSeatRenameHint": "输入新昵称",
+  "roomSeatRenameCaption": "留空可恢复默认名称；不含空格便于 @提及",
+  "roomSeatRebind": "重绑新会话",
+  "roomSeatRebindAbout": "清除旧会话绑定，下次发言时开新会话接着做",
+  "roomSeatRebindAgent": "更换为其他 Agent",
+  "roomSeatRebindAgentAbout": "保留席位与历史记录，换另一个在线 Agent 接手",
+  "roomSeatRemove": "移出群聊",
+  "roomSeatRemoveTitle": "移出 {name}？",
+  "@roomSeatRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "roomSeatRemoveBody": "它正在处理的任务会放回看板给其他成员；之前的群内发言记录与它的独立对话都会保留。",
+  "roomSeatRemoveConfirm": "移出",
+  "roomDelete": "删除群",
+  "roomDeleteTitle": "删除群「{title}」？",
+  "@roomDeleteTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "roomDeleteBody": "会停止群内正在进行的工作，并删除这个群的讨论记录、任务看板和群内附件；各 Agent 各自的独立对话与工作区文件都会保留。删除后无法恢复。",
+  "roomDeleteConfirm": "删除群",
+  "hivePairSshNode": "配对为电脑节点",
+  "hivePairSshNodeAbout": "直接配对该主机上的 Agent 服务，无须经过 SSH 也能跨设备互通",
+  "hivePairSshNodeDone": "已配对 {name}",
+  "@hivePairSshNodeDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "hostDetailsConnectionType": "连接方式",
   "hostDetailsSshNetworkHint": "通过 SSH 隧道连接。此连接不提供 LAN / P2P 路径检测或延迟测量。",
   "hubSessionDetails": "对话详情",
@@ -14172,8 +14358,11 @@
   "remoteDshMode": "实例管理",
   "remoteManaged": "托管启动",
   "remoteAttachOnly": "只连接",
+  "remoteAgentsOnly": "仅 Agent",
   "remoteManagedHelp": "自动启动或复用托管舒布；若已有实例无法复用，不会自动替换。",
   "remoteAttachOnlyHelp": "仅转发到远端 127.0.0.1 指定端口，不启停或重启舒布。",
+  "remoteAgentsOnlyHelp": "跳过 DSH，仅连接远端 Agent 主机（Antigravity、Codex、Claude、蜂群等），需要 Node 22+。",
+  "remoteAgentsOnlyConnected": "已连接 SSH（仅 Agent）",
   "remoteDshPort": "远端舒布端口",
   "remoteDshToken": "舒布登录令牌",
   "remoteDshTokenHelp": "填入既有实例启动链接中的 token，仅存于本机安全存储。",
@@ -14881,6 +15070,10 @@
   "remotePasswordStorageHelpIos": "只保存在这台手机上，由系统钥匙串加密",
   "remoteKeyStorageHelpIos": "只保存在这台手机上，由系统钥匙串加密。支持 Ed25519、RSA、ECDSA",
   "remotePrivateKey": "私钥",
+  "remotePrivateKeySavedKeep": "已保存私钥（留空保持不变）",
+  "remotePasswordSavedKeep": "已保存密码（留空保持不变）",
+  "remotePassphraseSavedKeep": "已保存私钥密码（留空保持不变）",
+  "remoteAttachTokenSavedKeep": "已保存登录令牌（留空保持不变）",
   "remoteShow": "显示",
   "remoteImportKeyFile": "从文件导入",
   "remotePrivateKeyPassword": "私钥密码（可选）",
@@ -17263,7 +17456,7 @@
   "stateAlertTurnDone": "这一轮已完成",
   "stateAlertOutputLimit": "已结束 · 达到单次输出长度上限",
   "stateAlertTurnBlocked": "这一轮被拦截了",
-  "stateAlertEngineRestarted": "已中断 · 引擎重启过",
+  "stateAlertEngineRestarted": "已中断 · 本轮未正常结束",
   "stateAlertMissingKey": "出错了 · 还没有配置密钥",
   "stateAlertTurnFailed": "这一轮出错了",
   "stateRunCommand": "运行命令",
@@ -20756,6 +20949,9 @@
       }
     }
   },
+  "updateDesktopInstallRestart": "安装并重启",
+  "updateDesktopInstallingNote": "正在启动安装程序，应用将自动关闭并在更新完成后重新打开。",
+  "updateDesktopOpenInstaller": "手动打开安装程序",
   "usageStatsTitle": "发送匿名使用统计",
   "usageStatsSection": "改进舒布",
   "usageStatsFooter": "仅统计功能次数、token 用量和设备/版本信息，不含对话、角色卡、文件和账号。不影响 Google ML Kit SDK 的统计。",

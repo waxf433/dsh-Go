@@ -1,6 +1,9 @@
 {
+  "desktopWindowTrayHardwareRender": "Вернуть аппаратный рендеринг и перезапустить",
   "desktopWindowTrayOpen": "Открыть",
   "desktopWindowTrayPair": "Сопрячь телефон",
   "desktopWindowTrayQuit": "Выйти",
-  "desktopWindowTrayTip": "Shubu"
+  "desktopWindowTraySoftwareRender": "Перезапустить с программным рендерингом",
+  "desktopWindowTrayTip": "Shubu",
+  "desktopWindowTrayCheckUpdate": "Проверить обновления"
 }
