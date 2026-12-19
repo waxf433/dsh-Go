@@ -68,8 +68,18 @@ class ProvidersPage extends ConsumerWidget {
           : Text(summary),
       children: [
         const NewChatDefaultsCard(),
-        _OfficialAccounts(openAi: official, openAiReady: officialReady),
-        if (legacy.isNotEmpty) _SubscriptionAccounts(statuses: legacy),
+        ListPageCard(
+          title: '官方与订阅',
+          children: [
+            ListPageRow(
+              leading: const Monogram('官方'),
+              title: '官方与订阅',
+              subtitle: 'DeepSeek、OpenAI、ChatGPT、Claude',
+              chevron: true,
+              onTap: () => _push(context, const OfficialProvidersPage()),
+            ),
+          ],
+        ),
         if (view.value?.supported == false)
           FeatureMessage(
             icon: AppIcons.unsupported,
@@ -117,6 +127,34 @@ class ProvidersPage extends ConsumerWidget {
               }
             },
           ),
+      ],
+    );
+  }
+}
+
+/// 官方与订阅: DeepSeek/OpenAI and ChatGPT/Claude, on a second-level page.
+class OfficialProvidersPage extends ConsumerWidget {
+  const OfficialProvidersPage({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final subs = ref.watch(subscriptionsProvider).value;
+    final legacy = [
+      if (subs != null && subs.available)
+        for (final status in subs.statuses)
+          if (status.subscription != Subscription.chatgptOfficial) status,
+    ];
+    final official = ref.watch(officialChatGptStatusProvider);
+    final officialReady =
+        official?.signedIn == true &&
+        official?.signOutPending != true &&
+        official?.planEnabled == true &&
+        _officialModelsReady(ref.watch(modelCatalogProvider));
+    return AppPage.list(
+      title: '官方与订阅',
+      children: [
+        _OfficialAccounts(openAi: official, openAiReady: officialReady),
+        if (legacy.isNotEmpty) _SubscriptionAccounts(statuses: legacy),
       ],
     );
   }

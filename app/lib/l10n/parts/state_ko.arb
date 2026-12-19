@@ -378,7 +378,7 @@
   "stateUiWeb": "웹",
   "statePluginRegistryProgressUnknown": "'{registry}'에서 다운로드 중 (레지스트리 {attempt})",
   "stateProviderTokenCountInvalid": "숫자를 입력해 주세요(예: 128K)",
-  "appSlogan": "언제 어디서나, 가고 싶을 때 바로 Go!",
+  "appSlogan": "DSH Go 기반 휴대폰 어시스턴트(Shubu)",
   "statePasteEmpty": "클립보드에 붙여넣을 텍스트가 없어요",
   "statePasteDenied": "붙여넣기 권한이 허용되지 않았어요. '붙여넣기'를 다시 눌러 주세요",
   "statePasteBusy": "붙여넣기 창이 아직 닫히지 않았어요. 완료하거나 취소한 뒤 다시 시도해 주세요",

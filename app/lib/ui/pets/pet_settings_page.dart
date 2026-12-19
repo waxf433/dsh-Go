@@ -1,4 +1,4 @@
-// 设置 › 外观 › 宠物: 宠物自定义入口、桌宠预设、创意工坊和 App 外显示。
+// 设置 › 外观 › 宠物: 宠物自定义入口、桌宠预设、创意工坊和悬浮设置入口。
 // Entry: [PetEntryTile] on the 外观 page.
 
 import 'dart:async';
@@ -18,8 +18,8 @@ import '../settings/settings_widgets.dart';
 import '../theme/app_icons.dart';
 import '../shell/page_frame.dart';
 import '../workshop/workshop_screen.dart';
-import 'overlay_settings_tile.dart';
 import 'pet_customize_page.dart';
+import 'pet_overlay_settings_page.dart';
 import 'pet_picker.dart';
 
 /// 设置 › 宠物: the chosen pet (or 不显示) on the right; opens
@@ -105,7 +105,17 @@ class PetSettingsPage extends ConsumerWidget {
           ),
         ExpandReveal(
           open: prefs.enabled,
-          child: hasOutsideOverlay ? const PetOverlaySettingsSection() : const SizedBox.shrink(),
+          child: hasOutsideOverlay
+              ? SettingsSection(
+                  children: [
+                    SettingsTile(
+                      spot: SettingsIndex.entry(SettingsPageId.petOverlay),
+                      icon: AppIcons.overlayOpacity,
+                      onTap: () => unawaited(PetOverlaySettingsPage.open(context)),
+                    ),
+                  ],
+                )
+              : const SizedBox.shrink(),
         ),
       ],
     );

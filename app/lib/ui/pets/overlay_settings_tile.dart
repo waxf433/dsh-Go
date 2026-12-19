@@ -1,7 +1,7 @@
 // 宠物设置's 「App 外显示」 group (docs/design/pets.md §2.7, §6.4, §8): the
 // switch, 有事时显示 / 一直显示, 闲着时变淡, 「未授权」 with a way back to the permission,
 // the restricted-settings guide on Android 13+, and 今天不再显示. Mounted by
-// `PetSettingsPage`.
+// `PetOverlaySettingsPage`.
 
 import 'dart:async';
 

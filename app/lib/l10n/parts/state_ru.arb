@@ -378,7 +378,7 @@
   "stateUiWeb": "Веб",
   "statePluginRegistryProgressUnknown": "Загрузка из «{registry}» (реестр {attempt})",
   "stateProviderTokenCountInvalid": "Введите число, например 128K",
-  "appSlogan": "В любое время, в любом месте — просто Go!",
+  "appSlogan": "Помощник для телефона на основе DSH Go (Shubu)",
   "statePasteEmpty": "В буфере обмена нет текста для вставки",
   "statePasteDenied": "Вставка не разрешена. Нажмите «Вставить» ещё раз.",
   "statePasteBusy": "Запрос вставки ещё закрывается. Завершите или отмените его, затем попробуйте снова.",

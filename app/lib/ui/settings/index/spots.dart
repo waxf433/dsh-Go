@@ -88,6 +88,7 @@ enum SettingsPageId {
   appearance,
   pets,
   petCustomize,
+  petOverlay,
   interface,
   notifications,
   voice,
@@ -538,6 +539,13 @@ final _pages = <SettingsPageMeta>[
     keywords: (_) => '宠物,自定义,大小,尺寸,选择,导入,宠物包',
     links: const ['pet-customize'],
   ),
+  SettingsPageMeta(
+    SettingsPageId.petOverlay,
+    title: (_) => '悬浮设置',
+    parent: SettingsPageId.pets,
+    keywords: (_) => '悬浮,悬浮窗,App外显示,显示时机,变淡,悬浮设置',
+    links: const ['pet-overlay'],
+  ),
   // 通用
   SettingsPageMeta(
     SettingsPageId.interface,
@@ -910,7 +918,7 @@ abstract final class Spots {
   );
   static final petOutsideApp = SettingSpot(
     'pet-outside-app',
-    page: SettingsPageId.pets,
+    page: SettingsPageId.petOverlay,
     title: (l) => l.botsPetOutsideApp,
     keywords: (l) => l.searchKwPetOutside,
     androidOnly: true,
@@ -918,7 +926,7 @@ abstract final class Spots {
   );
   static final petDisplayWhen = SettingSpot(
     'pet-display-when',
-    page: SettingsPageId.pets,
+    page: SettingsPageId.petOverlay,
     title: (l) => l.botsPetDisplayWhen,
     keywords: (l) => l.searchKwPetDisplayWhen,
     androidOnly: true,
@@ -926,7 +934,7 @@ abstract final class Spots {
   );
   static final petOverlayFade = SettingSpot(
     'pet-overlay-fade',
-    page: SettingsPageId.pets,
+    page: SettingsPageId.petOverlay,
     title: (l) => l.botsPetFadeIdle,
     keywords: (l) => l.searchKwPetFade,
     androidOnly: true,

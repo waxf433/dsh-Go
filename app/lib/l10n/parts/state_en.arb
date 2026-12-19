@@ -385,7 +385,7 @@
   "stateUiWeb": "Web",
   "statePluginRegistryProgressUnknown": "Downloading from {registry} (registry {attempt})",
   "stateProviderTokenCountInvalid": "Enter a number, like 128K",
-  "appSlogan": "Anytime, anywhere. Just Go!",
+  "appSlogan": "A phone assistant based on DSH Go (Shubu)",
   "statePasteEmpty": "No text on the clipboard to paste",
   "statePasteDenied": "Paste wasn’t allowed. Tap Paste again.",
   "statePasteBusy": "The paste prompt is still closing. Finish or cancel it, then retry.",

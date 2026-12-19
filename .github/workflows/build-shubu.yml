@@ -125,6 +125,9 @@ jobs:
           set -o pipefail
           bash runtime/build-runtime.sh arm64-v8a 2>&1 | tee runtime.log
 
+      - name: Merge app localization parts
+        run: python3 app/tool/l10n_merge.py
+
       - name: Build the independent side beta APK
         run: |
           set -euo pipefail

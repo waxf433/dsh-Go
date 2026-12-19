@@ -119,6 +119,8 @@ class VoiceSettingsPage extends ConsumerStatefulWidget {
 }
 
 class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
+  bool _advanced = false;
+
   @override
   void initState() {
     super.initState();
@@ -153,6 +155,18 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
     return AppPage.list(
       title: l10n.voiceSettingsTitle,
       children: [
+        SettingsSection(
+          children: [
+            SettingsSegmentTile<bool>(
+              key: const ValueKey('voice-settings-level'),
+              title: '设置级别',
+              subtitle: _advanced ? '高级：显示模型、字幕与语音通话细节' : '基础：只显示常用项',
+              segments: const [PillSegment(false, '基础'), PillSegment(true, '高级')],
+              selected: _advanced,
+              onChanged: (v) => setState(() => _advanced = v),
+            ),
+          ],
+        ),
         SettingsSection(
           title: '离线唤醒词',
           footer: const Text('内置只保留「舒布」，可添加最多 5 个中文自定义词。离开舒布后生效。'),
@@ -237,23 +251,25 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
           ],
         ),
         if (!wordsForIos && selected == VoiceMode.cloud) const _CloudAsrForm(),
-        if (remote)
-          RemoteSpeechSettings(key: ObjectKey(host?.client), host: host)
-        else if (!harmonyLocal && !wordsForIos)
-          SettingsSection(
-            title: l10n.voiceModelSection,
-            footer: Text(l10n.voiceModelFooter),
-            children: const [VoiceModelCard()],
-          ),
-        if (!wordsForIos)
+        if (_advanced)
+          if (remote)
+            RemoteSpeechSettings(key: ObjectKey(host?.client), host: host)
+          else if (!harmonyLocal && !wordsForIos)
+            SettingsSection(
+              title: l10n.voiceModelSection,
+              footer: Text(l10n.voiceModelFooter),
+              children: const [VoiceModelCard()],
+            ),
+        if (_advanced && !wordsForIos)
           SettingsSection(
             title: l10n.speechLiveSection,
             footer: Text(ohos ? l10n.speechLiveSystemFooter : l10n.speechLiveFooter),
             // HarmonyOS captions use its own recognizer: nothing to download.
             children: [ohos ? const SystemAsrCard() : const StreamingAsrModelCard()],
           ),
-        SettingsSection(
-          title: l10n.speechCallSection,
+        if (_advanced)
+          SettingsSection(
+            title: l10n.speechCallSection,
           footer: Text(l10n.speechCallFooter),
           children: [
             SettingsTile(

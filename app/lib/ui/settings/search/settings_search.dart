@@ -170,6 +170,7 @@ const _desktopHiddenPages = <SettingsPageId>{
   SettingsPageId.voiceReading,
   SettingsPageId.background,
   SettingsPageId.systemAccess,
+  SettingsPageId.petOverlay,
   SettingsPageId.engine,
 };
 
