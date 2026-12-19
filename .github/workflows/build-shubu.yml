@@ -125,10 +125,19 @@ jobs:
           set -o pipefail
           bash runtime/build-runtime.sh arm64-v8a 2>&1 | tee runtime.log
 
-      - name: Build the independent side APK
+      - name: Build the independent side beta APK
         run: |
-          set -o pipefail
-          bash tooling/build-apk.sh --side --no-companion --no-star -f arm64 2>&1 | tee build.log
+          set -euo pipefail
+          base=$(sed -n 's/^version:[[:space:]]*\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\).*/\1/p' app/pubspec.yaml)
+          [ -n "$base" ] || { echo 'cannot read version from app/pubspec.yaml' >&2; exit 1; }
+          IFS=. read -r major minor patch <<< "$base"
+          # A beta of the current version would look older than the public release
+          # to the update checker; side test builds use the next patch + beta.
+          version="${major}.${minor}.$((patch + 1))-beta.${GITHUB_RUN_NUMBER}"
+          echo "Shubu test version: ${version}"
+          echo "SHUBU_VERSION=${version}" >> "$GITHUB_ENV"
+          bash tooling/build-apk.sh --side --no-companion --no-star -f arm64 \
+            --build-name "$version" 2>&1 | tee build.log
 
       # The logs of a failed job need repository admin rights to download through
       # the API. Put the tail of our build output in the public job summary instead.
@@ -165,10 +174,14 @@ jobs:
         run: |
           set -euo pipefail
           apk=app/build/app/outputs/flutter-apk/app-arm64-release.apk
+          versioned="shubu-side-arm64-${SHUBU_VERSION}.apk"
           cp "$apk" shubu-side-arm64.apk
-          sha256sum shubu-side-arm64.apk > SHA256SUMS
+          cp "$apk" "$versioned"
+          sha256sum shubu-side-arm64.apk "$versioned" > SHA256SUMS
           cat SHA256SUMS
           echo "apk=shubu-side-arm64.apk" >> "$GITHUB_OUTPUT"
+          echo "versioned_apk=$versioned" >> "$GITHUB_OUTPUT"
+          echo "### Shubu beta version: ${SHUBU_VERSION}" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Save the stable debug signing key
         if: always() && steps.debug-key-cache.outputs.cache-hit != 'true'
@@ -182,7 +195,7 @@ jobs:
         with:
           name: shubu-side-apk
           path: |
-            shubu-side-arm64.apk
+            shubu-side-arm64*.apk
             SHA256SUMS
           retention-days: 14
 
@@ -194,10 +207,23 @@ jobs:
         run: |
           set -euo pipefail
           name="shubu-build"
+          versioned="shubu-side-arm64-${SHUBU_VERSION}.apk"
           if gh release view "$name" >/dev/null 2>&1; then
-            gh release upload "$name" shubu-side-arm64.apk SHA256SUMS --clobber
+            gh release upload "$name" shubu-side-arm64.apk "$versioned" SHA256SUMS --clobber
+            # Keep only the newest versioned APK; the generic name is the stable
+            # download. A release keeps every upload otherwise (~280 MB each).
+            gh release view "$name" --json assets -q '.assets[].name' | while IFS= read -r asset; do
+              case "$asset" in
+                shubu-side-arm64-*.apk)
+                  if [ "$asset" != "$versioned" ]; then
+                    gh release delete-asset "$name" "$asset" --yes >/dev/null || true
+                  fi
+                  ;;
+              esac
+            done
+            gh release edit "$name" --notes "Latest Shubu side test build: ${SHUBU_VERSION} (${GITHUB_SHA}). No licensed companion pack."
           else
-            gh release create "$name" shubu-side-arm64.apk SHA256SUMS \
+            gh release create "$name" shubu-side-arm64.apk "$versioned" SHA256SUMS \
               --title "舒布独立构建 (DSH Go side)" \
-              --notes "Independent side build from ${GITHUB_SHA}. No licensed companion pack."
+              --notes "Latest Shubu side test build: ${SHUBU_VERSION} (${GITHUB_SHA}). No licensed companion pack."
           fi

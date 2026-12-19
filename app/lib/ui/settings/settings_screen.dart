@@ -13,6 +13,7 @@ import '../../runtime/runtime_state.dart';
 import '../../state/agent_backend_state.dart';
 import '../../state/account_state.dart';
 import '../../state/android_features.dart';
+import '../../state/app_info.dart';
 import '../../state/ask_ai.dart' show askAiAvailableProvider;
 import '../../state/balance_state.dart';
 import '../../state/connection_state.dart';
@@ -432,7 +433,6 @@ class _SettingsOverviewState extends ConsumerState<SettingsOverview> {
         title = l10n.hubSettingsSignInAccount;
         subtitle = l10n.hubSettingsOrApiKey;
     }
-    final dsh = runtime.status.dshVersion;
     // The card is 账号's way in (its title is whoever is signed in).
     return SpotAnchor(
       spot: SettingsIndex.entry(SettingsPageId.account),
@@ -455,7 +455,7 @@ class _SettingsOverviewState extends ConsumerState<SettingsOverview> {
             ? null
             : OverviewFooter(
                 tone: engine.tone,
-                text: [l10n.hubSettingsEngine, engine.label, if (dsh != null) '舒布 $dsh'].join(' · '),
+                text: [l10n.hubSettingsEngine, engine.label, '舒布 ${AppInfo.version.split('+').first}'].join(' · '),
               ),
         onFooterTap: isDesktop ? null : () => _push(const EngineScreen()),
       ),
