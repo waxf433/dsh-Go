@@ -14,6 +14,7 @@ import '../../features/agent_presets_page.dart';
 import '../../features/all_features_page.dart';
 import '../../features/permission_page.dart';
 import '../../pets/pet_settings_page.dart';
+import '../../pets/pet_customize_page.dart';
 import '../../phone/always_allow_page.dart';
 import '../../phone/android_shell_page.dart';
 import '../../phone/app_rules_page.dart';
@@ -52,6 +53,7 @@ Widget settingsPage(SettingsPageId id, {String? sessionId}) => switch (id) {
   SettingsPageId.hub => const SettingsScreen(),
   SettingsPageId.appearance => const AppearancePage(),
   SettingsPageId.pets => const PetSettingsPage(),
+  SettingsPageId.petCustomize => const PetCustomizePage(),
   SettingsPageId.performance => const PerformancePage(),
   SettingsPageId.voice => const VoiceSettingsPage(),
   SettingsPageId.voiceReading => const CompanionVoicePage(shared: true),

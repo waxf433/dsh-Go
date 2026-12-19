@@ -85,12 +85,12 @@ class PanelShortcuts extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(8, 4, 8, 8),
+      padding: const EdgeInsets.fromLTRB(10, 8, 10, 20),
       // Every shortcut ticked on a narrow phone doesn't fit on one line.
       child: Wrap(
         alignment: WrapAlignment.spaceEvenly,
-        spacing: 10,
-        runSpacing: 8,
+        spacing: 12,
+        runSpacing: 10,
         children: [
           for (final destination in destinations)
             PanelKey(

@@ -209,7 +209,6 @@ class PetSignals {
     this.pending = const [],
     required this.lastInteraction,
     this.carrying = false,
-    this.quiet = false,
   });
 
   final PetFocus? focus;
@@ -228,9 +227,6 @@ class PetSignals {
 
   /// Reserved: a file is being uploaded or imported.
   final bool carrying;
-
-  /// 安静模式: no bubbles.
-  final bool quiet;
 
   int get subRuns => runs.where((r) => r.subagent).length;
 
@@ -632,13 +628,6 @@ PetMood reducePetMood(
     bubble = q.copyWith(until: now.add(q.ask != null || q.preview != null ? PetTimings.readFor : q.kind.shownFor));
     bubbleAt = now;
     merged = {queued!.target};
-    queued = null;
-    queuedAt = null;
-  }
-  if (signals.quiet) {
-    bubble = null;
-    bubbleAt = null;
-    merged = const {};
     queued = null;
     queuedAt = null;
   }

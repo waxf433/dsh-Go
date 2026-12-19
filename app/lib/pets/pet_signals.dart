@@ -271,15 +271,14 @@ final petAskedProvider = NotifierProvider<PetAskedController, Set<PetTarget>>(Pe
 /// The chat page's pet is drawn and visible (set by its layer).
 final petLayerShownProvider = NotifierProvider<FlagController, bool>(() => FlagController(false));
 
-/// The pet speaks for the app in front: its layer shows on the chat page,
-/// the chat is the current route, and quiet mode is off. Alerts for other
-/// conversations then go to its bubble instead of the glass banner.
+/// The pet speaks for the app in front: its layer shows on the chat page and
+/// the chat is the current route. Alerts for other conversations then go to
+/// its bubble instead of the glass banner.
 final petOnScreenProvider = Provider<bool>(
   (ref) =>
       ref.watch(petLayerShownProvider) &&
       ref.watch(chatOnScreenProvider) &&
-      ref.watch(appForegroundProvider) &&
-      !ref.watch(petPrefsProvider.select((p) => p.quiet)),
+      ref.watch(appForegroundProvider),
 );
 
 /// How far the pet reaches above its perch (logical px), for the chat list's
@@ -858,7 +857,6 @@ final petSignalsProvider = Provider<PetSignals>((ref) {
     pending: pending,
     lastInteraction: ref.watch(petInteractionProvider),
     carrying: ref.watch(petCarryingProvider),
-    quiet: ref.watch(petPrefsProvider.select((p) => p.quiet)),
   );
 });
 
@@ -963,14 +961,13 @@ final petScopedStateProvider = Provider.family<PetState, PetScope>((ref, scope) 
   return PetState(
     state: mood.shown,
     tier: mood.tier,
-    bubble: prefs.quiet ? null : global.bubble,
+    bubble: global.bubble,
     target: petTarget(global, signals),
     active: petActive(global, signals),
     foreground: ref.watch(appForegroundProvider),
     packId: prefs.packId,
     size: prefs.size,
     bodyHeight: prefs.bodyHeight,
-    quiet: prefs.quiet,
     reduceMotion: ref.watch(performanceDefaultsProvider.select((p) => p.reduceMotion)),
     canStop: signals.runs.any((r) => PetTarget(r.host, r.root) == petTarget(global, signals) && r.host == activeHost),
     hosts: ref.watch(petHostChoicesProvider),

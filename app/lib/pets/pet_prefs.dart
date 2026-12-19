@@ -1,6 +1,6 @@
 // 宠物设置 (docs/design/pets.md §2.1, §7), kept in SharedPreferences like the
-// other appearance settings: which pet (or none), its size, quiet mode, where
-// it stands, and 「藏起来 1 小时」. The overlay keeps its own switches natively.
+// other appearance settings: which pet (or none), its size, where it stands,
+// and 「藏起来 1 小时」. The overlay keeps its own switches natively.
 
 import 'dart:convert';
 
@@ -54,7 +54,6 @@ class PetPrefs {
     this.packExplicit = true,
     this.size = PetSize.medium,
     this.customHeight = 30,
-    this.quiet = false,
     this.position = defaultPosition,
     this.hiddenUntil,
     this.overlayRenderer = PetOverlayRenderer.pixel,
@@ -80,9 +79,6 @@ class PetPrefs {
   /// The body height to draw at, dp.
   double get bodyHeight => size == PetSize.custom ? customHeight : size.bodyHeight;
 
-  /// 「安静模式」: moves only, no bubbles.
-  final bool quiet;
-
   /// Where its foot stands along its perch, as a share of the perch's width.
   final double position;
 
@@ -105,7 +101,6 @@ class PetPrefs {
     bool? packExplicit,
     PetSize? size,
     double? customHeight,
-    bool? quiet,
     double? position,
     DateTime? hiddenUntil,
     bool clearHidden = false,
@@ -119,7 +114,6 @@ class PetPrefs {
     packExplicit: packExplicit ?? this.packExplicit,
     size: size ?? this.size,
     customHeight: customHeight ?? this.customHeight,
-    quiet: quiet ?? this.quiet,
     position: position ?? this.position,
     hiddenUntil: clearHidden ? null : (hiddenUntil ?? this.hiddenUntil),
     overlayRenderer: overlayRenderer ?? this.overlayRenderer,
@@ -136,7 +130,6 @@ class PetPrefs {
       other.packExplicit == packExplicit &&
       other.size == size &&
       other.customHeight == customHeight &&
-      other.quiet == quiet &&
       other.position == position &&
       other.hiddenUntil == hiddenUntil &&
       other.overlayRenderer == overlayRenderer &&
@@ -146,7 +139,7 @@ class PetPrefs {
       other.loaded == loaded;
 
   @override
-  int get hashCode => Object.hash(packId, packExplicit, size, customHeight, quiet, position, hiddenUntil,
+  int get hashCode => Object.hash(packId, packExplicit, size, customHeight, position, hiddenUntil,
       overlayRenderer, floatZoom, floatY, fade, loaded);
 }
 
@@ -155,7 +148,6 @@ class PetPrefsController extends Notifier<PetPrefs> {
     pack: 'pet.pack',
     size: 'pet.size',
     customHeight: 'pet.custom_height',
-    quiet: 'pet.quiet',
     position: 'pet.position',
     hidden: 'pet.hidden_until',
     renderer: 'pet.overlay_renderer',
@@ -211,7 +203,6 @@ class PetPrefsController extends Notifier<PetPrefs> {
         packExplicit: explicit,
         size: PetSize.fromName(prefs.getString(keys.size)),
         customHeight: _customHeight(_readDouble(prefs, keys.customHeight)),
-        quiet: prefs.getBool(keys.quiet) ?? false,
         position: (_readDouble(prefs, keys.position) ?? PetPrefs.defaultPosition).clamp(0.0, 1.0),
         hiddenUntil: hidden == null ? null : DateTime.fromMillisecondsSinceEpoch(hidden),
         overlayRenderer: PetOverlayRenderer.fromName(prefs.getString(keys.renderer)),
@@ -269,7 +260,6 @@ class PetPrefsController extends Notifier<PetPrefs> {
 
   static double _customHeight(double? dp) =>
       dp == null || !dp.isFinite ? 30 : dp.clamp(PetSize.customMin, PetSize.customMax).toDouble();
-  Future<void> setQuiet(bool v) => _save((s) => s.copyWith(quiet: v), (p) => p.setBool(keys.quiet, v));
   Future<void> setFade(bool v) => _save((s) => s.copyWith(fade: v), (p) => p.setBool(keys.fade, v));
   Future<void> setOverlayRenderer(PetOverlayRenderer value) =>
       _save((s) => s.copyWith(overlayRenderer: value), (p) => p.setString(keys.renderer, value.name));

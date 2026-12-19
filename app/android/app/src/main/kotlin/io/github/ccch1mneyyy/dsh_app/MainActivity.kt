@@ -103,9 +103,9 @@ class MainActivity : FlutterActivity() {
     override fun onStart() {
         startedCount++
         super.onStart()
-        // 舒布离线唤醒: pause while the app's own microphone UI can be in use,
-        // and start our KWS foreground service once RECORD_AUDIO is available.
-        WakeWordService.setAppActive(true)
+        // 舒布离线唤醒: start our KWS foreground service once RECORD_AUDIO is
+        // available. It keeps listening while this app is in front; MicArbiter
+        // pauses it whenever an in-app microphone is actually recording.
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
             try {
                 startForegroundService(Intent(this, WakeWordService::class.java))
@@ -120,7 +120,6 @@ class MainActivity : FlutterActivity() {
 
     override fun onStop() {
         startedCount = (startedCount - 1).coerceAtLeast(0)
-        WakeWordService.setAppActive(false)
         RemoteBackgroundService.onHostStopped()
         AndroidBackgroundProtection.get(this).setAppVisible(false)
         super.onStop()

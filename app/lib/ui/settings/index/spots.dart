@@ -87,6 +87,7 @@ enum SettingsPageId {
   plugins,
   appearance,
   pets,
+  petCustomize,
   interface,
   notifications,
   voice,
@@ -530,6 +531,13 @@ final _pages = <SettingsPageMeta>[
     links: const ['pets'],
     condition: SpotCondition.petsShown,
   ),
+  SettingsPageMeta(
+    SettingsPageId.petCustomize,
+    title: (_) => '宠物自定义',
+    parent: SettingsPageId.pets,
+    keywords: (_) => '宠物,自定义,大小,尺寸,选择,导入,宠物包',
+    links: const ['pet-customize'],
+  ),
   // 通用
   SettingsPageMeta(
     SettingsPageId.interface,
@@ -896,15 +904,9 @@ abstract final class Spots {
   // 宠物.
   static final petSize = SettingSpot(
     'pet-size',
-    page: SettingsPageId.pets,
+    page: SettingsPageId.petCustomize,
     title: (l) => l.botsPetSize,
     keywords: (l) => l.searchKwPetSize,
-  );
-  static final petQuiet = SettingSpot(
-    'pet-quiet',
-    page: SettingsPageId.pets,
-    title: (l) => l.botsPetQuiet,
-    keywords: (l) => l.searchKwPetQuiet,
   );
   static final petOutsideApp = SettingSpot(
     'pet-outside-app',
@@ -928,26 +930,6 @@ abstract final class Spots {
     title: (l) => l.botsPetFadeIdle,
     keywords: (l) => l.searchKwPetFade,
     androidOnly: true,
-  );
-  static final petOverlayShows = SettingSpot(
-    'pet-overlay-shows',
-    page: SettingsPageId.pets,
-    title: (l) => l.botsPetOverlayShows,
-    keywords: (l) => l.searchKwPetOverlayShows,
-    androidOnly: true,
-  );
-  static final petOverlayFraming = SettingSpot(
-    'pet-overlay-framing',
-    page: SettingsPageId.pets,
-    title: (l) => l.botsPetOverlayFraming,
-    keywords: (l) => l.searchKwPetOverlayFraming,
-    androidOnly: true,
-  );
-  static final petMake = SettingSpot(
-    'pet-make',
-    page: SettingsPageId.pets,
-    title: (l) => l.botsPetMake,
-    keywords: (l) => l.searchKwPets,
   );
   static final workshop = SettingSpot(
     'workshop',
@@ -1357,13 +1339,9 @@ final _rows = <SettingSpot>[
   Spots.launchScreen,
   Spots.wallpaper,
   Spots.petSize,
-  Spots.petQuiet,
   Spots.petOutsideApp,
   Spots.petDisplayWhen,
   Spots.petOverlayFade,
-  Spots.petOverlayShows,
-  Spots.petOverlayFraming,
-  Spots.petMake,
   Spots.workshop,
   Spots.slimMode,
   Spots.uiMode,

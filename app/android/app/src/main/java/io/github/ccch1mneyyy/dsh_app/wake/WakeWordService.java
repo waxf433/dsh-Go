@@ -56,9 +56,9 @@ import java.util.Set;
  * The built-in word is 舒布; the user's custom words are added from the
  * app's settings and converted from Chinese pinyin to the model's tokens.
  *
- * While the DSH Go activity is on screen the microphone belongs to that app, so this
- * service is paused by MainActivity. When the user leaves the app, it resumes and starts
- * DSH Go's headless voice assistant on the next hit.
+ * It also listens while DSH Go is in front: the app's own microphones mark audioBusy
+ * through MicArbiter and pause it for as long as they record. Otherwise the next hit
+ * starts DSH Go's headless voice assistant, inside the app or outside it.
  */
 public class WakeWordService extends Service {
     private static final String TAG = "ShubuWake";
@@ -74,9 +74,11 @@ public class WakeWordService extends Service {
     };
 
     private static volatile boolean running;
-    private static volatile boolean appActive;
     private static volatile boolean audioBusy;
     private static volatile WakeWordService instance;
+
+    private volatile boolean reloadWords;
+    private SharedPreferences.OnSharedPreferenceChangeListener wordsListener;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable wakeStartFallback = () -> {
@@ -99,17 +101,6 @@ public class WakeWordService extends Service {
         return running;
     }
 
-    /** MainActivity keeps us paused while its own microphone features are in front. */
-    public static void setAppActive(boolean active) {
-        appActive = active;
-        final WakeWordService s = instance;
-        if (s == null) return;
-        s.handler.post(() -> {
-            if (active) s.pauseNow();
-            else s.resumeNow();
-        });
-    }
-
     /** Any of DSH Go's own microphones is active (dictation, voice call, floating pet). */
     public static void setAudioBusy(boolean busy) {
         audioBusy = busy;
@@ -130,7 +121,7 @@ public class WakeWordService extends Service {
     }
 
     private void resumeNow() {
-        if (appActive || audioBusy) return;
+        if (audioBusy) return;
         if (paused) log("resume");
         paused = false;
         synchronized (lock) {
@@ -152,6 +143,11 @@ public class WakeWordService extends Service {
         running = true;
         logFile = new File(getFilesDir(), "shubu-wake.log");
         log("service create");
+        SharedPreferences wordsPrefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+        wordsListener = (sp, key) -> {
+            if (CUSTOM_KEY.equals(key)) reloadWords = true;
+        };
+        wordsPrefs.registerOnSharedPreferenceChangeListener(wordsListener);
         if (!startAsForeground()) {
             stopSelf();
             return;
@@ -162,7 +158,7 @@ public class WakeWordService extends Service {
             stopSelf();
             return;
         }
-        paused = appActive || audioBusy;
+        paused = audioBusy;
         worker = new Thread(this::runLoop, "shubu-kws");
         worker.setDaemon(true);
         worker.start();
@@ -217,8 +213,8 @@ public class WakeWordService extends Service {
                 }
                 if (stopped) break;
 
-                // The app is paused while it is in front, so an edit to the custom
-                // wake words is picked up here, just before the microphone reopens.
+                // Pick up custom wake-word edits here: the prefs listener flags
+                // the loop, and a pause also lands at this point before reopening.
                 String nowCustomWords = readCustomWords();
                 if (!nowCustomWords.equals(loadedCustomWords)) {
                     log("custom wake words changed; reloading KWS");
@@ -234,6 +230,7 @@ public class WakeWordService extends Service {
                         return;
                     }
                 }
+                reloadWords = false;
 
                 log("opening AudioRecord");
                 AndroidRec rec = openRecorder();
@@ -247,7 +244,7 @@ public class WakeWordService extends Service {
                     rec.audio.startRecording();
                     log("recording started");
                     boolean detected = false;
-                    while (!stopped && !paused) {
+                    while (!stopped && !paused && !reloadWords) {
                         int n = rec.audio.read(buffer, 0, buffer.length);
                         if (n <= 0) continue;
                         for (int i = 0; i < n; i++) samples[i] = buffer[i] / 32768.0f;
@@ -578,6 +575,10 @@ public class WakeWordService extends Service {
     public void onDestroy() {
         stopped = true;
         paused = false;
+        if (wordsListener != null) {
+            getSharedPreferences(PREFS_NAME, MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(wordsListener);
+            wordsListener = null;
+        }
         handler.removeCallbacks(wakeStartFallback);
         synchronized (lock) {
             lock.notifyAll();

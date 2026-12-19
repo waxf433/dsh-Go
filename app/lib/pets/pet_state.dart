@@ -313,7 +313,6 @@ class PetState {
     this.packId = noPetId,
     this.size = PetSize.medium,
     this.bodyHeight = 30,
-    this.quiet = false,
     this.reduceMotion = false,
     this.canStop = false,
     this.hosts = const [],
@@ -328,7 +327,7 @@ class PetState {
   /// host, capped at 3); juggling 1–2 (running subagents).
   final int tier;
 
-  /// Null in quiet mode, or when there is nothing to say.
+  /// Null when there is nothing to say.
   final PetBubble? bubble;
 
   /// The most relevant conversation (docs/design/pets.md §2.7): one waiting
@@ -350,8 +349,6 @@ class PetState {
   /// Body height, dp: [size]'s, or the 自定义 one.
   final double bodyHeight;
 
-  /// 安静模式: moves only, no bubbles.
-  final bool quiet;
   final bool reduceMotion;
 
   /// [target] runs on the host in use: the floating pet's 「停止当前任务」.
@@ -378,7 +375,6 @@ class PetState {
     'packId': packId,
     'size': size.name,
     if (size == PetSize.custom) 'bodyHeight': bodyHeight,
-    'quiet': quiet,
     'reduceMotion': reduceMotion,
     'canStop': canStop,
     'hosts': [for (final h in hosts) h.toMap()],
@@ -399,7 +395,6 @@ class PetState {
       other.packId == packId &&
       other.size == size &&
       other.bodyHeight == bodyHeight &&
-      other.quiet == quiet &&
       other.reduceMotion == reduceMotion &&
       other.canStop == canStop &&
       listEquals(other.hosts, hosts) &&
@@ -418,7 +413,6 @@ class PetState {
     packId,
     size,
     bodyHeight,
-    quiet,
     reduceMotion,
     canStop,
     Object.hashAll(hosts),

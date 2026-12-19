@@ -1042,11 +1042,11 @@ class IdentityBar extends StatelessWidget {
     final l10n = context.l10n;
     final pets = onPets;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(10, 9, 10, 13),
+      padding: const EdgeInsets.fromLTRB(10, 9, 10, 22),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          if (pets != null) ...[
+          if (pets != null)
             ModuleIconButton(
               key: const ValueKey('identity-pets'),
               icon: AppIcons.pet,
@@ -1054,8 +1054,6 @@ class IdentityBar extends StatelessWidget {
               onTap: pets,
               size: keySize,
             ),
-            const SizedBox(width: 14),
-          ],
           ModuleIconButton(
             key: const ValueKey('identity-settings'),
             icon: AppIcons.settings,
