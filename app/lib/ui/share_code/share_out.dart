@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../share_code/share_codec.dart';
 import '../../state/artifacts.dart' show FilesChannel, filesChannelProvider;
@@ -74,6 +75,17 @@ class ShareOut {
 
   /// Into `Download/DSH-Go`; returns where it landed.
   Future<String> save(String name, String content) async {
+    final prefs = await SharedPreferences.getInstance();
+    final backupDir = prefs.getString('shubu.backup_dir');
+    if (backupDir != null && backupDir.isNotEmpty) {
+      try {
+        final dir = Directory(backupDir);
+        await dir.create(recursive: true);
+        final file = File('${dir.path}/$name');
+        await file.writeAsString(content, flush: true);
+        return file.path;
+      } catch (_) {}
+    }
     final dir = await Directory('${(await _cacheRoot()).path}/share_code').create(recursive: true);
     // A dismissed sheet may reopen while the native worker still reads its source.
     final operation = await dir.createTemp('save-');

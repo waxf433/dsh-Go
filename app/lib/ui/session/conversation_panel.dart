@@ -85,21 +85,18 @@ class PanelShortcuts extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(10, 8, 10, 20),
-      // Every shortcut ticked on a narrow phone doesn't fit on one line.
-      child: Wrap(
-        alignment: WrapAlignment.spaceEvenly,
-        spacing: 12,
-        runSpacing: 10,
+      padding: const EdgeInsets.fromLTRB(10, 8, 10, 30),
+      child: Column(
         children: [
-          for (final destination in destinations)
-            PanelKey(
+          for (final destination in destinations) ...[
+            ModuleBarButton(
               key: ValueKey('quick-panel-${destination.name}'),
               icon: destination.icon,
               label: destination.label(l10n),
               onTap: () => onOpen(destination),
-              module: true,
             ),
+            if (destination != destinations.last) const SizedBox(height: 8),
+          ],
         ],
       ),
     );

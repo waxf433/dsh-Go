@@ -2104,6 +2104,16 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
       risk: !pillsBesideStrip,
     );
     final headerHeight = ChatChrome.headerHeightOf(context, typing: typing);
+    // The empty screen is blank once everything is connected: the greeting,
+    // suggestions and chips are gone. Keep the state action only when there is
+    // something to fix (offline, starting, tidying, no engine).
+    final showChatHelp =
+        !connected ||
+        starting ||
+        tidying ||
+        idle != null ||
+        (conn != null && !conn.hasDsh) ||
+        connAsync.hasError;
 
     Widget backdrop(Widget child) {
       final framed = widget.backdrop ? WallpaperBackdrop(child: child) : child;
@@ -2140,7 +2150,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                                 // The on-device engine stopped on its
                                 // own (a remote host has its own errors).
                                 if (failureCard) const EngineFailureCard(padding: EdgeInsets.fromLTRB(16, 0, 16, 20)),
-                                ChatEmptyState(
+                                if (showChatHelp)
+                                  ChatEmptyState(
                                   connected: connected,
                                   suggestions: ref.watch(settingsProvider.select((s) => s.chatSuggestions))
                                       ? defaultSuggestions
@@ -2594,6 +2605,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                         ),
                       ),
                     ),
+                  if (!isDesktop &&
+                      (sessionId == null || idleBlank) &&
+                      !showChatHelp &&
+                      MediaQuery.viewInsetsOf(context).bottom == 0)
+                    SizedBox(height: MediaQuery.sizeOf(context).height * 0.20),
                 ],
               ),
             ),

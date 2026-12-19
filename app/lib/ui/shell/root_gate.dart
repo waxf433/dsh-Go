@@ -28,7 +28,6 @@ import '../../state/settings_state.dart';
 import '../../state/ui_mode_state.dart';
 import '../../ui_config/ui_skill.dart';
 import '../../usage/usage_stats.dart';
-import '../common/usage_privacy_notice.dart';
 import '../onboarding/onboarding_flow.dart';
 import '../onboarding/setup_progress.dart';
 import '../remote/remote_screen.dart';
@@ -38,22 +37,15 @@ import 'brand_mark.dart';
 
 /// Where a launch should start, given what is installed and configured.
 ///
-/// - Truly fresh install (nothing installed, not declined, no resumed setup,
-///   and welcome unseen) → welcome, followed by the official-channels notice.
-/// - Official-channels notice unseen (fresh install after welcome, or an
-///   existing install launching after upgrading to this release), unless an
-///   unpack is already underway → official channels notice.
-/// - First run on this phone, set up while the runtime unpacked
-///   ([OnboardingPrefs.setupStep]) and not over yet → back to that page; the
-///   connection page only while nothing is connected, the waiting page only
-///   while the runtime is not there.
+/// - First run (runtime missing and not declined) → runtime choice.
+/// - First run set up while the runtime unpacked and not over yet → resume on
+///   the permission quick-jump page, or the waiting page while the runtime is
+///   missing.
 /// - Runtime mid-install → setup, which carries on.
 /// - The app runs without the runtime ([OnboardingPrefs.localDeclined]: a
 ///   remote host instead, or uninstalled) → home.
 /// - Runtime outdated or missing → setup (asks 本机 or 远程主机 when nothing
 ///   older is installed).
-/// - Runtime ready but nothing to talk to (no DeepSeek key, no custom provider
-///   on the local engine), and the user never chose "稍后设置" → key entry.
 /// - Otherwise → home (`null`).
 OnboardingStep? initialOnboardingStep({
   required RuntimeStatus status,
@@ -61,8 +53,8 @@ OnboardingStep? initialOnboardingStep({
   required OnboardingPrefs prefs,
   bool hasCustomProvider = false,
 }) {
-  // The phone's set-up unpacks a Linux guest and asks for a key; a computer has neither, and
-  // its own first run is the desktop app's (docs/design/desktop.md).
+  // The phone's set-up unpacks a Linux guest; a computer has neither, and its
+  // own first run is the desktop app's (docs/design/desktop.md).
   if (isDesktop) return null;
   final installedCurrent = status.installedVersion != null && status.installedVersion == status.bundledVersion;
   final needsRuntime = switch (status.phase) {
@@ -70,24 +62,13 @@ OnboardingStep? initialOnboardingStep({
     RuntimePhase.error => !installedCurrent,
     _ => false,
   };
-  final freshWelcome =
-      needsRuntime && !prefs.localDeclined && prefs.setupStep == null && runtimeStepAsks(status) && !prefs.welcomeSeen;
-  if (freshWelcome) return OnboardingStep.welcome;
-  if (!prefs.officialChannelsSeen && status.phase != RuntimePhase.installing) {
-    return OnboardingStep.officialChannels;
-  }
   // Only a first install (nothing older to upgrade) that was not given up for
-  // a remote host.
+  // a remote host resumes the interrupted set-up page.
   if (prefs.setupStep case final resume?
       when !prefs.localDeclined && (installedCurrent || status.installedVersion == null)) {
-    final connected = hasApiKey || hasCustomProvider || prefs.keySkipped;
-    return switch (resume) {
-      SetupStep.slim => OnboardingStep.slim,
-      SetupStep.appearance => OnboardingStep.appearance,
-      SetupStep.access => OnboardingStep.access,
-      SetupStep.connect when !connected => OnboardingStep.apiKey,
-      _ => needsRuntime ? OnboardingStep.finishing : null,
-    };
+    return resume == SetupStep.finishing
+        ? (needsRuntime ? OnboardingStep.finishing : OnboardingStep.access)
+        : OnboardingStep.access;
   }
   if (needsRuntime) {
     // An install that was running when the app went away carries on.
@@ -96,7 +77,6 @@ OnboardingStep? initialOnboardingStep({
     if (prefs.localDeclined) return null;
     return OnboardingStep.runtime;
   }
-  if (!hasApiKey && !hasCustomProvider && !prefs.keySkipped) return OnboardingStep.apiKey;
   return null;
 }
 
@@ -175,37 +155,7 @@ class _RootGateState extends ConsumerState<RootGate> {
     setState(() => _step = step);
   }
 
-  void _afterOfficialChannels() {
-    unawaited(_prefs.markOfficialChannelsSeen());
-    final settings = ref.read(settingsProvider);
-    final status = ref.read(localRuntimeProvider).status;
-    final prefs = ref.read(onboardingPrefsProvider).copyWith(officialChannelsSeen: true);
-    _chooseRuntime = runtimeStepAsks(status);
-    final next = initialOnboardingStep(
-      status: status,
-      hasApiKey: settings.hasApiKey,
-      hasCustomProvider: settings.customProviderIds.isNotEmpty,
-      prefs: prefs,
-    );
-    if (_chooseRuntime && next != null) ref.read(localFootprintProvider);
-    if (next == null) {
-      ref.read(launchNoticeShownProvider.notifier).set(true);
-    }
-    _goTo(next);
-    if (prefs.setupStep != null) _resumeBeside(prefs.setupStep, status);
-  }
-
   void _afterRuntime() {
-    // Boot DSH in the background while the user deals with the key.
-    _autoStartDone = true;
-    unawaited(EngineControl.ensureStarted(_container));
-    final settings = ref.read(settingsProvider);
-    final prefs = ref.read(onboardingPrefsProvider);
-    _goTo(settings.hasModelAccess || prefs.keySkipped ? null : OnboardingStep.apiKey);
-  }
-
-  void _afterKey() {
-    if (_beside) return _finishBeside();
     _autoStartDone = true;
     unawaited(EngineControl.ensureStarted(_container));
     _goTo(null);
@@ -238,30 +188,14 @@ class _RootGateState extends ConsumerState<RootGate> {
   void _chooseLocal() {
     _observeSetup(UsageOperation.onboardingLocal);
     _beside = true;
-    unawaited(_prefs.setSetupStep(SetupStep.slim));
-    _startUnpack();
-    _goTo(OnboardingStep.slim);
-    unawaited(showUsagePrivacyNotice(context, platform: ref.read(operatingSystemProvider)));
-  }
-
-  /// Past 要精简一点吗: on with the setup beside the unpack, or home from a
-  /// remote host.
-  void _afterSlim() {
-    if (!_beside) return _goTo(null);
-    unawaited(_prefs.setSetupStep(SetupStep.appearance));
-    _goTo(OnboardingStep.appearance);
-  }
-
-  void _afterAppearance() {
     unawaited(_prefs.setSetupStep(SetupStep.access));
+    _startUnpack();
     _goTo(OnboardingStep.access);
   }
 
   void _afterAccess() {
-    final connected = ref.read(settingsProvider).hasModelAccess || ref.read(onboardingPrefsProvider).keySkipped;
-    if (connected) return _finishBeside();
-    unawaited(_prefs.setSetupStep(SetupStep.connect));
-    _goTo(OnboardingStep.apiKey);
+    if (_beside) return _finishBeside();
+    _goTo(null);
   }
 
   /// Everything set: home if the runtime is there, else wait for it.
@@ -280,9 +214,7 @@ class _RootGateState extends ConsumerState<RootGate> {
   void _afterFinishing() {
     _startEngineBeside();
     _leaveBeside();
-    final settings = ref.read(settingsProvider);
-    final prefs = ref.read(onboardingPrefsProvider);
-    _goTo(settings.hasModelAccess || prefs.keySkipped ? null : OnboardingStep.apiKey);
+    _goTo(null);
   }
 
   void _leaveBeside() {
@@ -315,7 +247,7 @@ class _RootGateState extends ConsumerState<RootGate> {
     // notifications once the channels exist, before the first reply lands.
     unawaited(ref.read(notifyChannelProvider).status().then<void>((_) {}, onError: (_) {}));
     _autoStartDone = true;
-    _goTo(fromChoice ? OnboardingStep.slim : null);
+    _goTo(fromChoice ? OnboardingStep.access : null);
   }
 
   /// 「和角色聊天」: 酒馆 talks to the model itself, so it needs neither the
@@ -363,11 +295,7 @@ class _RootGateState extends ConsumerState<RootGate> {
   void _resumeBeside(SetupStep? saved, RuntimeStatus status) {
     if (saved == null) return;
     _beside = switch (_step) {
-      OnboardingStep.slim ||
-      OnboardingStep.appearance ||
-      OnboardingStep.access ||
-      OnboardingStep.apiKey ||
-      OnboardingStep.finishing => true,
+      OnboardingStep.access || OnboardingStep.finishing => true,
       _ => false,
     };
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -475,7 +403,7 @@ class _RootGateState extends ConsumerState<RootGate> {
         _chooseRuntime = !isDesktop && runtimeStepAsks(runtimeStatus!);
         // The choice shows what installing costs: read it before it opens.
         if (_chooseRuntime && _step != null) ref.read(localFootprintProvider);
-        if (!isDesktop && _step != OnboardingStep.officialChannels) {
+        if (!isDesktop) {
           _resumeBeside(onboardingPrefs!.setupStep, runtimeStatus!);
         }
       }
@@ -487,20 +415,10 @@ class _RootGateState extends ConsumerState<RootGate> {
           beside: _beside,
           onLocal: _chooseRuntime ? _chooseLocal : null,
           onTavern: _chooseRuntime ? _chooseTavern : null,
-          onSlimDone: _afterSlim,
-          onAppearanceDone: _afterAppearance,
           onAccessDone: _afterAccess,
           onFinished: _afterFinishing,
           onRemote: _useRemote,
-          onWelcomeDone: () {
-            unawaited(ref.read(onboardingPrefsProvider.notifier).markWelcomeSeen());
-            _chooseRuntime = runtimeStepAsks(ref.read(localRuntimeProvider).status);
-            final seen = ref.read(onboardingPrefsProvider).officialChannelsSeen;
-            _goTo(seen ? OnboardingStep.runtime : OnboardingStep.officialChannels);
-          },
-          onOfficialChannelsDone: _afterOfficialChannels,
           onRuntimeDone: _afterRuntime,
-          onKeyDone: _afterKey,
         );
       } else {
         if (!isDesktop && !_autoStartDone) {

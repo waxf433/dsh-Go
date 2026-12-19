@@ -5,6 +5,9 @@ name: Build Shubu side APK
 
 on:
   workflow_dispatch:
+  schedule:
+    # Weekly automatic build (Monday 03:00 UTC / 11:00 Asia/Shanghai).
+    - cron: '0 3 * * 1'
   push:
     branches:
       - shubu

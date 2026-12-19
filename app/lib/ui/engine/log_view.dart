@@ -79,7 +79,7 @@ class LogView extends StatelessWidget {
 /// │ [gateway] listening on 127.0.0.1…   │
 /// ╰──────────────────────────────────────╯
 /// ```
-class TerminalCard extends StatelessWidget {
+class TerminalCard extends StatefulWidget {
   const TerminalCard({
     super.key,
     required this.title,
@@ -89,6 +89,7 @@ class TerminalCard extends StatelessWidget {
     this.command,
     this.countLabel,
     this.shareSubject,
+    this.collapsible = false,
   });
 
   final String title;
@@ -104,6 +105,8 @@ class TerminalCard extends StatelessWidget {
   /// Fixed height; null fills the parent.
   final double? height;
   final String? emptyText;
+  /// When true the log starts collapsed; tapping the header expands it.
+  final bool collapsible;
 
   /// The dark semantic colours of the current palette: the card is dark in
   /// both themes, its neutrals follow the palette.
@@ -111,9 +114,29 @@ class TerminalCard extends StatelessWidget {
       DshColors.forAccent(Brightness.dark, DshSurfaces.of(context).accent);
 
   @override
+  State<TerminalCard> createState() => _TerminalCardState();
+}
+
+class _TerminalCardState extends State<TerminalCard> {
+  late bool _expanded;
+
+  @override
+  void initState() {
+    super.initState();
+    _expanded = !widget.collapsible;
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final colors = colorsOf(context);
+    final colors = TerminalCard.colorsOf(context);
+    final title = widget.title;
+    final lines = widget.lines;
+    final command = widget.command;
+    final height = widget.height;
+    final emptyText = widget.emptyText;
+    final countLabel = widget.countLabel;
+    final shareSubject = widget.shareSubject;
     final background = TerminalPalette.of(context).background;
     final theme = Theme.of(context);
     final muted = colors.textTertiary;
@@ -141,9 +164,12 @@ class TerminalCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 6, 5, 0),
-              child: Row(
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: widget.collapsible ? () => setState(() => _expanded = !_expanded) : null,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 6, 5, 0),
+                child: Row(
                 children: [
                   Text(title, style: theme.textTheme.titleSmall?.copyWith(color: colors.codeWellFg)),
                   const SizedBox(width: 8),
@@ -164,9 +190,20 @@ class TerminalCard extends StatelessWidget {
                         ? null
                         : () => LogActions.share(lines, subject: shareSubject ?? l10n.phoneLogShareTitle),
                   ),
+                  if (widget.collapsible)
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: Icon(
+                        _expanded ? Icons.expand_less : Icons.expand_more,
+                        size: 20,
+                        color: muted,
+                      ),
+                    ),
                 ],
               ),
             ),
+            ),
+            if (_expanded) ...[
             if (command case final command?)
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
@@ -185,10 +222,12 @@ class TerminalCard extends StatelessWidget {
                 child: LogView(lines: lines, emptyText: emptyText, terminal: true),
               ),
             ),
+            ],
           ],
         ),
       ),
     );
+    if (!_expanded) return card;
     return height == null ? card : SizedBox(height: height, child: card);
   }
 }

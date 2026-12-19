@@ -1,22 +1,20 @@
-// First run, step 3 of 4 on this phone, while the runtime unpacks: what DSH Go
-// should do, then each permission it needs, one at a time, then where they all ended up.
+// First run's permission page: the quick-jump summary. Default features are
+// full (everything this phone offers); the page only jumps to each permission
+// and applies the safe defaults, with no feature pick or step-by-step walk.
 
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show setEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
 import '../../state/access_state.dart';
 import '../../state/android_features.dart';
-import '../access/access_pick_page.dart';
+import '../../state/phone_state.dart';
 import '../access/access_summary_page.dart';
-import '../access/access_walk.dart';
 import 'onboarding_scaffold.dart';
 
-/// 想让 DSH Go 帮你做哪些事 → 逐项开启 → 汇总. 跳过 on the first page goes on
-/// with nothing changed. The picks are kept until the step is over, so a
-/// launch after the app was killed in system settings comes back to the walk.
 class AccessStepPage extends ConsumerStatefulWidget {
   const AccessStepPage({super.key, required this.onDone});
 
@@ -27,24 +25,45 @@ class AccessStepPage extends ConsumerStatefulWidget {
 }
 
 class _AccessStepPageState extends ConsumerState<AccessStepPage> {
-  bool _summary = false;
-  bool _walkedOnce = false;
+  bool _preparing = false;
+  bool _ready = false;
   bool _finishing = false;
 
-  Future<void> _walked() async {
-    if (_walkedOnce) return;
-    _walkedOnce = true;
-    final readings = await ref.read(accessReadingsProvider.notifier).refresh();
-    if (!mounted) return;
-    // Nothing to sum up: 系统操作 alone asks the phone for nothing.
-    if (accessWalk(ref.read(accessSetupProvider).features ?? const {}, readings.vendor).isEmpty) return _finish();
-    setState(() => _summary = true);
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _prepare());
   }
 
-  /// 继续: what was picked goes on as the summary is left, so an item turned
-  /// on from it counts ([AccessSetupController.finish]). If that fails (the
-  /// readings could not be taken) the step is not over and nothing is lost:
-  /// it says so with 重试 (over 继续 while it shows), and 继续 works again.
+  Future<void> _prepare() async {
+    if (_preparing) return;
+    _preparing = true;
+    try {
+      final setup = ref.read(accessSetupProvider);
+      if (!setup.loaded) {
+        _preparing = false;
+        return;
+      }
+      final os = ref.read(operatingSystemProvider);
+      final all = accessFeaturesFor(os);
+      // Full feature set by default. 手机操控 stays off until its disclosure
+      // is accepted (settings shows the prompt when it is turned on), while the
+      // permission row still appears on this page.
+      final phoneOk = ref.read(phoneProvider).disclosureAccepted;
+      final apply = <AccessFeature>{
+        for (final feature in all)
+          if (feature != AccessFeature.phone || phoneOk) feature,
+      };
+      if (setup.features == null || !setEquals(setup.features, apply)) {
+        await ref.read(accessSetupProvider.notifier).choose(apply);
+      }
+      if (!mounted) return;
+      setState(() => _ready = true);
+    } finally {
+      _preparing = false;
+    }
+  }
+
   Future<void> _finish() async {
     if (_finishing) return;
     _finishing = true;
@@ -59,7 +78,6 @@ class _AccessStepPageState extends ConsumerState<AccessStepPage> {
           ..showSnackBar(
             SnackBar(
               content: Text(l10n.accessFinishFailed),
-              // Goes by itself: 继续 underneath does the same.
               persist: false,
               duration: const Duration(seconds: 6),
               action: SnackBarAction(label: l10n.commonRetry, onPressed: () => unawaited(_finish())),
@@ -74,37 +92,31 @@ class _AccessStepPageState extends ConsumerState<AccessStepPage> {
   @override
   Widget build(BuildContext context) {
     final setup = ref.watch(accessSetupProvider);
-    final readings = ref.watch(accessReadingsProvider).value;
-    final features = setup.features;
-    final Widget page;
-    if (setup.loaded && features == null) {
-      // The pick needs nothing from the phone (mobile data, if known, shows when read).
-      page = AccessPickPage(
-        key: const ValueKey('pick'),
-        onPicked: (picked, phoneMode) =>
-            unawaited(ref.read(accessSetupProvider.notifier).choose(picked, phoneMode: phoneMode)),
-        onSkip: widget.onDone,
-      );
-    } else if (features == null || readings == null) {
-      page = const OnboardingScaffold(key: ValueKey('loading'), children: [SizedBox.shrink()]);
-    } else {
-      final items = accessWalk(features, readings.vendor);
-      page = _summary
-          ? AccessSummaryPage(
-              key: const ValueKey('summary'),
-              items: items,
-              voice: features.contains(AccessFeature.voice) && accessVoiceDownloads(ref.watch(operatingSystemProvider)),
-              onDone: () => unawaited(_finish()),
-            )
-          : AccessWalk(
-              key: const ValueKey('walk'),
-              items: items,
-              vendor: readings.vendor,
-              skipped: setup.skipped,
-              onSkip: (item) => unawaited(ref.read(accessSetupProvider.notifier).skip(item)),
-              onDone: () => unawaited(_walked()),
-            );
+    if (!setup.loaded) {
+      return const OnboardingScaffold(key: ValueKey('loading'), children: [SizedBox.shrink()]);
     }
-    return OnboardingSwitcher(child: page);
+    if (!_ready) {
+      if (!_preparing) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) unawaited(_prepare());
+        });
+      }
+      return const OnboardingScaffold(key: ValueKey('loading'), children: [SizedBox.shrink()]);
+    }
+    final readings = ref.watch(accessReadingsProvider).value;
+    if (readings == null) {
+      return const OnboardingScaffold(key: ValueKey('loading'), children: [SizedBox.shrink()]);
+    }
+    final os = ref.watch(operatingSystemProvider);
+    final features = accessFeaturesFor(os);
+    final items = accessWalk(features, readings.vendor);
+    return OnboardingSwitcher(
+      child: AccessSummaryPage(
+        key: const ValueKey('summary'),
+        items: items,
+        voice: features.contains(AccessFeature.voice) && accessVoiceDownloads(os),
+        onDone: () => unawaited(_finish()),
+      ),
+    );
   }
 }

@@ -9,7 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../l10n/l10n.dart';
 import '../../state/chat_reveal.dart';
 import '../../state/quick_panel_state.dart';
-import '../common/pressable.dart';
+import '../common/module_icon_button.dart';
 import '../session/agent_conversation_panel.dart';
 import '../session/conversation_overview.dart' show ConversationPanelClose;
 import '../session/conversation_panel.dart';
@@ -115,11 +115,23 @@ class QuickPanel extends ConsumerWidget {
                 ),
               ),
               Expanded(
-                child: ListView(
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                  children: [
-                    for (final destination in items) _Row(destination: destination, onTap: () => onOpen(destination)),
-                  ],
+                child: Align(
+                  alignment: Alignment.bottomCenter,
+                  child: ListView(
+                    shrinkWrap: true,
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    children: [
+                      for (final destination in items) ...[
+                        ModuleBarButton(
+                          key: ValueKey('quick-panel-${destination.name}'),
+                          icon: destination.icon,
+                          label: destination.label(l10n),
+                          onTap: () => onOpen(destination),
+                        ),
+                        if (destination != items.last) const SizedBox(height: 8),
+                      ],
+                    ],
+                  ),
                 ),
               ),
               Padding(
@@ -135,55 +147,5 @@ class QuickPanel extends ConsumerWidget {
       ),
     );
     return SlidingGlass(motion: motion, tier: GlassTier.sheet, borderRadius: _radius, child: content);
-  }
-}
-
-/// A row on the drawer's grid: the highlight's edge at 10, the glyph at 20.
-class _Row extends StatelessWidget {
-  const _Row({required this.destination, required this.onTap});
-
-  final DrawerDestination destination;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final label = destination.label(context.l10n);
-    return Semantics(
-      button: true,
-      label: label,
-      onTap: onTap,
-      excludeSemantics: true,
-      child: Pressable(
-        scale: 0.985,
-        behavior: HitTestBehavior.translucent,
-        child: InkWell(
-          key: ValueKey('quick-panel-${destination.name}'),
-          onTap: onTap,
-          splashFactory: rowSplash(context),
-          customBorder: Squircle.border(AppShape.md),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 48),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              child: Row(
-                children: [
-                  Icon(destination.icon, size: 20, color: theme.colorScheme.onSurfaceVariant),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
-                      label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodyLarge?.copyWith(fontSize: 15, height: 1.4),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
   }
 }

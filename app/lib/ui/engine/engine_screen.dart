@@ -178,17 +178,6 @@ class EngineScreen extends ConsumerWidget {
                   },
               ],
             ),
-            if (!missing)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-                child: Consumer(
-                  builder: (context, ref, _) => TerminalCard(
-                    title: l10n.phoneEngineLogs,
-                    lines: ref.watch(localRuntimeLogsProvider),
-                    height: logHeight,
-                  ),
-                ),
-              ),
             // Their home is 设置; the way in from here keeps the name.
             SettingsSection(
               title: l10n.commonMore,
@@ -233,6 +222,18 @@ class EngineScreen extends ConsumerWidget {
                   _ResetRow(enabled: !status.phase.isBusy && !status.rootMaintenanceEnabled),
                   LocalUninstallRow(enabled: !status.phase.isBusy && !status.rootMaintenanceEnabled),
                 ],
+              ),
+            if (!missing)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                child: Consumer(
+                  builder: (context, ref, _) => TerminalCard(
+                    title: l10n.phoneEngineLogs,
+                    lines: ref.watch(localRuntimeLogsProvider),
+                    height: logHeight,
+                    collapsible: true,
+                  ),
+                ),
               ),
           ],
         ),
