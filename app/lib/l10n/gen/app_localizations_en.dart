@@ -1258,7 +1258,7 @@ class L10nEn extends L10n {
   String get activityTraceOutputLimit => 'Output limit reached';
 
   @override
-  String get activityTraceEngineRestarted => 'Interrupted by engine restart';
+  String get activityTraceEngineRestarted => 'Turn interrupted';
 
   @override
   String get activityTraceBlocked => 'Blocked';
@@ -2346,6 +2346,133 @@ class L10nEn extends L10n {
 
   @override
   String get agentLoginFailed => 'Sign-in didn\'t go through';
+
+  @override
+  String get agentBackendChecking => 'Checking…';
+
+  @override
+  String get agentBackendBroken => 'Check failed';
+
+  @override
+  String get agentBackendNeedsComponent => 'CLI found · needs component';
+
+  @override
+  String get agentScanRescan => 'Rescan';
+
+  @override
+  String get agentScanRescanning => 'Scanning…';
+
+  @override
+  String get agentScanCliGroup => 'CLI and path';
+
+  @override
+  String get agentScanExecutablePath => 'Executable path';
+
+  @override
+  String get agentScanSourceOverride => 'Custom path';
+
+  @override
+  String get agentScanSourceEnv => 'Environment';
+
+  @override
+  String get agentScanSourceNative => 'Native install';
+
+  @override
+  String get agentScanOffPathTag => 'Off-PATH';
+
+  @override
+  String get agentScanOffPathHint =>
+      'Found in a standard tool folder outside your terminal PATH. DSH Go can still run it directly.';
+
+  @override
+  String agentScanNeedsComponentHint(String name) {
+    return '$name CLI is installed; install the runtime component to use it in DSH Go.';
+  }
+
+  @override
+  String get agentScanInstallComponent => 'Install component';
+
+  @override
+  String get agentScanBrokenFallback =>
+      'The binary was found, but checking it failed. Retry scanning or set the executable path below.';
+
+  @override
+  String get agentScanCustomPath => 'Custom CLI path';
+
+  @override
+  String get agentScanAutoDetect => 'Auto-detect';
+
+  @override
+  String get agentScanCustomPathHint => 'Enter the full path to the executable. Leave empty to restore auto-detection.';
+
+  @override
+  String get agentScanBrowseFile => 'Browse';
+
+  @override
+  String get agentScanSaveAndCheck => 'Save and check';
+
+  @override
+  String get agentScanResetAuto => 'Reset to auto-detect';
+
+  @override
+  String get agentScanPathSaved => 'CLI path updated';
+
+  @override
+  String get agentScanPathReset => 'Restored auto-detection';
+
+  @override
+  String get agentScanManualConfig => 'Configure engine path';
+
+  @override
+  String get agentScanManualConfigHint => 'Set the executable path on this host for Claude, Codex, and more';
+
+  @override
+  String get agentWslTitle => 'WSL';
+
+  @override
+  String get agentWslScanToggle => 'Scan CLIs in WSL';
+
+  @override
+  String get agentWslNoAutoWake =>
+      'Only running distros are scanned. Sleeping distros show their last snapshot and won\'t be woken automatically.';
+
+  @override
+  String get agentWslRunning => 'Running';
+
+  @override
+  String get agentWslAsleep => 'Asleep · cached';
+
+  @override
+  String get agentWslNoClis => 'No agent CLIs found';
+
+  @override
+  String get agentWslNoDistros => 'No WSL distributions found';
+
+  @override
+  String get agentWslFoundIn => 'Found in WSL';
+
+  @override
+  String agentWslToggleFailed(String detail) {
+    return 'Couldn\'t update WSL scan: $detail';
+  }
+
+  @override
+  String get agentStartupTitle => 'Default startup agent';
+
+  @override
+  String get agentStartupSubtitle => 'Engine opened on app launch';
+
+  @override
+  String get agentStartupNote => 'Saved per host. Switching chats or opening history won\'t overwrite this.';
+
+  @override
+  String get agentStartupLastUsed => 'Follow last used';
+
+  @override
+  String get agentStartupLastUsedSubtitle => 'Reopen whichever engine you used last';
+
+  @override
+  String get agentStartupUnavailable => 'Not currently detected';
 
   @override
   String get channelOfficial => 'Official sign-in';
@@ -7286,7 +7413,7 @@ class L10nEn extends L10n {
   String get chatTurnBlocked => 'This turn was blocked';
 
   @override
-  String get chatTurnEngineRestarted => 'The engine restarted, interrupting this turn';
+  String get chatTurnEngineRestarted => 'This turn was interrupted, or is still running in another engine process';
 
   @override
   String get chatSignInAgain => 'Sign in again';
@@ -11551,6 +11678,122 @@ class L10nEn extends L10n {
   String get desktopSoundsSection => 'Sounds';
 
   @override
+  String get desktopKeyPasteAttachment => 'Paste image or file';
+
+  @override
+  String get desktopDropTitle => 'Drop to attach';
+
+  @override
+  String desktopDropTitleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Drop to attach $count files',
+      one: 'Drop to attach 1 file',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get desktopDropHint => 'Images and files';
+
+  @override
+  String get desktopDropImagesOnlyHint => 'Images only here';
+
+  @override
+  String get desktopFoldersNotSupported => 'Folders can\'t be attached directly';
+
+  @override
+  String get desktopStepPrefs => 'Preferences';
+
+  @override
+  String get desktopBack => 'Back';
+
+  @override
+  String get desktopAutoStart => 'Start on sign-in';
+
+  @override
+  String get desktopAutoStartHint => 'Launch minimized to the system tray at Windows sign-in so this host stays ready';
+
+  @override
+  String get desktopReopenWizard => 'Reopen setup wizard';
+
+  @override
+  String get desktopReopenWizardHint =>
+      'Walk through local agents, preferences, phone pairing, and firewall setup again';
+
+  @override
+  String get desktopPrefsTitle => 'Tailor the desktop to your workflow';
+
+  @override
+  String get desktopPrefsText =>
+      'Preview the look and background habits live—you can adjust everything later in Settings.';
+
+  @override
+  String get desktopPrefsAutoUpdate => 'Check for desktop updates automatically';
+
+  @override
+  String get desktopPrefsAutoUpdateHint => 'Silently checks daily and supports one-click in-app updates';
+
+  @override
+  String desktopScanSummaryReady(int count) {
+    return '$count ready';
+  }
+
+  @override
+  String desktopScanSummaryInstallable(int count) {
+    return '$count installable';
+  }
+
+  @override
+  String desktopScanSummarySignIn(int count) {
+    return '$count need sign-in';
+  }
+
+  @override
+  String get desktopPhoneStepsTitle => 'Pair in three steps';
+
+  @override
+  String get desktopPhoneStep1 => 'Open DSH Go on your phone and go to Devices';
+
+  @override
+  String get desktopPhoneStep2 => 'Tap Scan and point the camera at the QR code';
+
+  @override
+  String get desktopPhoneStep3 => 'Connects directly on LAN and falls back to encrypted relay away from home';
+
+  @override
+  String get desktopFirewallAllowed => 'LAN inbound rule is allowed';
+
+  @override
+  String get desktopReadyCardAgents => 'Local agents';
+
+  @override
+  String get desktopReadyCardAgentsNone => 'Install anytime from Agents';
+
+  @override
+  String get desktopReadyCardDesktop => 'Desktop habits';
+
+  @override
+  String get desktopReadyCardPhone => 'Phone pairing';
+
+  @override
+  String get desktopReadyCardPhoneLater => 'Scan anytime from Devices';
+
+  @override
+  String desktopUpdateAvailablePill(String version) {
+    return 'Update $version available';
+  }
+
+  @override
+  String desktopUpdateReadyPill(String version) {
+    return 'Update $version ready';
+  }
+
+  @override
+  String get desktopWindowTrayHardwareRender => 'Restore hardware rendering & restart';
+
+  @override
   String get desktopWindowTrayOpen => 'Open';
 
   @override
@@ -11560,7 +11803,13 @@ class L10nEn extends L10n {
   String get desktopWindowTrayQuit => 'Quit';
 
   @override
+  String get desktopWindowTraySoftwareRender => 'Restart with software rendering';
+
+  @override
   String get desktopWindowTrayTip => 'DSH Go';
+
+  @override
+  String get desktopWindowTrayCheckUpdate => 'Check for updates';
 
   @override
   String get automaticDiagnosticsRecover => 'Recover local records';
@@ -15552,6 +15801,81 @@ class L10nEn extends L10n {
 
   @override
   String get hiveMsgSessionReset => 'New session started for this room';
+
+  @override
+  String roomSeatActions(String name) {
+    return 'Manage $name';
+  }
+
+  @override
+  String get roomManage => 'Manage room';
+
+  @override
+  String get roomSeatRename => 'Rename';
+
+  @override
+  String roomSeatRenameTitle(String name) {
+    return 'Rename $name';
+  }
+
+  @override
+  String get roomSeatRenameHint => 'Enter a new name';
+
+  @override
+  String get roomSeatRenameCaption => 'Leave blank to restore the default name; avoid spaces for @mentions';
+
+  @override
+  String get roomSeatRebind => 'Rebind to new session';
+
+  @override
+  String get roomSeatRebindAbout => 'Clear the current session link and continue in a fresh one next time';
+
+  @override
+  String get roomSeatRebindAgent => 'Switch to another agent';
+
+  @override
+  String get roomSeatRebindAgentAbout => 'Keep this seat and its history, and hand it to another online agent';
+
+  @override
+  String get roomSeatRemove => 'Remove from room';
+
+  @override
+  String roomSeatRemoveTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String get roomSeatRemoveBody =>
+      'Any in-progress tasks it holds will return to the board for others. Past room messages and its own chat history are kept.';
+
+  @override
+  String get roomSeatRemoveConfirm => 'Remove';
+
+  @override
+  String get roomDelete => 'Delete room';
+
+  @override
+  String roomDeleteTitle(String title) {
+    return 'Delete “$title”?';
+  }
+
+  @override
+  String get roomDeleteBody =>
+      'This stops active work in this room and deletes its discussion log, task board, and room attachments. Each agent\'s own chat history and workspace files are kept. This cannot be undone.';
+
+  @override
+  String get roomDeleteConfirm => 'Delete room';
+
+  @override
+  String get hivePairSshNode => 'Pair as computer';
+
+  @override
+  String get hivePairSshNodeAbout => 'Pair directly with this host\'s agent service for cross-device sync without SSH';
+
+  @override
+  String hivePairSshNodeDone(String name) {
+    return 'Paired $name';
+  }
 
   @override
   String get hostDetailsConnectionType => 'Connection type';
@@ -24272,12 +24596,22 @@ class L10nEn extends L10n {
   String get remoteAttachOnly => 'Attach only';
 
   @override
+  String get remoteAgentsOnly => 'Agents only';
+
+  @override
   String get remoteManagedHelp =>
       'Starts or reuses app-managed DSH. Never auto-replaces a live instance that can’t be reused.';
 
   @override
   String get remoteAttachOnlyHelp =>
       'Forwards to a fixed port on remote 127.0.0.1 only—never starts, stops, or restarts DSH.';
+
+  @override
+  String get remoteAgentsOnlyHelp =>
+      'Skip DSH and use the remote agent host only (Antigravity, Codex, Claude, Hive, etc.). Requires Node 22+.';
+
+  @override
+  String get remoteAgentsOnlyConnected => 'Connected over SSH (agents only)';
 
   @override
   String get remoteDshPort => 'Remote DSH port';
@@ -25354,6 +25688,18 @@ class L10nEn extends L10n {
 
   @override
   String get remotePrivateKey => 'Private key';
+
+  @override
+  String get remotePrivateKeySavedKeep => 'Private key saved (leave empty to keep)';
+
+  @override
+  String get remotePasswordSavedKeep => 'Password saved (leave empty to keep)';
+
+  @override
+  String get remotePassphraseSavedKeep => 'Passphrase saved (leave empty to keep)';
+
+  @override
+  String get remoteAttachTokenSavedKeep => 'Launch token saved (leave empty to keep)';
 
   @override
   String get remoteShow => 'Show';
@@ -29560,7 +29906,7 @@ class L10nEn extends L10n {
   String get stateAlertTurnBlocked => 'This turn was blocked';
 
   @override
-  String get stateAlertEngineRestarted => 'Interrupted · Engine restarted';
+  String get stateAlertEngineRestarted => 'Interrupted · Turn did not finish';
 
   @override
   String get stateAlertMissingKey => 'Error · No API key set';
@@ -35304,6 +35650,16 @@ class L10nEn extends L10n {
   String updateDownloadingPercent(int percent) {
     return 'Downloading $percent%';
   }
+
+  @override
+  String get updateDesktopInstallRestart => 'Install & restart';
+
+  @override
+  String get updateDesktopInstallingNote =>
+      'Launching the installer. The app will close and reopen automatically once updated.';
+
+  @override
+  String get updateDesktopOpenInstaller => 'Open installer manually';
 
   @override
   String get usageStatsTitle => 'Send anonymous usage stats';

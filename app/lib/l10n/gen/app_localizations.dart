@@ -2554,7 +2554,7 @@ abstract class L10n {
   /// No description provided for @activityTraceEngineRestarted.
   ///
   /// In zh, this message translates to:
-  /// **'引擎重启，已中断'**
+  /// **'本轮已中断'**
   String get activityTraceEngineRestarted;
 
   /// No description provided for @activityTraceBlocked.
@@ -4230,6 +4230,246 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'这次没能登录'**
   String get agentLoginFailed;
+
+  /// No description provided for @agentBackendChecking.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在检测…'**
+  String get agentBackendChecking;
+
+  /// No description provided for @agentBackendBroken.
+  ///
+  /// In zh, this message translates to:
+  /// **'检测异常'**
+  String get agentBackendBroken;
+
+  /// No description provided for @agentBackendNeedsComponent.
+  ///
+  /// In zh, this message translates to:
+  /// **'已找到 CLI · 需装组件'**
+  String get agentBackendNeedsComponent;
+
+  /// No description provided for @agentScanRescan.
+  ///
+  /// In zh, this message translates to:
+  /// **'重新扫描'**
+  String get agentScanRescan;
+
+  /// No description provided for @agentScanRescanning.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在扫描…'**
+  String get agentScanRescanning;
+
+  /// No description provided for @agentScanCliGroup.
+  ///
+  /// In zh, this message translates to:
+  /// **'CLI 与路径'**
+  String get agentScanCliGroup;
+
+  /// No description provided for @agentScanExecutablePath.
+  ///
+  /// In zh, this message translates to:
+  /// **'程序路径'**
+  String get agentScanExecutablePath;
+
+  /// No description provided for @agentScanSourceOverride.
+  ///
+  /// In zh, this message translates to:
+  /// **'自定义路径'**
+  String get agentScanSourceOverride;
+
+  /// No description provided for @agentScanSourceEnv.
+  ///
+  /// In zh, this message translates to:
+  /// **'环境变量'**
+  String get agentScanSourceEnv;
+
+  /// No description provided for @agentScanSourceNative.
+  ///
+  /// In zh, this message translates to:
+  /// **'官方安装'**
+  String get agentScanSourceNative;
+
+  /// No description provided for @agentScanOffPathTag.
+  ///
+  /// In zh, this message translates to:
+  /// **'不在 PATH 中'**
+  String get agentScanOffPathTag;
+
+  /// No description provided for @agentScanOffPathHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个 CLI 在本机常见工具目录中找到，但不在当前终端的 PATH 中。DSH Go 可以直接调用它。'**
+  String get agentScanOffPathHint;
+
+  /// No description provided for @agentScanNeedsComponentHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'已检测到本机 {name} CLI，补装运行组件后即可在 DSH Go 中使用。'**
+  String agentScanNeedsComponentHint(String name);
+
+  /// No description provided for @agentScanInstallComponent.
+  ///
+  /// In zh, this message translates to:
+  /// **'安装运行组件'**
+  String get agentScanInstallComponent;
+
+  /// No description provided for @agentScanBrokenFallback.
+  ///
+  /// In zh, this message translates to:
+  /// **'找到了程序，但检查版本或启动时出错。可以重试扫描，或在下方指定正确的可执行路径。'**
+  String get agentScanBrokenFallback;
+
+  /// No description provided for @agentScanCustomPath.
+  ///
+  /// In zh, this message translates to:
+  /// **'自定义 CLI 路径'**
+  String get agentScanCustomPath;
+
+  /// No description provided for @agentScanAutoDetect.
+  ///
+  /// In zh, this message translates to:
+  /// **'自动检测'**
+  String get agentScanAutoDetect;
+
+  /// No description provided for @agentScanCustomPathHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'填入可执行文件的完整路径，留空将恢复自动检测。'**
+  String get agentScanCustomPathHint;
+
+  /// No description provided for @agentScanBrowseFile.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择文件'**
+  String get agentScanBrowseFile;
+
+  /// No description provided for @agentScanSaveAndCheck.
+  ///
+  /// In zh, this message translates to:
+  /// **'保存并检测'**
+  String get agentScanSaveAndCheck;
+
+  /// No description provided for @agentScanResetAuto.
+  ///
+  /// In zh, this message translates to:
+  /// **'恢复自动检测'**
+  String get agentScanResetAuto;
+
+  /// No description provided for @agentScanPathSaved.
+  ///
+  /// In zh, this message translates to:
+  /// **'已更新 CLI 路径'**
+  String get agentScanPathSaved;
+
+  /// No description provided for @agentScanPathReset.
+  ///
+  /// In zh, this message translates to:
+  /// **'已恢复自动检测'**
+  String get agentScanPathReset;
+
+  /// No description provided for @agentScanManualConfig.
+  ///
+  /// In zh, this message translates to:
+  /// **'手动配置引擎路径'**
+  String get agentScanManualConfig;
+
+  /// No description provided for @agentScanManualConfigHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'为 Claude、Codex 等指定主机上的可执行文件路径'**
+  String get agentScanManualConfigHint;
+
+  /// No description provided for @agentWslTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'WSL 环境'**
+  String get agentWslTitle;
+
+  /// No description provided for @agentWslScanToggle.
+  ///
+  /// In zh, this message translates to:
+  /// **'扫描 WSL 中的 CLI'**
+  String get agentWslScanToggle;
+
+  /// No description provided for @agentWslNoAutoWake.
+  ///
+  /// In zh, this message translates to:
+  /// **'仅扫描正在运行的发行版；休眠中的发行版显示上次快照，不会自动唤醒。'**
+  String get agentWslNoAutoWake;
+
+  /// No description provided for @agentWslRunning.
+  ///
+  /// In zh, this message translates to:
+  /// **'运行中'**
+  String get agentWslRunning;
+
+  /// No description provided for @agentWslAsleep.
+  ///
+  /// In zh, this message translates to:
+  /// **'休眠中 · 快照'**
+  String get agentWslAsleep;
+
+  /// No description provided for @agentWslNoClis.
+  ///
+  /// In zh, this message translates to:
+  /// **'未发现 Agent CLI'**
+  String get agentWslNoClis;
+
+  /// No description provided for @agentWslNoDistros.
+  ///
+  /// In zh, this message translates to:
+  /// **'未检测到可扫描的 WSL 发行版'**
+  String get agentWslNoDistros;
+
+  /// No description provided for @agentWslFoundIn.
+  ///
+  /// In zh, this message translates to:
+  /// **'WSL 中已安装'**
+  String get agentWslFoundIn;
+
+  /// No description provided for @agentWslToggleFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'切换失败：{detail}'**
+  String agentWslToggleFailed(String detail);
+
+  /// No description provided for @agentStartupTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'默认启动项'**
+  String get agentStartupTitle;
+
+  /// No description provided for @agentStartupSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'打开应用时直接进入的引擎'**
+  String get agentStartupSubtitle;
+
+  /// No description provided for @agentStartupNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'按主机单独保存；临时切换聊天或打开历史会话不会覆盖此设置。'**
+  String get agentStartupNote;
+
+  /// No description provided for @agentStartupLastUsed.
+  ///
+  /// In zh, this message translates to:
+  /// **'跟随上次'**
+  String get agentStartupLastUsed;
+
+  /// No description provided for @agentStartupLastUsedSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'启动时回到上次使用的引擎'**
+  String get agentStartupLastUsedSubtitle;
+
+  /// No description provided for @agentStartupUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前未检测到，可保留或重新选择'**
+  String get agentStartupUnavailable;
 
   /// No description provided for @channelOfficial.
   ///
@@ -12736,7 +12976,7 @@ abstract class L10n {
   /// No description provided for @chatTurnEngineRestarted.
   ///
   /// In zh, this message translates to:
-  /// **'引擎重启过，本轮已中断'**
+  /// **'本轮已中断，或仍在其他引擎进程中运行'**
   String get chatTurnEngineRestarted;
 
   /// No description provided for @chatSignInAgain.
@@ -20285,6 +20525,198 @@ abstract class L10n {
   /// **'声音'**
   String get desktopSoundsSection;
 
+  /// No description provided for @desktopKeyPasteAttachment.
+  ///
+  /// In zh, this message translates to:
+  /// **'粘贴图片或文件'**
+  String get desktopKeyPasteAttachment;
+
+  /// No description provided for @desktopDropTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'松手添加附件'**
+  String get desktopDropTitle;
+
+  /// No description provided for @desktopDropTitleCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'松手添加 {count} 个附件'**
+  String desktopDropTitleCount(int count);
+
+  /// No description provided for @desktopDropHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'支持图片和常见文件'**
+  String get desktopDropHint;
+
+  /// No description provided for @desktopDropImagesOnlyHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前仅支持图片'**
+  String get desktopDropImagesOnlyHint;
+
+  /// No description provided for @desktopFoldersNotSupported.
+  ///
+  /// In zh, this message translates to:
+  /// **'暂不支持直接附加文件夹'**
+  String get desktopFoldersNotSupported;
+
+  /// No description provided for @desktopStepPrefs.
+  ///
+  /// In zh, this message translates to:
+  /// **'偏好'**
+  String get desktopStepPrefs;
+
+  /// No description provided for @desktopBack.
+  ///
+  /// In zh, this message translates to:
+  /// **'上一步'**
+  String get desktopBack;
+
+  /// No description provided for @desktopAutoStart.
+  ///
+  /// In zh, this message translates to:
+  /// **'开机自动启动'**
+  String get desktopAutoStart;
+
+  /// No description provided for @desktopAutoStartHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录 Windows 时自动启动并最小化到系统托盘，保持本机主机随时在线'**
+  String get desktopAutoStartHint;
+
+  /// No description provided for @desktopReopenWizard.
+  ///
+  /// In zh, this message translates to:
+  /// **'重新打开安装向导'**
+  String get desktopReopenWizard;
+
+  /// No description provided for @desktopReopenWizardHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'再次检查本机 Agent、桌面偏好、手机配对与防火墙设置'**
+  String get desktopReopenWizardHint;
+
+  /// No description provided for @desktopPrefsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'按你的习惯配置桌面端'**
+  String get desktopPrefsTitle;
+
+  /// No description provided for @desktopPrefsText.
+  ///
+  /// In zh, this message translates to:
+  /// **'现在就能即时预览外观与后台习惯，之后随时可在设置里调整。'**
+  String get desktopPrefsText;
+
+  /// No description provided for @desktopPrefsAutoUpdate.
+  ///
+  /// In zh, this message translates to:
+  /// **'自动检查桌面端更新'**
+  String get desktopPrefsAutoUpdate;
+
+  /// No description provided for @desktopPrefsAutoUpdateHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'每天静默检查新版本，支持应用内一键下载并无感覆盖升级'**
+  String get desktopPrefsAutoUpdateHint;
+
+  /// No description provided for @desktopScanSummaryReady.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 个已就绪'**
+  String desktopScanSummaryReady(int count);
+
+  /// No description provided for @desktopScanSummaryInstallable.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 个可一键安装'**
+  String desktopScanSummaryInstallable(int count);
+
+  /// No description provided for @desktopScanSummarySignIn.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 个待登录'**
+  String desktopScanSummarySignIn(int count);
+
+  /// No description provided for @desktopPhoneStepsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'三步完成配对'**
+  String get desktopPhoneStepsTitle;
+
+  /// No description provided for @desktopPhoneStep1.
+  ///
+  /// In zh, this message translates to:
+  /// **'打开手机端 DSH Go，进入「设备」页'**
+  String get desktopPhoneStep1;
+
+  /// No description provided for @desktopPhoneStep2.
+  ///
+  /// In zh, this message translates to:
+  /// **'点右上角扫码，对准左侧二维码'**
+  String get desktopPhoneStep2;
+
+  /// No description provided for @desktopPhoneStep3.
+  ///
+  /// In zh, this message translates to:
+  /// **'同一局域网直连，外出自动切换加密中继'**
+  String get desktopPhoneStep3;
+
+  /// No description provided for @desktopFirewallAllowed.
+  ///
+  /// In zh, this message translates to:
+  /// **'已放行局域网入站连接'**
+  String get desktopFirewallAllowed;
+
+  /// No description provided for @desktopReadyCardAgents.
+  ///
+  /// In zh, this message translates to:
+  /// **'本机 Agent'**
+  String get desktopReadyCardAgents;
+
+  /// No description provided for @desktopReadyCardAgentsNone.
+  ///
+  /// In zh, this message translates to:
+  /// **'随时可在 Agent 页一键安装'**
+  String get desktopReadyCardAgentsNone;
+
+  /// No description provided for @desktopReadyCardDesktop.
+  ///
+  /// In zh, this message translates to:
+  /// **'桌面偏好'**
+  String get desktopReadyCardDesktop;
+
+  /// No description provided for @desktopReadyCardPhone.
+  ///
+  /// In zh, this message translates to:
+  /// **'手机配对'**
+  String get desktopReadyCardPhone;
+
+  /// No description provided for @desktopReadyCardPhoneLater.
+  ///
+  /// In zh, this message translates to:
+  /// **'稍后可在设备页扫码'**
+  String get desktopReadyCardPhoneLater;
+
+  /// No description provided for @desktopUpdateAvailablePill.
+  ///
+  /// In zh, this message translates to:
+  /// **'发现新版本 {version}'**
+  String desktopUpdateAvailablePill(String version);
+
+  /// No description provided for @desktopUpdateReadyPill.
+  ///
+  /// In zh, this message translates to:
+  /// **'新版本 {version} 已就绪'**
+  String desktopUpdateReadyPill(String version);
+
+  /// No description provided for @desktopWindowTrayHardwareRender.
+  ///
+  /// In zh, this message translates to:
+  /// **'恢复硬件渲染并重启'**
+  String get desktopWindowTrayHardwareRender;
+
   /// No description provided for @desktopWindowTrayOpen.
   ///
   /// In zh, this message translates to:
@@ -20303,11 +20735,23 @@ abstract class L10n {
   /// **'退出'**
   String get desktopWindowTrayQuit;
 
+  /// No description provided for @desktopWindowTraySoftwareRender.
+  ///
+  /// In zh, this message translates to:
+  /// **'使用软件渲染重启'**
+  String get desktopWindowTraySoftwareRender;
+
   /// No description provided for @desktopWindowTrayTip.
   ///
   /// In zh, this message translates to:
   /// **'DSH Go'**
   String get desktopWindowTrayTip;
+
+  /// No description provided for @desktopWindowTrayCheckUpdate.
+  ///
+  /// In zh, this message translates to:
+  /// **'检查更新'**
+  String get desktopWindowTrayCheckUpdate;
 
   /// No description provided for @automaticDiagnosticsRecover.
   ///
@@ -27214,6 +27658,132 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'原会话未恢复，已在新会话继续'**
   String get hiveMsgSessionReset;
+
+  /// No description provided for @roomSeatActions.
+  ///
+  /// In zh, this message translates to:
+  /// **'管理成员 {name}'**
+  String roomSeatActions(String name);
+
+  /// No description provided for @roomManage.
+  ///
+  /// In zh, this message translates to:
+  /// **'管理群'**
+  String get roomManage;
+
+  /// No description provided for @roomSeatRename.
+  ///
+  /// In zh, this message translates to:
+  /// **'改名'**
+  String get roomSeatRename;
+
+  /// No description provided for @roomSeatRenameTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'重命名 {name}'**
+  String roomSeatRenameTitle(String name);
+
+  /// No description provided for @roomSeatRenameHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'输入新昵称'**
+  String get roomSeatRenameHint;
+
+  /// No description provided for @roomSeatRenameCaption.
+  ///
+  /// In zh, this message translates to:
+  /// **'留空可恢复默认名称；不含空格便于 @提及'**
+  String get roomSeatRenameCaption;
+
+  /// No description provided for @roomSeatRebind.
+  ///
+  /// In zh, this message translates to:
+  /// **'重绑新会话'**
+  String get roomSeatRebind;
+
+  /// No description provided for @roomSeatRebindAbout.
+  ///
+  /// In zh, this message translates to:
+  /// **'清除旧会话绑定，下次发言时开新会话接着做'**
+  String get roomSeatRebindAbout;
+
+  /// No description provided for @roomSeatRebindAgent.
+  ///
+  /// In zh, this message translates to:
+  /// **'更换为其他 Agent'**
+  String get roomSeatRebindAgent;
+
+  /// No description provided for @roomSeatRebindAgentAbout.
+  ///
+  /// In zh, this message translates to:
+  /// **'保留席位与历史记录，换另一个在线 Agent 接手'**
+  String get roomSeatRebindAgentAbout;
+
+  /// No description provided for @roomSeatRemove.
+  ///
+  /// In zh, this message translates to:
+  /// **'移出群聊'**
+  String get roomSeatRemove;
+
+  /// No description provided for @roomSeatRemoveTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'移出 {name}？'**
+  String roomSeatRemoveTitle(String name);
+
+  /// No description provided for @roomSeatRemoveBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'它正在处理的任务会放回看板给其他成员；之前的群内发言记录与它的独立对话都会保留。'**
+  String get roomSeatRemoveBody;
+
+  /// No description provided for @roomSeatRemoveConfirm.
+  ///
+  /// In zh, this message translates to:
+  /// **'移出'**
+  String get roomSeatRemoveConfirm;
+
+  /// No description provided for @roomDelete.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除群'**
+  String get roomDelete;
+
+  /// No description provided for @roomDeleteTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除群「{title}」？'**
+  String roomDeleteTitle(String title);
+
+  /// No description provided for @roomDeleteBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'会停止群内正在进行的工作，并删除这个群的讨论记录、任务看板和群内附件；各 Agent 各自的独立对话与工作区文件都会保留。删除后无法恢复。'**
+  String get roomDeleteBody;
+
+  /// No description provided for @roomDeleteConfirm.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除群'**
+  String get roomDeleteConfirm;
+
+  /// No description provided for @hivePairSshNode.
+  ///
+  /// In zh, this message translates to:
+  /// **'配对为电脑节点'**
+  String get hivePairSshNode;
+
+  /// No description provided for @hivePairSshNodeAbout.
+  ///
+  /// In zh, this message translates to:
+  /// **'直接配对该主机上的 Agent 服务，无须经过 SSH 也能跨设备互通'**
+  String get hivePairSshNodeAbout;
+
+  /// No description provided for @hivePairSshNodeDone.
+  ///
+  /// In zh, this message translates to:
+  /// **'已配对 {name}'**
+  String hivePairSshNodeDone(String name);
 
   /// No description provided for @hostDetailsConnectionType.
   ///
@@ -42425,6 +42995,12 @@ abstract class L10n {
   /// **'只连接'**
   String get remoteAttachOnly;
 
+  /// No description provided for @remoteAgentsOnly.
+  ///
+  /// In zh, this message translates to:
+  /// **'仅 Agent'**
+  String get remoteAgentsOnly;
+
   /// No description provided for @remoteManagedHelp.
   ///
   /// In zh, this message translates to:
@@ -42436,6 +43012,18 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'仅转发到远端 127.0.0.1 指定端口，不启停或重启 DSH。'**
   String get remoteAttachOnlyHelp;
+
+  /// No description provided for @remoteAgentsOnlyHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'跳过 DSH，仅连接远端 Agent 主机（Antigravity、Codex、Claude、蜂群等），需要 Node 22+。'**
+  String get remoteAgentsOnlyHelp;
+
+  /// No description provided for @remoteAgentsOnlyConnected.
+  ///
+  /// In zh, this message translates to:
+  /// **'已连接 SSH（仅 Agent）'**
+  String get remoteAgentsOnlyConnected;
 
   /// No description provided for @remoteDshPort.
   ///
@@ -44284,6 +44872,30 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'私钥'**
   String get remotePrivateKey;
+
+  /// No description provided for @remotePrivateKeySavedKeep.
+  ///
+  /// In zh, this message translates to:
+  /// **'已保存私钥（留空保持不变）'**
+  String get remotePrivateKeySavedKeep;
+
+  /// No description provided for @remotePasswordSavedKeep.
+  ///
+  /// In zh, this message translates to:
+  /// **'已保存密码（留空保持不变）'**
+  String get remotePasswordSavedKeep;
+
+  /// No description provided for @remotePassphraseSavedKeep.
+  ///
+  /// In zh, this message translates to:
+  /// **'已保存私钥密码（留空保持不变）'**
+  String get remotePassphraseSavedKeep;
+
+  /// No description provided for @remoteAttachTokenSavedKeep.
+  ///
+  /// In zh, this message translates to:
+  /// **'已保存登录令牌（留空保持不变）'**
+  String get remoteAttachTokenSavedKeep;
 
   /// No description provided for @remoteShow.
   ///
@@ -51482,7 +52094,7 @@ abstract class L10n {
   /// No description provided for @stateAlertEngineRestarted.
   ///
   /// In zh, this message translates to:
-  /// **'已中断 · 引擎重启过'**
+  /// **'已中断 · 本轮未正常结束'**
   String get stateAlertEngineRestarted;
 
   /// No description provided for @stateAlertMissingKey.
@@ -61486,6 +62098,24 @@ abstract class L10n {
   /// In zh, this message translates to:
   /// **'正在下载 {percent}%'**
   String updateDownloadingPercent(int percent);
+
+  /// No description provided for @updateDesktopInstallRestart.
+  ///
+  /// In zh, this message translates to:
+  /// **'安装并重启'**
+  String get updateDesktopInstallRestart;
+
+  /// No description provided for @updateDesktopInstallingNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在启动安装程序，应用将自动关闭并在更新完成后重新打开。'**
+  String get updateDesktopInstallingNote;
+
+  /// No description provided for @updateDesktopOpenInstaller.
+  ///
+  /// In zh, this message translates to:
+  /// **'手动打开安装程序'**
+  String get updateDesktopOpenInstaller;
 
   /// No description provided for @usageStatsTitle.
   ///
