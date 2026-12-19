@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../l10n/l10n.dart';
 import '../../share_code/guest_fs.dart';
 import '../../share_code/share_models.dart';
+import '../../state/hosts_state.dart';
 import '../providers/provider_widgets.dart' show FormBottomBar, FormFieldGroup;
 import '../shell/page_frame.dart';
 import '../theme/theme.dart';
@@ -20,8 +21,21 @@ final replyPrefsProvider = FutureProvider.autoDispose<String?>((ref) async {
   return fs == null ? null : await fs.readImportedAgentsMd();
 });
 
+/// Whether 个人偏好 can be read and written here: this phone's engine, with
+/// its files at hand.
+bool canEditReplyPrefs(WidgetRef ref) =>
+    ref.watch(activeHostProvider).isLocal && ref.watch(guestFsProvider).value != null;
+
+/// The first line of 个人偏好, or null when there is none.
+String? replyPrefsSummary(WidgetRef ref) {
+  final line = ref.watch(replyPrefsProvider).value?.trim().split('\n').first.trim();
+  return line == null || line.isEmpty ? null : line;
+}
+
 class ReplyPrefsPage extends ConsumerStatefulWidget {
-  const ReplyPrefsPage({super.key});
+  const ReplyPrefsPage({super.key, this.title});
+
+  final String? title;
 
   @override
   ConsumerState<ReplyPrefsPage> createState() => _ReplyPrefsPageState();
@@ -92,7 +106,7 @@ class _ReplyPrefsPageState extends ConsumerState<ReplyPrefsPage> {
     return Stack(
       children: [
         AppPage.list(
-          title: l10n.pluginsPersonalPreferences,
+          title: widget.title ?? l10n.pluginsPersonalPreferences,
           subtitle: Text(l10n.pluginsPreferencesDescription),
           children: [
             FormFieldGroup(

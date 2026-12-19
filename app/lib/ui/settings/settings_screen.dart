@@ -63,7 +63,7 @@ import '../theme/theme.dart';
 import '../update/update_tiles.dart' show UpdateBadge;
 import 'about_page.dart';
 import 'appearance/appearance_page.dart';
-import 'background_guide_page.dart';
+import 'backup_restore_page.dart';
 import 'chat_text_size_tile.dart';
 import 'diagnostics_page.dart';
 import 'interface_page.dart';
@@ -71,8 +71,6 @@ import 'language_tile.dart';
 import 'linux_environment_page.dart';
 import 'notification_settings.dart';
 import 'performance_page.dart';
-import 'personalization_page.dart';
-import 'privacy_page.dart';
 import 'search/settings_search_page.dart';
 import 'settings_widgets.dart';
 import 'system_access_page.dart';
@@ -118,9 +116,6 @@ class SettingsScreen extends ConsumerWidget {
 
     // AI.
     final permission = _permissionValue(ref);
-    final prefs = canEditReplyPrefs(ref)
-        ? (replyPrefsSummary(ref) == null ? l10n.commonNotSet : l10n.hubValueSet)
-        : null;
     // 能力.
     final phone = android || ios ? ref.watch(phoneProvider) : null;
     final phoneValue = phone == null || !phone.loaded || !phone.status.ready
@@ -135,8 +130,6 @@ class SettingsScreen extends ConsumerWidget {
     final newApi = search == null
         ? null
         : search.valueOf(const FieldRef(WebSearchSettingsPage.webNs, ['searchProvider'])) == 'deepseek-search-api';
-    // 通用. HarmonyOS has no battery exemption to report.
-    final exempt = android ? ref.watch(batteryExemptProvider).value : null;
     // 主机.
     final ssh = ref.watch(hostsProvider.select((s) => s.ssh.length));
     final hostName = host.isLocal
@@ -181,19 +174,12 @@ class SettingsScreen extends ConsumerWidget {
               value: text(permission?.$1, color: permission?.$2 == true ? colors.warning : null),
               onTap: () => _push(context, PermissionPage(sessionId: ref.read(currentSessionProvider))),
             ),
-            SettingsTile(
-              icon: AppIcons.profile,
-              tint: SettingsHues.ai,
-              spot: SettingsIndex.entry(SettingsPageId.personalization),
-              value: text(prefs),
-              onTap: () => _push(context, const PersonalizationPage()),
-            ),
           ],
         ),
         SettingsSection(
           title: l10n.hubGroupCapabilities,
           children: [
-            if (!desktop)
+            if (!desktop) ...[
               if (android || ios)
                 SettingsTile(
                   icon: AppIcons.phoneControl,
@@ -212,6 +198,13 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                   onTap: () => _push(context, const SystemActionsPage()),
                 ),
+              SettingsTile(
+                icon: AppIcons.systemAccess,
+                tint: SettingsHues.abilities,
+                spot: SettingsIndex.entry(SettingsPageId.systemAccess),
+                onTap: () => _push(context, const SystemAccessPage()),
+              ),
+            ],
           ],
         ),
         SettingsSection(
@@ -225,6 +218,12 @@ class SettingsScreen extends ConsumerWidget {
           children: [
             if (!desktop) const VoiceSettingsTile(tint: SettingsHues.general),
             const PerformanceSettingsTile(tint: SettingsHues.general),
+            SettingsTile(
+              icon: AppIcons.archive,
+              tint: SettingsHues.general,
+              spot: SettingsIndex.entry(SettingsPageId.backupRestore),
+              onTap: () => _push(context, const BackupRestorePage()),
+            ),
             if (desktop) ...[
               ValueListenableBuilder<bool>(
                 valueListenable: DesktopWindow.instance.autoStart,
@@ -262,30 +261,6 @@ class SettingsScreen extends ConsumerWidget {
                 },
               ),
             ],
-            if (!desktop) ...[
-              SettingsTile(
-                icon: AppIcons.keepAlive,
-                tint: SettingsHues.general,
-                spot: SettingsIndex.entry(SettingsPageId.background),
-                value: text(
-                  exempt == null ? null : (exempt ? l10n.hubValueAllowed : l10n.hubValueNeedsSetup),
-                  color: exempt == false ? colors.warning : null,
-                ),
-                onTap: () => _push(context, const BackgroundGuidePage()),
-              ),
-              SettingsTile(
-                icon: AppIcons.systemAccess,
-                tint: SettingsHues.general,
-                spot: SettingsIndex.entry(SettingsPageId.systemAccess),
-                onTap: () => _push(context, const SystemAccessPage()),
-              ),
-            ],
-            SettingsTile(
-              icon: AppIcons.privacy,
-              tint: SettingsHues.general,
-              spot: SettingsIndex.entry(SettingsPageId.privacy),
-              onTap: () => _push(context, const PrivacyPage()),
-            ),
           ],
         ),
         SettingsSection(

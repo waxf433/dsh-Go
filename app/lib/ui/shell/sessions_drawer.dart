@@ -38,6 +38,7 @@ import '../companion/companion_drawer_row.dart';
 import '../companion/companion_page.dart';
 import '../common/app_sheet.dart';
 import '../common/empty_view.dart';
+import '../common/module_icon_button.dart';
 import '../common/pressable.dart';
 import '../common/scroll_edge_fade.dart';
 import '../common/smooth_size.dart';
@@ -46,6 +47,7 @@ import '../common/status_dot.dart';
 import '../engine/file_sharing_actions.dart';
 import '../engine/root_maintenance_banner.dart';
 import '../onboarding/local_install.dart';
+import '../pets/pet_settings_page.dart';
 import '../modes/mode_switch.dart';
 import '../plugins/native/native_taps.dart' show nativeControlKey, nativeWorkOfProvider, runNativeAction;
 import '../remote/host_status.dart';
@@ -62,7 +64,7 @@ import '../workspace/workspaces_page.dart';
 import 'adaptive/adaptive_layout.dart' show WindowClass;
 import 'account_notice_card.dart';
 import 'auto_resume_banner.dart';
-import 'drawer_top_line.dart';
+import 'drawer_pet_card.dart';
 import 'drawer/agent_session_list.dart';
 import 'drawer/drawer_actions.dart';
 import 'drawer/drawer_destination.dart';
@@ -128,18 +130,14 @@ class SessionsDrawer extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    void newChat() {
-      if (ref.read(activeAgentBackendProvider) != null) {
-        unawaited(ref.read(agentChatProvider.notifier).newChat());
-      } else {
-        ref.read(currentSessionProvider.notifier).select(null);
-      }
-      onClose();
-    }
-
     void manageWorkspaces() {
       Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const WorkspacesPage()));
       // Close once the page covers us, so "back" lands on the chat.
+      Future<void>.delayed(AppMotion.slow, onClose);
+    }
+
+    void openPets() {
+      unawaited(PetSettingsPage.open(context));
       Future<void>.delayed(AppMotion.slow, onClose);
     }
 
@@ -178,32 +176,11 @@ class SessionsDrawer extends ConsumerWidget {
         child: selecting
             ? DrawerSelectionHeader(key: const ValueKey('selecting'), now: now)
             : Padding(
-                key: const ValueKey('brand'),
-                // The lockup lines up with the rows' text (20); the
-                // button's edge with the search bar's and the rows'
-                // edges (10).
-                padding: const EdgeInsets.fromLTRB(20, 14, 10, 10),
-                child: LayoutBuilder(
-                  builder: (context, box) => Row(
-                    children: [
-                      // On a narrow drawer with large text the lockup gives
-                      // way a little rather than the keys.
-                      const Expanded(
-                        child: Align(
-                          alignment: AlignmentDirectional.centerStart,
-                          child: FittedBox(fit: BoxFit.scaleDown, child: DrawerTopLine()),
-                        ),
-                      ),
-                      // 模式 (网页界面 is in it), quietly: the one solid element stays 新对话.
-                      if (modes) ...[const ModeKey(), const SizedBox(width: 8)],
-                      // When even the lockup's room is not enough, 新对话
-                      // keeps its glyph and lets its words go.
-                      NewChatButton(
-                        onTap: newChat,
-                        compact: NewChatButton.widthOf(context) > box.maxWidth - (modes ? 36 + 8 : 0),
-                      ),
-                    ],
-                  ),
+                key: const ValueKey('pet-card'),
+                padding: const EdgeInsets.fromLTRB(10, 10, 10, 4),
+                child: DrawerPetCard(
+                  onClose: onClose,
+                  trailing: modes ? const ModeKey() : null,
                 ),
               ),
       ),
@@ -303,7 +280,7 @@ class SessionsDrawer extends ConsumerWidget {
                       child: ExcludeSemantics(
                         excluding: selecting,
                         child: IdentityBar(
-                          onLocalDetails: () => onOpen(DrawerDestination.engine),
+                          onPets: openPets,
                           onSettings: () => onOpen(DrawerDestination.settings),
                           onSettingsHold: () => onOpen(DrawerDestination.settingsSearch),
                         ),
@@ -386,77 +363,6 @@ class _RenderReportHeight extends RenderProxyBox {
     SchedulerBinding.instance.addPostFrameCallback((_) {
       if (attached && identical(height, target)) target.value = value;
     });
-  }
-}
-
-/// "新对话": the drawer's one solid primary element, a 36dp pill.
-class NewChatButton extends StatelessWidget {
-  const NewChatButton({super.key, required this.onTap, this.compact = false});
-
-  final VoidCallback onTap;
-
-  /// Only the glyph, in a 36dp circle: for a row too narrow for the words.
-  final bool compact;
-
-  /// How wide the pill with its words is, in [context]'s text size.
-  static double widthOf(BuildContext context) {
-    final label = TextPainter(
-      text: TextSpan(text: context.l10n.commonNewChat, style: Theme.of(context).textTheme.labelLarge),
-      textScaler: MediaQuery.textScalerOf(context),
-      textDirection: Directionality.of(context),
-      maxLines: 1,
-    )..layout();
-    final width = 12 + 20 + 4 + label.width + 15;
-    label.dispose();
-    return width;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    return Semantics(
-      button: true,
-      label: l10n.commonNewChat,
-      onTap: onTap,
-      excludeSemantics: true,
-      child: Pressable(
-        child: Material(
-          color: scheme.primary,
-          shape: const StadiumBorder(),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: onTap,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 36, minWidth: 36),
-              child: compact
-                  ? Center(
-                      widthFactor: 1,
-                      heightFactor: 1,
-                      child: Icon(AppIcons.newChat, size: 20, color: scheme.onPrimary),
-                    )
-                  : Padding(
-                      // The glyph carries ~3dp of its own air on the left: 12 + 3
-                      // reads as the 15 on the right.
-                      padding: const EdgeInsets.fromLTRB(12, 0, 15, 0),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(AppIcons.newChat, size: 20, color: scheme.onPrimary),
-                          const SizedBox(width: 4),
-                          Text(
-                            l10n.commonNewChat,
-                            style: theme.textTheme.labelLarge?.copyWith(color: scheme.onPrimary),
-                          ),
-                        ],
-                      ),
-                    ),
-            ),
-          ),
-        ),
-      ),
-    );
   }
 }
 
@@ -1111,121 +1017,52 @@ class _RemoteEmptyState extends ConsumerWidget {
   }
 }
 
-/// The drawer's footer: the host icon opens its details; the name and dropdown
-/// switch hosts. 全部功能 and 设置 follow as two equal round buttons.
-class IdentityBar extends ConsumerWidget {
+/// The drawer's footer: the pet settings and settings keys, as modules.
+class IdentityBar extends StatelessWidget {
   const IdentityBar({
     super.key,
     required this.onSettings,
     this.onSettingsHold,
-    this.onLocalDetails,
+    this.onPets,
   });
-
-  /// Local hosts have engine details, not a remote network path.
-  final VoidCallback? onLocalDetails;
 
   final VoidCallback onSettings;
 
   /// ⚙ held down: straight to settings search.
   final VoidCallback? onSettingsHold;
 
-  /// The round keys, and the host pill's height beside them.
-  static const keySize = 44.0;
+  /// The pet settings key beside the settings key, when the caller has one.
+  final VoidCallback? onPets;
+
+  /// The module keys.
+  static const keySize = 48.0;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final colors = DshColors.of(context);
-    final host = ref.watch(activeHostProvider);
-    final name = ref.watch(hostNameProvider(host)) ?? (host.isLocal ? l10n.commonThisPhone : l10n.commonRemoteHost);
-    final view = watchHostStatus(ref, host, showRelayPath: true);
-    final statusLabel = view.label;
-    final tint = hostKindTint(host.kind);
+    final pets = onPets;
     return Padding(
-      // Same 10 / 20 grid as the rows above: the highlight's edge at 10, the
-      // avatar on the 20 text line, the last button's edge at 10. The host
-      // pill is as tall as the round keys beside it (44; taller only for
-      // large text).
       padding: const EdgeInsets.fromLTRB(10, 9, 10, 13),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Expanded(
-            child: Row(
-              key: const ValueKey('identity-host-controls'),
-              children: [
-                const SizedBox(width: 6),
-                IconButton(
-                  key: const ValueKey('identity-host-details'),
-                  tooltip: host.isLocal ? l10n.phoneEngineTitle : l10n.remoteNetworkDetails,
-                  onPressed: host.isLocal ? onLocalDetails : () => showRemoteNetworkDetails(context, host),
-                  padding: const EdgeInsets.all(4),
-                  constraints: const BoxConstraints.tightFor(width: keySize, height: keySize),
-                  style: IconButton.styleFrom(tapTargetSize: MaterialTapTargetSize.shrinkWrap),
-                  icon: DecoratedBox(
-                    decoration: ShapeDecoration(color: colors.identity[tint], shape: const CircleBorder()),
-                    child: SizedBox.square(
-                      dimension: 36,
-                      child: Icon(hostKindIcon(host.kind), size: 19, color: colors.onIdentity[tint]),
-                    ),
-                  ),
-                ),
-                Expanded(
-                  child: Semantics(
-                    label: l10n.shellCurrentHostLabel(name, statusLabel),
-                    excludeSemantics: true,
-                    child: Padding(
-                      key: const ValueKey('identity-host-switcher'),
-                      padding: const EdgeInsets.symmetric(horizontal: 8),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.titleSmall,
-                          ),
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              StatusDot(tone: view.tone, size: 6),
-                              const SizedBox(width: 6),
-                              Flexible(
-                                child: AnimatedSwitcher(
-                                  duration: AppMotion.of(context, AppMotion.quick),
-                                  layoutBuilder: (current, previous) => Stack(
-                                    alignment: Alignment.centerLeft,
-                                    children: [...previous, ?current],
-                                  ),
-                                  child: Text(
-                                    statusLabel,
-                                    key: ValueKey(statusLabel),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: AppType.tabular(
-                                      theme.textTheme.bodySmall!.copyWith(color: colors.textTertiary),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+          if (pets != null) ...[
+            ModuleIconButton(
+              key: const ValueKey('identity-pets'),
+              icon: AppIcons.pet,
+              tooltip: l10n.botsPets,
+              onTap: pets,
+              size: keySize,
             ),
-          ),
-          const SizedBox(width: 8),
-          _RoundButton(
+            const SizedBox(width: 14),
+          ],
+          ModuleIconButton(
+            key: const ValueKey('identity-settings'),
             icon: AppIcons.settings,
             tooltip: l10n.commonSettings,
             onTap: onSettings,
             onLongPress: onSettingsHold,
+            size: keySize,
           ),
         ],
       ),

@@ -20,6 +20,7 @@ import '../../state/ui_mode_state.dart';
 import '../../state/web_target.dart';
 import '../../ui_config/ui_skill.dart' show petThemeSkillName;
 import '../common/expand_reveal.dart';
+import '../features/agent_presets_page.dart';
 import '../settings/settings_widgets.dart';
 import '../theme/app_icons.dart';
 import '../shell/page_frame.dart';
@@ -73,6 +74,20 @@ class PetSettingsPage extends ConsumerWidget {
         SettingsSection(
           footer: Text(_source(l10n, prefs.packId, ref.watch(petPackProvider(prefs.packId)).value)),
           children: const [PetPicker(importable: true)],
+        ),
+        SettingsSection(
+          children: [
+            SettingsTile(
+              spot: SettingsIndex.entry(SettingsPageId.agentPresets),
+              icon: AppIcons.presetStandard,
+              subtitle: l10n.catalogAgentPresetsSummary,
+              onTap: () => unawaited(
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const AgentPresetsPage(title: '桌宠预设')),
+                ),
+              ),
+            ),
+          ],
         ),
         // 自己带来的素材：交给新对话里的 AI，用 pet-theme 技能转成宠物包.
         SettingsSection(

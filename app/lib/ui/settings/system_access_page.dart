@@ -7,12 +7,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
+import '../../runtime/runtime_state.dart';
 import '../../state/access_state.dart';
 import '../../state/android_features.dart';
 import '../access/access_text.dart';
 import '../access/access_widgets.dart';
 import '../access/system_access_route.dart';
 import '../shell/page_frame.dart';
+import 'background_guide_page.dart';
+import 'index/spots.dart';
 import 'settings_widgets.dart';
 
 /// ```
@@ -60,6 +63,7 @@ class _SystemAccessPageState extends ConsumerState<SystemAccessPage> {
     final readings = ref.watch(accessReadingsProvider).value;
     final visited = ref.watch(accessVisitedProvider);
     final os = ref.watch(operatingSystemProvider);
+    final exempt = ref.watch(batteryExemptProvider).value;
     return AppPage.list(
       title: l10n.accessPageTitle,
       subtitle: Text(
@@ -88,6 +92,19 @@ class _SystemAccessPageState extends ConsumerState<SystemAccessPage> {
                 title: feature.title(l10n),
                 children: rows,
               ),
+        SettingsSection(
+          children: [
+            SettingsTile(
+              spot: SettingsIndex.entry(SettingsPageId.background),
+              value: exempt == null ? null : Text(exempt ? l10n.hubValueAllowed : l10n.hubValueNeedsSetup),
+              onTap: () => unawaited(
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const BackgroundGuidePage()),
+                ),
+              ),
+            ),
+          ],
+        ),
       ],
     );
   }

@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
 import '../../state/quick_panel_state.dart';
+import '../common/module_icon_button.dart';
 import '../shell/drawer/drawer_destination.dart';
 import '../shell/quick_panel.dart';
 import '../theme/app_icons.dart';
@@ -88,6 +89,8 @@ class PanelShortcuts extends StatelessWidget {
       // Every shortcut ticked on a narrow phone doesn't fit on one line.
       child: Wrap(
         alignment: WrapAlignment.spaceEvenly,
+        spacing: 10,
+        runSpacing: 8,
         children: [
           for (final destination in destinations)
             PanelKey(
@@ -95,6 +98,7 @@ class PanelShortcuts extends StatelessWidget {
               icon: destination.icon,
               label: destination.label(l10n),
               onTap: () => onOpen(destination),
+              module: true,
             ),
         ],
       ),
@@ -223,14 +227,19 @@ class PanelChip extends StatelessWidget {
 
 /// A key in the panel's head or foot: a glyph, named by its tooltip.
 class PanelKey extends StatelessWidget {
-  const PanelKey({super.key, required this.icon, required this.label, required this.onTap});
+  const PanelKey({super.key, required this.icon, required this.label, required this.onTap, this.module = false});
 
   final IconData icon;
   final String label;
   final VoidCallback onTap;
 
+  /// A panel-foot shortcut wears the module surface; the head's keys stay
+  /// small glyphs so the title keeps its room.
+  final bool module;
+
   @override
   Widget build(BuildContext context) {
+    if (module) return ModuleIconButton(icon: icon, tooltip: label, onTap: onTap);
     final colors = Theme.of(context).colorScheme;
     return Semantics(
       button: true,

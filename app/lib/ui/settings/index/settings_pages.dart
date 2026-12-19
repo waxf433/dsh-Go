@@ -27,7 +27,6 @@ import '../../plugins/plugins_screen.dart';
 import '../../providers/providers_page.dart';
 import '../../remote/model_channels_page.dart';
 import '../../remote/remote_screen.dart';
-import '../../share_hosted/hosted_links_page.dart';
 import '../about_page.dart';
 import '../appearance/appearance_page.dart';
 import '../background_guide_page.dart';
@@ -36,10 +35,8 @@ import '../interface_page.dart';
 import '../media_settings_page.dart';
 import '../notification_settings.dart';
 import '../performance_page.dart';
-import '../personalization_page.dart';
-import '../privacy_page.dart';
 import '../linux_environment_page.dart';
-import '../reply_prefs_page.dart';
+import '../backup_restore_page.dart';
 import '../settings_screen.dart';
 import '../system_access_page.dart';
 import '../../companion/companion_voice_page.dart';
@@ -59,8 +56,6 @@ Widget settingsPage(SettingsPageId id, {String? sessionId}) => switch (id) {
   SettingsPageId.voice => const VoiceSettingsPage(),
   SettingsPageId.voiceReading => const CompanionVoicePage(shared: true),
   SettingsPageId.notifications => const NotificationSettingsPage(),
-  SettingsPageId.replyPrefs => const ReplyPrefsPage(),
-  SettingsPageId.sharedLinks => const HostedLinksPage(),
   SettingsPageId.phone => const PhoneControlScreen(),
   SettingsPageId.phoneAppRules => const PhoneAppRulesPage(),
   SettingsPageId.phoneAlwaysAllow => const PhoneAlwaysAllowPage(),
@@ -88,10 +83,9 @@ Widget settingsPage(SettingsPageId id, {String? sessionId}) => switch (id) {
   SettingsPageId.account => const AccountPage(),
   SettingsPageId.remote => const RemoteScreen(),
   SettingsPageId.permission => PermissionPage(sessionId: sessionId),
-  SettingsPageId.agentPresets => const AgentPresetsPage(),
-  SettingsPageId.personalization => const PersonalizationPage(),
+  SettingsPageId.agentPresets => const AgentPresetsPage(title: '桌宠预设'),
+  SettingsPageId.backupRestore => const BackupRestorePage(),
   SettingsPageId.interface => const InterfacePage(),
-  SettingsPageId.privacy => const PrivacyPage(),
   SettingsPageId.about => const AboutPage(),
 };
 

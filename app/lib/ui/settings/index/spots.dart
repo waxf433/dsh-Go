@@ -72,8 +72,6 @@ enum SettingsPageId {
   models,
   agentChannels,
   permission,
-  personalization,
-  replyPrefs,
   agentPresets,
   phone,
   phoneAppRules,
@@ -94,10 +92,9 @@ enum SettingsPageId {
   voice,
   voiceReading,
   performance,
+  backupRestore,
   background,
   systemAccess,
-  privacy,
-  sharedLinks,
   engine,
   remote,
   engineParams,
@@ -415,24 +412,10 @@ final _pages = <SettingsPageMeta>[
     links: const ['permission'],
   ),
   SettingsPageMeta(
-    SettingsPageId.personalization,
-    title: (l) => l.hubPersonalization,
-    group: _ai,
-    keywords: (l) => l.searchKwPersonalization,
-    links: const ['personalization'],
-  ),
-  SettingsPageMeta(
-    SettingsPageId.replyPrefs,
-    title: (l) => l.hubSettingsPreferences,
-    parent: SettingsPageId.personalization,
-    keywords: (l) => l.searchKwReplyPrefs,
-    condition: SpotCondition.localHost,
-  ),
-  SettingsPageMeta(
     SettingsPageId.agentPresets,
-    title: (l) => l.featuresAgentPresets,
-    parent: SettingsPageId.personalization,
-    keywords: (l) => l.searchKwAgentPresets,
+    title: (_) => '桌宠预设',
+    parent: SettingsPageId.pets,
+    keywords: (l) => '桌宠预设,Agent 预设,${l.searchKwAgentPresets}',
     links: const ['agent-presets'],
   ),
   // 能力
@@ -586,9 +569,17 @@ final _pages = <SettingsPageMeta>[
     links: const ['performance'],
   ),
   SettingsPageMeta(
+    SettingsPageId.backupRestore,
+    title: (_) => '备份与恢复配置',
+    group: _general,
+    keywords: (_) => '备份,恢复,配置,导入,导出,分享码,backup,restore',
+    freq: Freq.medium,
+    links: const ['backup-restore'],
+  ),
+  SettingsPageMeta(
     SettingsPageId.background,
     title: (l) => l.phoneEngineKeepAlive,
-    group: _general,
+    parent: SettingsPageId.systemAccess,
     keywords: (l) => l.searchKwBackground,
     ohosKeywords: (l) => l.harmonyKwBackground,
     freq: Freq.medium,
@@ -597,25 +588,11 @@ final _pages = <SettingsPageMeta>[
   SettingsPageMeta(
     SettingsPageId.systemAccess,
     title: (l) => l.accessPageTitle,
-    group: _general,
+    group: _abilities,
     keywords: (l) => l.searchKwSystemAccess,
     ohosKeywords: (l) => l.harmonyKwSystemAccess,
     freq: Freq.medium,
     links: const ['system-permissions'],
-  ),
-  SettingsPageMeta(
-    SettingsPageId.privacy,
-    title: (l) => l.hubPrivacy,
-    group: _general,
-    keywords: (l) => l.searchKwPrivacy,
-    links: const ['privacy'],
-  ),
-  SettingsPageMeta(
-    SettingsPageId.sharedLinks,
-    title: (l) => l.remoteHostedMyLinks,
-    parent: SettingsPageId.privacy,
-    keywords: (l) => l.searchKwSharedLinks,
-    links: const ['shared-links'],
   ),
   // 主机
   SettingsPageMeta(
@@ -795,15 +772,6 @@ abstract final class Spots {
     title: (l) => l.hubPermissionPhoneConfirm,
     keywords: (l) => l.searchKwPhoneConfirmEntry,
     androidOnly: true,
-  );
-
-  // 个性化.
-  static final visualReplies = SettingSpot(
-    'visual-replies',
-    page: SettingsPageId.personalization,
-    title: (l) => l.hubSettingsVisualReplies,
-    keywords: (l) => l.searchKwVisualReplies,
-    condition: SpotCondition.localHost,
   );
 
   // 手机操控.
@@ -1203,29 +1171,6 @@ abstract final class Spots {
     keywords: (l) => l.searchKwNotifySystem,
   );
 
-  // 隐私与分享.
-  static final shareConfig = SettingSpot(
-    'share-config',
-    page: SettingsPageId.privacy,
-    title: (l) => l.hubSettingsShareConfig,
-    keywords: (l) => l.searchKwShareConfig,
-  );
-  static final usageStats = SettingSpot(
-    'usage-stats',
-    page: SettingsPageId.privacy,
-    title: (l) => l.usageStatsTitle,
-    keywords: (l) => l.searchKwUsageStats,
-    link: 'usage-stats',
-  );
-  static final chatLogUpload = SettingSpot(
-    'chat-log-upload',
-    page: SettingsPageId.privacy,
-    title: (l) => l.engineChatLogUpload,
-    keywords: (l) => l.searchKwChatLogUpload,
-    field: const SpotField(['session-log-deepseek'], 'enabled'),
-    condition: SpotCondition.engineField,
-  );
-
   // 本机引擎.
   static final autoStart = SettingSpot(
     'auto-start',
@@ -1395,7 +1340,6 @@ final _rows = <SettingSpot>[
   Spots.permissionDefault,
   Spots.phoneFiles,
   Spots.permissionPhoneConfirm,
-  Spots.visualReplies,
   Spots.phoneA11yRestore,
   Spots.phoneConfirm,
   Spots.phoneAutoCollapse,
@@ -1452,9 +1396,6 @@ final _rows = <SettingSpot>[
   Spots.notifyQuestion,
   Spots.notifyLive,
   Spots.notifySystem,
-  Spots.shareConfig,
-  Spots.usageStats,
-  Spots.chatLogUpload,
   Spots.autoStart,
   Spots.autoSafe,
   Spots.safeMode,

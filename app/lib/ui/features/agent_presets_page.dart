@@ -30,7 +30,9 @@ import 'preset_editor/preset_editor_page.dart';
 import '../common/brief_notice.dart';
 
 class AgentPresetsPage extends ConsumerWidget {
-  const AgentPresetsPage({super.key});
+  const AgentPresetsPage({super.key, this.title});
+
+  final String? title;
 
   Future<void> _setDefault(BuildContext context, WidgetRef ref, AgentPresetInfo preset) async {
     final l10n = context.l10n;
@@ -213,7 +215,7 @@ class AgentPresetsPage extends ConsumerWidget {
     final presets = ref.watch(agentPresetsProvider);
     final list = presets.value;
     return AppPage.list(
-      title: l10n.featuresAgentPresets,
+      title: title ?? l10n.featuresAgentPresets,
       subtitle: Text(l10n.featuresAgentPresetsSubtitle),
       actions: [
         GlassIconButton(
