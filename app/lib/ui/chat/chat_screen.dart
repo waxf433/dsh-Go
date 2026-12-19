@@ -2605,11 +2605,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                         ),
                       ),
                     ),
-                  if (!isDesktop &&
-                      (sessionId == null || idleBlank) &&
-                      !showChatHelp &&
-                      MediaQuery.viewInsetsOf(context).bottom == 0)
-                    SizedBox(height: MediaQuery.sizeOf(context).height * 0.20),
                 ],
               ),
             ),

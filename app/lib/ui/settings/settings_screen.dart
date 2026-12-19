@@ -28,7 +28,6 @@ import '../../state/settings_state.dart';
 import '../../state/slim_mode_state.dart';
 import '../../state/system_actions_state.dart';
 import '../../state/ui_mode_state.dart';
-import '../../state/update_state.dart';
 import '../account/account_page.dart';
 import '../account/account_widgets.dart';
 import '../chat/balance_widgets.dart' show formatMoney;
@@ -135,10 +134,6 @@ class SettingsScreen extends ConsumerWidget {
     final hostName = host.isLocal
         ? (desktop ? l10n.desktopThisComputer : l10n.commonThisPhone)
         : ref.watch(hostNameProvider(host)) ?? l10n.commonRemoteHost;
-    // 帮助与关于.
-    final update = ref.watch(appUpdateProvider);
-    final newVersion = update.hasUpdate && !update.isSkipped;
-
     final page = AppPage.list(
       title: l10n.commonSettings,
       children: [
@@ -283,7 +278,6 @@ class SettingsScreen extends ConsumerWidget {
               icon: AppIcons.info,
               tint: SettingsHues.help,
               spot: SettingsIndex.entry(SettingsPageId.about),
-              value: newVersion ? Text(l10n.hubAboutNewVersion) : null,
               onTap: () => _push(context, const AboutPage()),
             ),
           ],

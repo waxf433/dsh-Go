@@ -90,11 +90,8 @@ class EngineScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final state = ref.watch(localRuntimeProvider);
     final status = state.status;
-    final guest = ref.watch(androidSystemFeaturesProvider);
     final view = EngineStatusView.of(state);
-    final settings = ref.watch(settingsProvider);
     final colors = DshColors.of(context);
-    final logHeight = (MediaQuery.sizeOf(context).height * 0.42).clamp(260.0, 520.0);
     final failureCard = EngineFailureCard.visibleFor(status);
     final error = status.phase == RuntimePhase.error;
     // Nothing on this phone yet: no log to show, nothing to reset.
@@ -150,93 +147,189 @@ class EngineScreen extends ConsumerWidget {
               Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 16), child: _RelocationNote(issue.text)),
             const SafeModeCard(padding: EdgeInsets.fromLTRB(16, 0, 16, 16)),
             const RootMaintenanceBanner(padding: EdgeInsets.fromLTRB(16, 0, 16, 16)),
-            if (status.resetPending) ...[const ResetPendingNote(), const SizedBox(height: 10)],
             SettingsSection(
-              title: l10n.hubEngineStartup,
-              children: [
-                SettingsSwitchTile(
-                  spot: Spots.autoStart,
-                  value: settings.autoStartLocal,
-                  onChanged: (v) => unawaited(ref.read(settingsProvider.notifier).setAutoStartLocal(v)),
-                ),
-                if (guest) const SafeModeAutoSwitch(icon: null),
-                // iOS has no rescue profile of its own (SafeModeSettingsTiles is Android's and HarmonyOS's).
-                if (guest || ref.watch(operatingSystemProvider) == 'ohos')
-                  const SafeModeSettingsTiles(showAutoSwitch: false, icon: false),
-                if (!missing)
-                  ...switch (ref.watch(thirdPartyPluginsProvider).value) {
-                    final plugins? when plugins.isNotEmpty => [
-                      SettingsTile(
-                        title: l10n.phoneSafeDisableThirdPartySettings,
-                        subtitle: l10n.phoneSafeDisableThirdPartySettingsHint(plugins.length),
-                        onTap: status.phase.isBusy || status.rootMaintenanceEnabled
-                            ? null
-                            : () => unawaited(SafeModeActions.disableThirdPartyPlugins(context)),
-                      ),
-                    ],
-                    _ => const <Widget>[],
-                  },
-              ],
-            ),
-            // Their home is 设置; the way in from here keeps the name.
-            SettingsSection(
-              title: l10n.commonMore,
               children: [
                 SettingsTile(
-                  spot: SettingsIndex.entry(SettingsPageId.background),
-                  subtitle: guest
-                      ? l10n.phoneEngineKeepAliveHint
-                      : status.longTaskEligible
-                      ? l10n.harmonyEngineBackgroundHintLong
-                      : l10n.harmonyEngineBackgroundHint,
-                  onTap: () => _push(context, const BackgroundGuidePage()),
+                  icon: AppIcons.autostart,
+                  title: '启动与后台',
+                  subtitle: '自动启动、安全模式和后台运行',
+                  onTap: () => _push(context, const _EngineStartupPage()),
                 ),
                 SettingsTile(
-                  spot: SettingsIndex.entry(SettingsPageId.diagnostics),
-                  subtitle: l10n.phoneEngineDiagnosticsHint,
-                  onTap: () => _push(context, const DiagnosticsPage()),
+                  icon: AppIcons.terminal,
+                  title: '运行环境与日志',
+                  subtitle: '版本、架构和引擎日志',
+                  onTap: () => _push(context, const _EngineRuntimeLogPage()),
+                ),
+                SettingsTile(
+                  icon: AppIcons.folderOpen,
+                  title: '目录共享与救援',
+                  subtitle: 'Ubuntu 目录共享和工作区索引救援',
+                  onTap: () => _push(context, const _EngineSharingPage()),
+                ),
+                SettingsTile(
+                  icon: AppIcons.diagnostics,
+                  title: '诊断与维护',
+                  subtitle: '诊断、重置和卸载运行环境',
+                  onTap: () => _push(context, const _EngineMaintenancePage()),
                 ),
               ],
             ),
-            // iOS runs what the virtual shell can't in Linux, installed here on demand.
-            if (Theme.of(context).platform == TargetPlatform.iOS) const LinuxSection(),
-            SettingsSection(
-              title: l10n.phoneEngineRuntime,
-              children: [
-                InfoRow(
-                  label: l10n.commonVersion,
-                  value: shortRuntimeVersion(status.installedVersion ?? status.bundledVersion),
-                  mono: true,
-                ),
-                InfoRow(label: l10n.phoneEngineArchitecture, value: status.abi ?? '—', mono: true),
-                ...engineCapabilityRows(l10n, ref.watch(runtimeCapabilitiesProvider).value),
-              ],
-            ),
-            // Host-side SAF directory sharing & rootfs maintenance mode (works even if rootfs won't boot).
-            const FileSharingSettings(),
-            // A way around a broken index, next to the other ways out of trouble.
-            if (!missing) const WorkspaceRecoverySettings(),
-            if (!missing)
-              SettingsSection(
-                children: [
-                  _ResetRow(enabled: !status.phase.isBusy && !status.rootMaintenanceEnabled),
-                  LocalUninstallRow(enabled: !status.phase.isBusy && !status.rootMaintenanceEnabled),
-                ],
-              ),
-            if (!missing)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-                child: Consumer(
-                  builder: (context, ref, _) => TerminalCard(
-                    title: l10n.phoneEngineLogs,
-                    lines: ref.watch(localRuntimeLogsProvider),
-                    height: logHeight,
-                    collapsible: true,
-                  ),
-                ),
-              ),
           ],
         ),
+      ],
+    );
+  }
+}
+
+class _EngineStartupPage extends ConsumerWidget {
+  const _EngineStartupPage();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final status = ref.watch(localRuntimeProvider).status;
+    final guest = ref.watch(androidSystemFeaturesProvider);
+    final settings = ref.watch(settingsProvider);
+    final missing = status.runtimeMissing;
+    final os = ref.watch(operatingSystemProvider);
+    return AppPage.list(
+      title: '启动与后台',
+      children: [
+        SettingsSection(
+          title: l10n.hubEngineStartup,
+          children: [
+            SettingsSwitchTile(
+              spot: Spots.autoStart,
+              value: settings.autoStartLocal,
+              onChanged: (v) => unawaited(ref.read(settingsProvider.notifier).setAutoStartLocal(v)),
+            ),
+            if (guest) const SafeModeAutoSwitch(icon: null),
+            if (guest || os == 'ohos') const SafeModeSettingsTiles(showAutoSwitch: false, icon: false),
+            if (!missing)
+              ...switch (ref.watch(thirdPartyPluginsProvider).value) {
+                final plugins? when plugins.isNotEmpty => [
+                  SettingsTile(
+                    title: l10n.phoneSafeDisableThirdPartySettings,
+                    subtitle: l10n.phoneSafeDisableThirdPartySettingsHint(plugins.length),
+                    onTap: status.phase.isBusy || status.rootMaintenanceEnabled
+                        ? null
+                        : () => unawaited(SafeModeActions.disableThirdPartyPlugins(context)),
+                  ),
+                ],
+                _ => const <Widget>[],
+              },
+          ],
+        ),
+        SettingsSection(
+          children: [
+            SettingsTile(
+              spot: SettingsIndex.entry(SettingsPageId.background),
+              subtitle: guest
+                  ? l10n.phoneEngineKeepAliveHint
+                  : status.longTaskEligible
+                  ? l10n.harmonyEngineBackgroundHintLong
+                  : l10n.harmonyEngineBackgroundHint,
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const BackgroundGuidePage()),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _EngineRuntimeLogPage extends ConsumerWidget {
+  const _EngineRuntimeLogPage();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final status = ref.watch(localRuntimeProvider).status;
+    final missing = status.runtimeMissing;
+    final logHeight = (MediaQuery.sizeOf(context).height * 0.42).clamp(260.0, 520.0).toDouble();
+    return AppPage.list(
+      title: '运行环境与日志',
+      children: [
+        if (Theme.of(context).platform == TargetPlatform.iOS) const LinuxSection(),
+        SettingsSection(
+          title: l10n.phoneEngineRuntime,
+          children: [
+            InfoRow(
+              label: l10n.commonVersion,
+              value: shortRuntimeVersion(status.installedVersion ?? status.bundledVersion),
+              mono: true,
+            ),
+            InfoRow(label: l10n.phoneEngineArchitecture, value: status.abi ?? '—', mono: true),
+            ...engineCapabilityRows(l10n, ref.watch(runtimeCapabilitiesProvider).value),
+          ],
+        ),
+        if (!missing)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+            child: Consumer(
+              builder: (context, ref, _) => TerminalCard(
+                title: l10n.phoneEngineLogs,
+                lines: ref.watch(localRuntimeLogsProvider),
+                height: logHeight,
+                collapsible: true,
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _EngineSharingPage extends ConsumerWidget {
+  const _EngineSharingPage();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final missing = ref.watch(localRuntimeProvider).status.runtimeMissing;
+    return AppPage.list(
+      title: '目录共享与救援',
+      children: [
+        const FileSharingSettings(),
+        if (!missing) const WorkspaceRecoverySettings(),
+      ],
+    );
+  }
+}
+
+class _EngineMaintenancePage extends ConsumerWidget {
+  const _EngineMaintenancePage();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final status = ref.watch(localRuntimeProvider).status;
+    final missing = status.runtimeMissing;
+    return AppPage.list(
+      title: '诊断与维护',
+      children: [
+        if (status.resetPending)
+          const Padding(padding: EdgeInsets.fromLTRB(16, 0, 16, 10), child: ResetPendingNote()),
+        SettingsSection(
+          children: [
+            SettingsTile(
+              spot: SettingsIndex.entry(SettingsPageId.diagnostics),
+              subtitle: l10n.phoneEngineDiagnosticsHint,
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const DiagnosticsPage()),
+              ),
+            ),
+          ],
+        ),
+        if (!missing)
+          SettingsSection(
+            children: [
+              _ResetRow(enabled: !status.phase.isBusy && !status.rootMaintenanceEnabled),
+              LocalUninstallRow(enabled: !status.phase.isBusy && !status.rootMaintenanceEnabled),
+            ],
+          ),
       ],
     );
   }
