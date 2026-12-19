@@ -14,7 +14,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../feel/feel.dart';
 import '../notify/chat_alerts.dart';
+import '../pet_voice/pet_voice.dart';
 import '../performance/performance_state.dart';
+import '../speech/read_aloud.dart';
 import '../state/bots_state.dart' show dsBotSessionFilterProvider;
 import '../state/chat_state.dart';
 import '../state/connection_state.dart';
@@ -23,6 +25,7 @@ import '../state/notify_state.dart' show FlagController, appForegroundProvider, 
 import '../state/run_activity.dart';
 import '../state/run_pulse.dart';
 import '../state/session_attention_state.dart';
+import '../state/sessions_state.dart';
 import '../state/slim_mode_state.dart';
 import 'overlay_channel.dart' show petOverlayChannelProvider;
 import 'pet_mood.dart';
@@ -162,7 +165,7 @@ class PetEventBus {
   /// One alert. [bubble]: it may raise a bubble (it went to the pet or to the
   /// system, not to the conversation on screen, not switched off). [asked]:
   /// the turn answered 问一句, its bubble shows the reply.
-  void alert(ChatAlert alert, DateTime now, {bool bubble = false, bool asked = false}) {
+  void alert(ChatAlert alert, DateTime now, {bool bubble = false, bool asked = false, bool replyPreview = false}) {
     final kind = switch (alert.kind) {
       AlertKind.done => PetEventKind.done,
       // An engine restart is not the turn's failure: no error.
@@ -198,7 +201,7 @@ class PetEventBus {
         at: now,
         bubble: bubble,
         ask: ask,
-        preview: asked && kind == PetEventKind.done ? alert.reply : null,
+        preview: kind == PetEventKind.done && (asked || replyPreview) ? alert.reply : null,
       ),
     );
   }
@@ -221,7 +224,28 @@ final petEventBusProvider = Provider<PetEventBus>((ref) {
 void petHearAlert(Ref ref, ChatAlert alert, {bool bubble = false}) {
   final asked =
       alert.key == turnKey && ref.read(petAskedProvider.notifier).take(PetTarget(alert.host, alert.sessionId));
-  ref.read(petEventBusProvider).alert(alert, ref.read(petClockProvider)(), bubble: bubble, asked: asked);
+  final current = alert.sessionId == ref.read(currentSessionProvider);
+  final onScreen = ref.read(petOnScreenProvider);
+  final text = alert.speechText?.trim();
+  final showReply = current && onScreen && alert.kind == AlertKind.done && text != null && text.isNotEmpty;
+  final speak =
+      showReply &&
+      ref.read(petVoiceSoundProvider) &&
+      !ref.read(petVoiceOwnerProvider).active;
+  ref
+      .read(petEventBusProvider)
+      .alert(
+        alert,
+        ref.read(petClockProvider)(),
+        bubble: bubble || showReply,
+        asked: asked,
+        replyPreview: showReply,
+      );
+  if (speak) {
+    unawaited(
+      ref.read(readAloudProvider.notifier).toggle(alert.key, text!, onError: (Object _) {}),
+    );
+  }
 }
 
 /// Conversations 问一句 sent to whose turn hasn't ended yet: that turn's end

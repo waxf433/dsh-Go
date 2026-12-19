@@ -170,13 +170,13 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
         ),
         SettingsSection(
           title: '悬浮语音',
-          footer: const Text('唤醒后由手机悬浮字幕显示对话，不打开 App。关闭声音后仍会显示字幕并自动发送。'),
+          footer: const Text('唤醒后由手机悬浮字幕显示对话，不打开 App；普通聊天的回复也会显示在桌宠气泡并由桌宠朗读。关闭声音后仍显示气泡和字幕，语音仍会自动发送。'),
           children: [
             SettingsSwitchTile(
               key: const ValueKey('shubu-voice-sound'),
               icon: AppIcons.readAloud,
-              title: '悬浮语音回复播放声音',
-              subtitle: '关闭后只显示字幕，不朗读回复',
+              title: '桌宠回复播放声音',
+              subtitle: '关闭后只显示桌宠气泡和字幕，不朗读回复',
               value: ref.watch(petVoiceSoundProvider),
               onChanged: (on) => unawaited(ref.read(petVoiceSoundProvider.notifier).set(on)),
             ),

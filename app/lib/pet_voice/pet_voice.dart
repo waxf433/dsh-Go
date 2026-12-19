@@ -131,6 +131,9 @@ class PetVoiceOwner {
     }
   }
 
+  /// A headless wake-word call owns the microphone and the speech output.
+  bool get active => _call != null;
+
   Future<void> _wake() async {
     if (_closed || _busy) return;
     _busy = true;

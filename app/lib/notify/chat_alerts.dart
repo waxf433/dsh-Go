@@ -91,6 +91,7 @@ class ChatAlert {
     this.petToken,
     this.choices,
     this.reply,
+    this.speechText,
     this.endSeq,
     this.turn,
     this.sourceSessionId,
@@ -139,6 +140,10 @@ class ChatAlert {
 
   /// A finished turn's reply, masked, on one line: 问一句's answer.
   final String? reply;
+
+  /// The same finished reply, longer and still masked, for the pet to read
+  /// aloud. Kept apart from [reply] so bubbles stay short.
+  final String? speechText;
 
   /// Metadata projection keeps the actual source distinct from navigation.
   final int? endSeq, turn;
@@ -940,6 +945,7 @@ class HostAlertTracker {
       turnEndKind: outcome.reason.kind,
       cancelCause: outcome.reason.cancelCause,
       reply: _clipSnippet(reply, 200),
+      speechText: _clipSnippet(reply, 1600),
       endSeq: outcome.seq,
       turn: outcome.turn,
       sourceSessionId: sessionId,
