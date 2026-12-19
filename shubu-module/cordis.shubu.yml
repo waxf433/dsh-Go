@@ -1,0 +1,39 @@
+# 舒布本机模型 + 默认模型 + 语音识别；module v0.3.5 起开机自动恢复。
+- id: agent-default-model
+  name: "@deepseek-ai/dsh-agent-default-model"
+  config:
+    provider: shubu-local
+    model: qwen3-4b-instruct-2507
+    reasoningEffort: off
+- id: speech-to-text
+  name: "@deepseek-ai/dsh-experimental-speech-to-text"
+  config:
+    autoOrder:
+      - deepseek-asr
+      - sensevoice-local
+    defaultProvider: sensevoice-local
+- id: llm-pi-ai
+  name: "@deepseek-ai/dsh-llm-pi-ai"
+  config:
+    providers:
+      shubu-local:
+        displayName: "本机 Qwen"
+        api: openai-completions
+        baseURL: "http://127.0.0.1:8080/v1"
+        headers:
+          Authorization: "Bearer shubu-local"
+        models:
+          - id: qwen3-4b-instruct-2507
+            name: "Qwen3 4B Instruct 2507"
+            contextWindow: 32768
+            maxTokens: 2048
+          - id: qwen3-8b
+            name: "Qwen3 8B"
+            contextWindow: 24576
+            maxTokens: 2048
+        defaultContextWindow: 32768
+- id: agent-preset-registry
+  name: "@deepseek-ai/dsh-agent-preset-registry"
+  config:
+    default: standard
+    selectedDefault: dsh-go-companion-full
