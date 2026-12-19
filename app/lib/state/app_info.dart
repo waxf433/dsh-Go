@@ -34,6 +34,11 @@ abstract final class AppInfo {
   static const officialRepo = updateRepo;
   static const officialRepoHost = 'github.com/$officialRepo';
   static const officialRepoUrl = 'https://github.com/$officialRepo';
+  /// This fork's source repository and licence.
+  static const sourceRepo = 'waxf433/dsh-Go';
+  static const sourceRepoHost = 'github.com/$sourceRepo';
+  static const sourceRepoUrl = 'https://github.com/$sourceRepo';
+  static const license = 'AGPL-3.0';
   static const officialWebsiteHost = 'go.chimneys.ai';
   static const officialWebsiteUrl = updateMirrorOrigin;
 

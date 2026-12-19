@@ -276,6 +276,18 @@ class SettingsScreen extends ConsumerWidget {
               ),
           ],
         ),
+        SettingsSection(
+          title: l10n.hubGroupHelp,
+          children: [
+            SettingsTile(
+              icon: AppIcons.info,
+              tint: SettingsHues.help,
+              spot: SettingsIndex.entry(SettingsPageId.about),
+              value: newVersion ? Text(l10n.hubAboutNewVersion) : null,
+              onTap: () => _push(context, const AboutPage()),
+            ),
+          ],
+        ),
         Padding(
           padding: EdgeInsets.only(top: desktop ? 12 : 8, bottom: desktop ? 8 : 0),
           child: Center(child: BrandMark(size: 18, color: colors.textDisabled)),

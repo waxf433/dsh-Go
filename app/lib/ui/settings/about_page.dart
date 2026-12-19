@@ -59,6 +59,7 @@ class AboutPage extends ConsumerWidget {
             ),
             SettingsTile(
               spot: Spots.licenses,
+              subtitle: AppInfo.license,
               onTap: () => showLicensePage(
                 context: context,
                 applicationName: AppInfo.name,
@@ -66,6 +67,14 @@ class AboutPage extends ConsumerWidget {
                 applicationIcon: const Padding(padding: EdgeInsets.all(12), child: BrandMark(size: 56, tile: true)),
                 applicationLegalese: AppInfo.disclaimer,
               ),
+            ),
+            _authorLink(
+              context,
+              ref,
+              'about-source-repo',
+              'Git 地址',
+              AppInfo.sourceRepoHost,
+              AppInfo.sourceRepoUrl,
             ),
           ],
         ),
