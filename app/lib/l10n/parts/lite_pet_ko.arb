@@ -1,5 +1,11 @@
 {
   "litePetAppearance": "펫 외형",
+  "litePetVoiceBubbleLifetime": "말풍선 표시 시간",
+  "litePetVoiceBubbleHint": "스트리밍 또는 읽어주는 동안 계속 표시됩니다",
+  "litePetVoiceBubbleNoAutoClose": "자동으로 닫지 않음",
+  "litePetVoiceBubbleCustomValue": "사용자 지정 · {seconds}초",
+  "@litePetVoiceBubbleCustomValue": {"placeholders": {"seconds": {"type": "int"}}},
+  "litePetVoiceBubbleRange": "3–60초를 입력하세요",
   "litePetOverlay": "플로팅 펫",
   "litePetVoice": "호출어 및 음성",
   "litePetPersonaMemory": "성격 및 기억",

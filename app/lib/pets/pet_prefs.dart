@@ -26,6 +26,22 @@ enum PetOverlayRenderer {
   static PetOverlayRenderer fromName(String? value) => values.asNameMap()[value] ?? pixel;
 }
 
+enum PetVoiceBubbleLifetime {
+  noAutoClose(0),
+  seconds5(5),
+  seconds10(10),
+  seconds20(20),
+  seconds30(30),
+  custom(null);
+
+  const PetVoiceBubbleLifetime(this.seconds);
+  static const defaultValue = seconds20;
+  static const customMin = 3, customMax = 60, customDefault = 20;
+  final int? seconds;
+  static bool validCustom(int value) => value >= customMin && value <= customMax;
+  static PetVoiceBubbleLifetime fromName(Object? value) => values.asNameMap()[value] ?? defaultValue;
+}
+
 /// 「取景」 for the companion in the overlay, as the stage reads `floatZoom`
 /// and `floatY` (app/assets/companion/stage.js): her model stands 2 tall
 /// around 0, the camera looks at `y` and magnifies by `zoom`.
@@ -43,8 +59,7 @@ enum PetOverlayFraming {
   final double y;
 
   /// The preset [prefs] holds; anything else (set some other way) reads as [full].
-  static PetOverlayFraming of(PetPrefs prefs) =>
-      prefs.floatZoom == half.zoom && prefs.floatY == half.y ? half : full;
+  static PetOverlayFraming of(PetPrefs prefs) => prefs.floatZoom == half.zoom && prefs.floatY == half.y ? half : full;
 }
 
 @immutable
@@ -60,6 +75,8 @@ class PetPrefs {
     this.floatZoom = 0.9,
     this.floatY = 0,
     this.fade = true,
+    this.voiceBubbleLifetime = PetVoiceBubbleLifetime.defaultValue,
+    this.voiceBubbleCustomSeconds = PetVoiceBubbleLifetime.customDefault,
     this.loaded = false,
   });
 
@@ -90,6 +107,9 @@ class PetPrefs {
 
   /// 「闲着时变淡」: out of the app, the pet (or her float) fades back when nothing goes on.
   final bool fade;
+  final PetVoiceBubbleLifetime voiceBubbleLifetime;
+  final int voiceBubbleCustomSeconds;
+  int get voiceBubbleSeconds => voiceBubbleLifetime.seconds ?? voiceBubbleCustomSeconds;
   final bool loaded;
 
   bool get enabled => packId != noPetId;
@@ -108,6 +128,8 @@ class PetPrefs {
     double? floatZoom,
     double? floatY,
     bool? fade,
+    PetVoiceBubbleLifetime? voiceBubbleLifetime,
+    int? voiceBubbleCustomSeconds,
     bool? loaded,
   }) => PetPrefs(
     packId: packId ?? this.packId,
@@ -120,6 +142,8 @@ class PetPrefs {
     floatZoom: floatZoom ?? this.floatZoom,
     floatY: floatY ?? this.floatY,
     fade: fade ?? this.fade,
+    voiceBubbleLifetime: voiceBubbleLifetime ?? this.voiceBubbleLifetime,
+    voiceBubbleCustomSeconds: voiceBubbleCustomSeconds ?? this.voiceBubbleCustomSeconds,
     loaded: loaded ?? this.loaded,
   );
 
@@ -136,11 +160,26 @@ class PetPrefs {
       other.floatZoom == floatZoom &&
       other.floatY == floatY &&
       other.fade == fade &&
+      other.voiceBubbleLifetime == voiceBubbleLifetime &&
+      other.voiceBubbleCustomSeconds == voiceBubbleCustomSeconds &&
       other.loaded == loaded;
 
   @override
-  int get hashCode => Object.hash(packId, packExplicit, size, customHeight, position, hiddenUntil,
-      overlayRenderer, floatZoom, floatY, fade, loaded);
+  int get hashCode => Object.hash(
+    packId,
+    packExplicit,
+    size,
+    customHeight,
+    position,
+    hiddenUntil,
+    overlayRenderer,
+    floatZoom,
+    floatY,
+    fade,
+    voiceBubbleLifetime,
+    voiceBubbleCustomSeconds,
+    loaded,
+  );
 }
 
 class PetPrefsController extends Notifier<PetPrefs> {
@@ -153,6 +192,8 @@ class PetPrefsController extends Notifier<PetPrefs> {
     renderer: 'pet.overlay_renderer',
     framing: 'pet.overlay_framing',
     fade: 'pet.overlay_fade',
+    voiceBubbleLifetime: 'pet.voice_bubble_lifetime',
+    voiceBubbleCustomSeconds: 'pet.voice_bubble_custom_seconds',
   );
 
   late Future<void> _loaded;
@@ -194,6 +235,7 @@ class PetPrefsController extends Notifier<PetPrefs> {
       } on FormatException {
         // A corrupt framing preference cannot change the renderer default.
       }
+      final customSeconds = prefs.getInt(keys.voiceBubbleCustomSeconds);
       state = PetPrefs(
         packId: explicit
             ? pack!
@@ -209,6 +251,10 @@ class PetPrefsController extends Notifier<PetPrefs> {
         floatZoom: zoom,
         floatY: y,
         fade: prefs.getBool(keys.fade) ?? true,
+        voiceBubbleLifetime: PetVoiceBubbleLifetime.fromName(prefs.get(keys.voiceBubbleLifetime)),
+        voiceBubbleCustomSeconds: customSeconds != null && PetVoiceBubbleLifetime.validCustom(customSeconds)
+            ? customSeconds
+            : PetVoiceBubbleLifetime.customDefault,
         loaded: true,
       );
     } catch (_) {
@@ -261,6 +307,17 @@ class PetPrefsController extends Notifier<PetPrefs> {
   static double _customHeight(double? dp) =>
       dp == null || !dp.isFinite ? 30 : dp.clamp(PetSize.customMin, PetSize.customMax).toDouble();
   Future<void> setFade(bool v) => _save((s) => s.copyWith(fade: v), (p) => p.setBool(keys.fade, v));
+
+  Future<void> setVoiceBubbleLifetime(PetVoiceBubbleLifetime value, {int? customSeconds}) {
+    if (customSeconds != null && !PetVoiceBubbleLifetime.validCustom(customSeconds)) {
+      throw RangeError.range(customSeconds, PetVoiceBubbleLifetime.customMin, PetVoiceBubbleLifetime.customMax);
+    }
+    return _save((s) => s.copyWith(voiceBubbleLifetime: value, voiceBubbleCustomSeconds: customSeconds), (p) async {
+      if (customSeconds != null) await p.setInt(keys.voiceBubbleCustomSeconds, customSeconds);
+      await p.setString(keys.voiceBubbleLifetime, value.name);
+    });
+  }
+
   Future<void> setOverlayRenderer(PetOverlayRenderer value) =>
       _save((s) => s.copyWith(overlayRenderer: value), (p) => p.setString(keys.renderer, value.name));
 
@@ -270,9 +327,12 @@ class PetPrefsController extends Notifier<PetPrefs> {
     if (!zoom.isFinite || zoom <= 0 || zoom > 4 || !y.isFinite || y < -1 || y > 1) {
       throw ArgumentError('Invalid companion framing');
     }
-    return _save((s) => s.copyWith(floatZoom: zoom, floatY: y),
-        (p) => p.setString(keys.framing, jsonEncode({'zoom': zoom, 'y': y})));
+    return _save(
+      (s) => s.copyWith(floatZoom: zoom, floatY: y),
+      (p) => p.setString(keys.framing, jsonEncode({'zoom': zoom, 'y': y})),
+    );
   }
+
   Future<void> setPosition(double v) {
     final x = v.clamp(0.0, 1.0);
     return _save((s) => s.copyWith(position: x), (p) => p.setDouble(keys.position, x));

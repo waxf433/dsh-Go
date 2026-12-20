@@ -1,5 +1,11 @@
 {
   "litePetAppearance": "Внешность питомца",
+  "litePetVoiceBubbleLifetime": "Время показа пузыря",
+  "litePetVoiceBubbleHint": "Остаётся видимым во время ответа и озвучивания",
+  "litePetVoiceBubbleNoAutoClose": "Не закрывать автоматически",
+  "litePetVoiceBubbleCustomValue": "Свое · {seconds} с",
+  "@litePetVoiceBubbleCustomValue": {"placeholders": {"seconds": {"type": "int"}}},
+  "litePetVoiceBubbleRange": "Введите от 3 до 60 секунд",
   "litePetOverlay": "Питомец поверх приложений",
   "litePetVoice": "Активация и голос",
   "litePetPersonaMemory": "Характер и память",

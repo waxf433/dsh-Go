@@ -18309,6 +18309,23 @@ class L10nRu extends L10n {
   String get litePetAppearance => 'Внешность питомца';
 
   @override
+  String get litePetVoiceBubbleLifetime => 'Время показа пузыря';
+
+  @override
+  String get litePetVoiceBubbleHint => 'Остаётся видимым во время ответа и озвучивания';
+
+  @override
+  String get litePetVoiceBubbleNoAutoClose => 'Не закрывать автоматически';
+
+  @override
+  String litePetVoiceBubbleCustomValue(int seconds) {
+    return 'Свое · $seconds с';
+  }
+
+  @override
+  String get litePetVoiceBubbleRange => 'Введите от 3 до 60 секунд';
+
+  @override
   String get litePetOverlay => 'Питомец поверх приложений';
 
   @override

@@ -16747,6 +16747,23 @@ class L10nZh extends L10n {
   String get litePetAppearance => '宠物外观';
 
   @override
+  String get litePetVoiceBubbleLifetime => '气泡停留时间';
+
+  @override
+  String get litePetVoiceBubbleHint => '流式输出或朗读时不会关闭';
+
+  @override
+  String get litePetVoiceBubbleNoAutoClose => '不自动关闭';
+
+  @override
+  String litePetVoiceBubbleCustomValue(int seconds) {
+    return '自定义 · $seconds 秒';
+  }
+
+  @override
+  String get litePetVoiceBubbleRange => '请输入 3–60 秒';
+
+  @override
   String get litePetOverlay => '悬浮窗';
 
   @override

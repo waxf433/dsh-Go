@@ -10354,6 +10354,18 @@
   "linuxProxyUrlInvalid": "请填 http:// 或 https:// 开头的地址，例如 http://127.0.0.1:7890",
   "searchKwLinux": "Linux,终端,命令行,虚拟机,gh,GitHub CLI,python,pip,代理",
   "litePetAppearance": "宠物外观",
+  "litePetVoiceBubbleLifetime": "气泡停留时间",
+  "litePetVoiceBubbleHint": "流式输出或朗读时不会关闭",
+  "litePetVoiceBubbleNoAutoClose": "不自动关闭",
+  "litePetVoiceBubbleCustomValue": "自定义 · {seconds} 秒",
+  "@litePetVoiceBubbleCustomValue": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "litePetVoiceBubbleRange": "请输入 3–60 秒",
   "litePetOverlay": "悬浮窗",
   "litePetVoice": "唤醒与语音",
   "litePetPersonaMemory": "人格与记忆",

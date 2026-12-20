@@ -1,5 +1,11 @@
 {
   "litePetAppearance": "ペットの外見",
+  "litePetVoiceBubbleLifetime": "吹き出しの表示時間",
+  "litePetVoiceBubbleHint": "ストリーミング中や読み上げ中は閉じません",
+  "litePetVoiceBubbleNoAutoClose": "自動で閉じない",
+  "litePetVoiceBubbleCustomValue": "カスタム · {seconds}秒",
+  "@litePetVoiceBubbleCustomValue": {"placeholders": {"seconds": {"type": "int"}}},
+  "litePetVoiceBubbleRange": "3～60秒で入力",
   "litePetOverlay": "フローティングペット",
   "litePetVoice": "ウェイクワードと音声",
   "litePetPersonaMemory": "性格と記憶",

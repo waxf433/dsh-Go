@@ -1,5 +1,11 @@
 {
   "litePetAppearance": "Aspecto de la mascota",
+  "litePetVoiceBubbleLifetime": "Duración de la burbuja",
+  "litePetVoiceBubbleHint": "Visible mientras se transmite o habla",
+  "litePetVoiceBubbleNoAutoClose": "No cerrar automáticamente",
+  "litePetVoiceBubbleCustomValue": "Personalizado · {seconds}s",
+  "@litePetVoiceBubbleCustomValue": {"placeholders": {"seconds": {"type": "int"}}},
+  "litePetVoiceBubbleRange": "Introduce 3–60 segundos",
   "litePetOverlay": "Mascota flotante",
   "litePetVoice": "Activación y voz",
   "litePetPersonaMemory": "Personalidad y memoria",

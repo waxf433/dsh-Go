@@ -12,6 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../companion/companion_voice.dart' show speechSpeakerProvider;
 import '../companion/companion_voice_source.dart' show CompanionVoiceSource;
 import '../pets/lite_pet_memory.dart';
+import '../pets/pet_prefs.dart';
 import '../speech/call/voice_call.dart';
 import '../speech/deepseek_speech.dart' show deepSeekSpeechGapProvider, deepSeekSpeechProvider;
 import '../speech/speech_audio.dart' show speechAudioProvider;
@@ -247,7 +248,17 @@ class PetVoiceOwner {
     final key = '$status\u0000$user\u0000$assistant';
     if (key == _captionKey) return;
     _captionKey = key;
-    unawaited(_send('caption', {'visible': true, 'status': status, 'user': user, 'assistant': assistant}));
+    final lifetime = _ref.read(petPrefsProvider).voiceBubbleSeconds;
+    final settled = _phase == CallPhase.listening && assistant.isNotEmpty;
+    unawaited(
+      _send('caption', {
+        'visible': true,
+        'status': status,
+        'user': user,
+        'assistant': assistant,
+        if (settled) 'closeAfterSeconds': lifetime,
+      }),
+    );
   }
 
   /// The native pet bubble shows a few lines; send a rolling tail, not the whole reply.

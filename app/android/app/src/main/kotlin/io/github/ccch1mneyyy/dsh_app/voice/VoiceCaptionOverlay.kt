@@ -24,11 +24,12 @@ object VoiceCaptionOverlay {
     }
 
     @JvmStatic
-    fun update(context: Context, visible: Boolean, status: String, user: String, assistant: String) {
+    fun update(context: Context, visible: Boolean, status: String, user: String, assistant: String, closeAfterSeconds: Int? = null) {
         if (Looper.myLooper() != Looper.getMainLooper()) {
-            main.post { update(context, visible, status, user, assistant) }
+            main.post { update(context, visible, status, user, assistant, closeAfterSeconds) }
             return
         }
+        main.removeCallbacksAndMessages(context)
         if (!visible) {
             PetOverlay.setVoiceCaption(null, null)
             return
@@ -43,6 +44,9 @@ object VoiceCaptionOverlay {
             else -> null
         }
         PetOverlay.setVoiceCaption(line, detail)
+        if (closeAfterSeconds != null && closeAfterSeconds > 0) {
+            main.postAtTime({ PetOverlay.setVoiceCaption(null, null) }, context, android.os.SystemClock.uptimeMillis() + closeAfterSeconds * 1000L)
+        }
     }
 
     @JvmStatic

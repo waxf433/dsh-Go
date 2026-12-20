@@ -30773,6 +30773,36 @@ abstract class L10n {
   /// **'宠物外观'**
   String get litePetAppearance;
 
+  /// No description provided for @litePetVoiceBubbleLifetime.
+  ///
+  /// In zh, this message translates to:
+  /// **'气泡停留时间'**
+  String get litePetVoiceBubbleLifetime;
+
+  /// No description provided for @litePetVoiceBubbleHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'流式输出或朗读时不会关闭'**
+  String get litePetVoiceBubbleHint;
+
+  /// No description provided for @litePetVoiceBubbleNoAutoClose.
+  ///
+  /// In zh, this message translates to:
+  /// **'不自动关闭'**
+  String get litePetVoiceBubbleNoAutoClose;
+
+  /// No description provided for @litePetVoiceBubbleCustomValue.
+  ///
+  /// In zh, this message translates to:
+  /// **'自定义 · {seconds} 秒'**
+  String litePetVoiceBubbleCustomValue(int seconds);
+
+  /// No description provided for @litePetVoiceBubbleRange.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入 3–60 秒'**
+  String get litePetVoiceBubbleRange;
+
   /// No description provided for @litePetOverlay.
   ///
   /// In zh, this message translates to:

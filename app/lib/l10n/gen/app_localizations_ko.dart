@@ -16823,6 +16823,23 @@ class L10nKo extends L10n {
   String get litePetAppearance => '펫 외형';
 
   @override
+  String get litePetVoiceBubbleLifetime => '말풍선 표시 시간';
+
+  @override
+  String get litePetVoiceBubbleHint => '스트리밍 또는 읽어주는 동안 계속 표시됩니다';
+
+  @override
+  String get litePetVoiceBubbleNoAutoClose => '자동으로 닫지 않음';
+
+  @override
+  String litePetVoiceBubbleCustomValue(int seconds) {
+    return '사용자 지정 · $seconds초';
+  }
+
+  @override
+  String get litePetVoiceBubbleRange => '3–60초를 입력하세요';
+
+  @override
   String get litePetOverlay => '플로팅 펫';
 
   @override

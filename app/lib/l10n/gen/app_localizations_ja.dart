@@ -16793,6 +16793,23 @@ class L10nJa extends L10n {
   String get litePetAppearance => 'ペットの外見';
 
   @override
+  String get litePetVoiceBubbleLifetime => '吹き出しの表示時間';
+
+  @override
+  String get litePetVoiceBubbleHint => 'ストリーミング中や読み上げ中は閉じません';
+
+  @override
+  String get litePetVoiceBubbleNoAutoClose => '自動で閉じない';
+
+  @override
+  String litePetVoiceBubbleCustomValue(int seconds) {
+    return 'カスタム · $seconds秒';
+  }
+
+  @override
+  String get litePetVoiceBubbleRange => '3～60秒で入力';
+
+  @override
   String get litePetOverlay => 'フローティングペット';
 
   @override

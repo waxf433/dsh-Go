@@ -17765,6 +17765,23 @@ class L10nEs extends L10n {
   String get litePetAppearance => 'Aspecto de la mascota';
 
   @override
+  String get litePetVoiceBubbleLifetime => 'Duración de la burbuja';
+
+  @override
+  String get litePetVoiceBubbleHint => 'Visible mientras se transmite o habla';
+
+  @override
+  String get litePetVoiceBubbleNoAutoClose => 'No cerrar automáticamente';
+
+  @override
+  String litePetVoiceBubbleCustomValue(int seconds) {
+    return 'Personalizado · ${seconds}s';
+  }
+
+  @override
+  String get litePetVoiceBubbleRange => 'Introduce 3–60 segundos';
+
+  @override
   String get litePetOverlay => 'Mascota flotante';
 
   @override

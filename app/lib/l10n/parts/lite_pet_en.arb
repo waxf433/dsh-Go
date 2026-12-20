@@ -1,5 +1,11 @@
 {
   "litePetAppearance": "Pet appearance",
+  "litePetVoiceBubbleLifetime": "Bubble lifetime",
+  "litePetVoiceBubbleHint": "Stays visible while streaming or speaking",
+  "litePetVoiceBubbleNoAutoClose": "Do not close automatically",
+  "litePetVoiceBubbleCustomValue": "Custom · {seconds}s",
+  "@litePetVoiceBubbleCustomValue": {"placeholders": {"seconds": {"type": "int"}}},
+  "litePetVoiceBubbleRange": "Enter 3–60 seconds",
   "litePetOverlay": "Floating pet",
   "litePetVoice": "Wake word and voice",
   "litePetPersonaMemory": "Persona and memory",

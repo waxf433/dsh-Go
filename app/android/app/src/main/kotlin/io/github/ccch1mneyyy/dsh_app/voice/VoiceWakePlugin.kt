@@ -52,6 +52,7 @@ class VoiceWakePlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
                     call.argument<String>("status").orEmpty(),
                     call.argument<String>("user").orEmpty(),
                     call.argument<String>("assistant").orEmpty(),
+                    call.argument<Int>("closeAfterSeconds"),
                 )
                 result.success(null)
             }

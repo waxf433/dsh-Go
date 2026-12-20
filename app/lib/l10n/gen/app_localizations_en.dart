@@ -17547,6 +17547,23 @@ class L10nEn extends L10n {
   String get litePetAppearance => 'Pet appearance';
 
   @override
+  String get litePetVoiceBubbleLifetime => 'Bubble lifetime';
+
+  @override
+  String get litePetVoiceBubbleHint => 'Stays visible while streaming or speaking';
+
+  @override
+  String get litePetVoiceBubbleNoAutoClose => 'Do not close automatically';
+
+  @override
+  String litePetVoiceBubbleCustomValue(int seconds) {
+    return 'Custom · ${seconds}s';
+  }
+
+  @override
+  String get litePetVoiceBubbleRange => 'Enter 3–60 seconds';
+
+  @override
   String get litePetOverlay => 'Floating pet';
 
   @override
