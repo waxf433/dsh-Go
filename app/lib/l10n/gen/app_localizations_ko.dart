@@ -16849,6 +16849,36 @@ class L10nKo extends L10n {
   String get litePetPersonaMemory => '성격 및 기억';
 
   @override
+  String get litePetProactive => '먼저 말하기';
+
+  @override
+  String get litePetProactiveHint => '자동 관찰은 아직 연결되지 않았으며 설정은 이 기기에 저장됩니다.';
+
+  @override
+  String get litePetProactiveDisabledHint => '기능 연결 중입니다. 켜도 모델을 호출하지 않습니다.';
+
+  @override
+  String get litePetProactiveFrequency => '빈도';
+
+  @override
+  String get litePetProactiveLow => '낮음';
+
+  @override
+  String get litePetProactiveNormal => '보통';
+
+  @override
+  String get litePetProactiveHigh => '높음';
+
+  @override
+  String get litePetProactiveQuietHours => '조용한 시간';
+
+  @override
+  String get litePetProactiveQuietStart => '조용한 시간 시작';
+
+  @override
+  String get litePetProactiveQuietEnd => '조용한 시간 종료';
+
+  @override
   String get litePetPersona => '펫 성격 설정';
 
   @override

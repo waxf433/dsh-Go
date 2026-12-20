@@ -30821,6 +30821,66 @@ abstract class L10n {
   /// **'人格与记忆'**
   String get litePetPersonaMemory;
 
+  /// No description provided for @litePetProactive.
+  ///
+  /// In zh, this message translates to:
+  /// **'主动搭话'**
+  String get litePetProactive;
+
+  /// No description provided for @litePetProactiveHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'主动搭话尚未启用自动观察；设置只保存在本机。'**
+  String get litePetProactiveHint;
+
+  /// No description provided for @litePetProactiveDisabledHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'自动搭话功能正在接入，打开后暂不触发模型调用。'**
+  String get litePetProactiveDisabledHint;
+
+  /// No description provided for @litePetProactiveFrequency.
+  ///
+  /// In zh, this message translates to:
+  /// **'搭话频率'**
+  String get litePetProactiveFrequency;
+
+  /// No description provided for @litePetProactiveLow.
+  ///
+  /// In zh, this message translates to:
+  /// **'少'**
+  String get litePetProactiveLow;
+
+  /// No description provided for @litePetProactiveNormal.
+  ///
+  /// In zh, this message translates to:
+  /// **'正常'**
+  String get litePetProactiveNormal;
+
+  /// No description provided for @litePetProactiveHigh.
+  ///
+  /// In zh, this message translates to:
+  /// **'多'**
+  String get litePetProactiveHigh;
+
+  /// No description provided for @litePetProactiveQuietHours.
+  ///
+  /// In zh, this message translates to:
+  /// **'安静时段'**
+  String get litePetProactiveQuietHours;
+
+  /// No description provided for @litePetProactiveQuietStart.
+  ///
+  /// In zh, this message translates to:
+  /// **'安静时段开始'**
+  String get litePetProactiveQuietStart;
+
+  /// No description provided for @litePetProactiveQuietEnd.
+  ///
+  /// In zh, this message translates to:
+  /// **'安静时段结束'**
+  String get litePetProactiveQuietEnd;
+
   /// No description provided for @litePetPersona.
   ///
   /// In zh, this message translates to:

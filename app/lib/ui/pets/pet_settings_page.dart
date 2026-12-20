@@ -16,6 +16,7 @@ import '../shell/page_frame.dart';
 import 'pet_customize_page.dart';
 import 'pet_overlay_settings_page.dart';
 import 'pet_persona_memory_page.dart';
+import 'pet_proactive_settings_page.dart';
 import 'pet_picker.dart';
 
 /// 设置 › 宠物: the chosen pet (or 不显示) on the right; opens
@@ -87,6 +88,7 @@ class PetSettingsPage extends ConsumerWidget {
               ),
             ),
             SettingsTile(title: l10n.litePetPersonaMemory, onTap: () => unawaited(PetPersonaMemoryPage.open(context))),
+            SettingsTile(title: l10n.litePetProactive, onTap: () => unawaited(PetProactiveSettingsPage.open(context))),
           ],
         ),
       ],

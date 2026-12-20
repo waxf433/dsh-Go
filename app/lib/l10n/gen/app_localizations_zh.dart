@@ -16773,6 +16773,36 @@ class L10nZh extends L10n {
   String get litePetPersonaMemory => '人格与记忆';
 
   @override
+  String get litePetProactive => '主动搭话';
+
+  @override
+  String get litePetProactiveHint => '主动搭话尚未启用自动观察；设置只保存在本机。';
+
+  @override
+  String get litePetProactiveDisabledHint => '自动搭话功能正在接入，打开后暂不触发模型调用。';
+
+  @override
+  String get litePetProactiveFrequency => '搭话频率';
+
+  @override
+  String get litePetProactiveLow => '少';
+
+  @override
+  String get litePetProactiveNormal => '正常';
+
+  @override
+  String get litePetProactiveHigh => '多';
+
+  @override
+  String get litePetProactiveQuietHours => '安静时段';
+
+  @override
+  String get litePetProactiveQuietStart => '安静时段开始';
+
+  @override
+  String get litePetProactiveQuietEnd => '安静时段结束';
+
+  @override
   String get litePetPersona => '宠物人格';
 
   @override

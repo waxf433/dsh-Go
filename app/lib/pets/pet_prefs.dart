@@ -42,6 +42,8 @@ enum PetVoiceBubbleLifetime {
   static PetVoiceBubbleLifetime fromName(Object? value) => values.asNameMap()[value] ?? defaultValue;
 }
 
+enum PetProactiveFrequency { low, normal, high }
+
 /// 「取景」 for the companion in the overlay, as the stage reads `floatZoom`
 /// and `floatY` (app/assets/companion/stage.js): her model stands 2 tall
 /// around 0, the camera looks at `y` and magnifies by `zoom`.
@@ -77,6 +79,10 @@ class PetPrefs {
     this.fade = true,
     this.voiceBubbleLifetime = PetVoiceBubbleLifetime.defaultValue,
     this.voiceBubbleCustomSeconds = PetVoiceBubbleLifetime.customDefault,
+    this.proactiveEnabled = false,
+    this.proactiveFrequency = PetProactiveFrequency.normal,
+    this.quietStartMinutes = 23 * 60,
+    this.quietEndMinutes = 7 * 60,
     this.loaded = false,
   });
 
@@ -110,6 +116,10 @@ class PetPrefs {
   final PetVoiceBubbleLifetime voiceBubbleLifetime;
   final int voiceBubbleCustomSeconds;
   int get voiceBubbleSeconds => voiceBubbleLifetime.seconds ?? voiceBubbleCustomSeconds;
+  final bool proactiveEnabled;
+  final PetProactiveFrequency proactiveFrequency;
+  final int quietStartMinutes;
+  final int quietEndMinutes;
   final bool loaded;
 
   bool get enabled => packId != noPetId;
@@ -130,6 +140,10 @@ class PetPrefs {
     bool? fade,
     PetVoiceBubbleLifetime? voiceBubbleLifetime,
     int? voiceBubbleCustomSeconds,
+    bool? proactiveEnabled,
+    PetProactiveFrequency? proactiveFrequency,
+    int? quietStartMinutes,
+    int? quietEndMinutes,
     bool? loaded,
   }) => PetPrefs(
     packId: packId ?? this.packId,
@@ -144,6 +158,10 @@ class PetPrefs {
     fade: fade ?? this.fade,
     voiceBubbleLifetime: voiceBubbleLifetime ?? this.voiceBubbleLifetime,
     voiceBubbleCustomSeconds: voiceBubbleCustomSeconds ?? this.voiceBubbleCustomSeconds,
+    proactiveEnabled: proactiveEnabled ?? this.proactiveEnabled,
+    proactiveFrequency: proactiveFrequency ?? this.proactiveFrequency,
+    quietStartMinutes: quietStartMinutes ?? this.quietStartMinutes,
+    quietEndMinutes: quietEndMinutes ?? this.quietEndMinutes,
     loaded: loaded ?? this.loaded,
   );
 
@@ -162,6 +180,10 @@ class PetPrefs {
       other.fade == fade &&
       other.voiceBubbleLifetime == voiceBubbleLifetime &&
       other.voiceBubbleCustomSeconds == voiceBubbleCustomSeconds &&
+      other.proactiveEnabled == proactiveEnabled &&
+      other.proactiveFrequency == proactiveFrequency &&
+      other.quietStartMinutes == quietStartMinutes &&
+      other.quietEndMinutes == quietEndMinutes &&
       other.loaded == loaded;
 
   @override
@@ -178,6 +200,10 @@ class PetPrefs {
     fade,
     voiceBubbleLifetime,
     voiceBubbleCustomSeconds,
+    proactiveEnabled,
+    proactiveFrequency,
+    quietStartMinutes,
+    quietEndMinutes,
     loaded,
   );
 }
@@ -194,6 +220,10 @@ class PetPrefsController extends Notifier<PetPrefs> {
     fade: 'pet.overlay_fade',
     voiceBubbleLifetime: 'pet.voice_bubble_lifetime',
     voiceBubbleCustomSeconds: 'pet.voice_bubble_custom_seconds',
+    proactiveEnabled: 'pet.proactive_enabled',
+    proactiveFrequency: 'pet.proactive_frequency',
+    quietStart: 'pet.proactive_quiet_start',
+    quietEnd: 'pet.proactive_quiet_end',
   );
 
   late Future<void> _loaded;
@@ -236,6 +266,11 @@ class PetPrefsController extends Notifier<PetPrefs> {
         // A corrupt framing preference cannot change the renderer default.
       }
       final customSeconds = prefs.getInt(keys.voiceBubbleCustomSeconds);
+      int quietMinute(String key, int fallback) {
+        final value = prefs.getInt(key);
+        return value != null && value >= 0 && value < 1440 ? value : fallback;
+      }
+
       state = PetPrefs(
         packId: explicit
             ? pack!
@@ -255,6 +290,12 @@ class PetPrefsController extends Notifier<PetPrefs> {
         voiceBubbleCustomSeconds: customSeconds != null && PetVoiceBubbleLifetime.validCustom(customSeconds)
             ? customSeconds
             : PetVoiceBubbleLifetime.customDefault,
+        proactiveEnabled: prefs.getBool(keys.proactiveEnabled) ?? false,
+        proactiveFrequency:
+            PetProactiveFrequency.values.asNameMap()[prefs.getString(keys.proactiveFrequency)] ??
+            PetProactiveFrequency.normal,
+        quietStartMinutes: quietMinute(keys.quietStart, 23 * 60),
+        quietEndMinutes: quietMinute(keys.quietEnd, 7 * 60),
         loaded: true,
       );
     } catch (_) {
@@ -315,6 +356,24 @@ class PetPrefsController extends Notifier<PetPrefs> {
     return _save((s) => s.copyWith(voiceBubbleLifetime: value, voiceBubbleCustomSeconds: customSeconds), (p) async {
       if (customSeconds != null) await p.setInt(keys.voiceBubbleCustomSeconds, customSeconds);
       await p.setString(keys.voiceBubbleLifetime, value.name);
+    });
+  }
+
+  Future<void> setProactiveEnabled(bool enabled) =>
+      _save((s) => s.copyWith(proactiveEnabled: enabled), (p) => p.setBool(keys.proactiveEnabled, enabled));
+
+  Future<void> setProactiveFrequency(PetProactiveFrequency frequency) => _save(
+    (s) => s.copyWith(proactiveFrequency: frequency),
+    (p) => p.setString(keys.proactiveFrequency, frequency.name),
+  );
+
+  Future<void> setProactiveQuietHours({required int start, required int end}) {
+    if (start < 0 || start >= 1440 || end < 0 || end >= 1440) {
+      throw RangeError('Quiet-hour minutes must be within one day');
+    }
+    return _save((s) => s.copyWith(quietStartMinutes: start, quietEndMinutes: end), (p) async {
+      await p.setInt(keys.quietStart, start);
+      await p.setInt(keys.quietEnd, end);
     });
   }
 

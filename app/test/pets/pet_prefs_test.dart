@@ -44,4 +44,45 @@ void main() {
     await pumpEventQueue();
     expect(again.read(petPrefsProvider).fade, isFalse);
   });
+
+  test('主动搭话 is off until turned on, and its pace and quiet hours persist', () async {
+    SharedPreferences.setMockInitialValues({});
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    container.listen(petPrefsProvider, (_, _) {});
+    await pumpEventQueue();
+    final fresh = container.read(petPrefsProvider);
+    expect(fresh.proactiveEnabled, isFalse);
+    expect(fresh.proactiveFrequency, PetProactiveFrequency.normal);
+    expect(fresh.quietStartMinutes, 23 * 60);
+    expect(fresh.quietEndMinutes, 7 * 60);
+
+    final prefs = container.read(petPrefsProvider.notifier);
+    await prefs.setProactiveEnabled(true);
+    await prefs.setProactiveFrequency(PetProactiveFrequency.low);
+    await prefs.setProactiveQuietHours(start: 22 * 60 + 30, end: 8 * 60);
+    expect(() => prefs.setProactiveQuietHours(start: 1440, end: 0), throwsRangeError);
+
+    final again = ProviderContainer();
+    addTearDown(again.dispose);
+    again.listen(petPrefsProvider, (_, _) {});
+    await pumpEventQueue();
+    final saved = again.read(petPrefsProvider);
+    expect(saved.proactiveEnabled, isTrue);
+    expect(saved.proactiveFrequency, PetProactiveFrequency.low);
+    expect(saved.quietStartMinutes, 22 * 60 + 30);
+    expect(saved.quietEndMinutes, 8 * 60);
+  });
+
+  test('an out-of-range quiet hour falls back instead of leaking into the pet', () async {
+    const keys = PetPrefsController.keys;
+    SharedPreferences.setMockInitialValues({keys.quietStart: -1, keys.quietEnd: 2000});
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    container.listen(petPrefsProvider, (_, _) {});
+    await pumpEventQueue();
+    final prefs = container.read(petPrefsProvider);
+    expect(prefs.quietStartMinutes, 23 * 60);
+    expect(prefs.quietEndMinutes, 7 * 60);
+  });
 }

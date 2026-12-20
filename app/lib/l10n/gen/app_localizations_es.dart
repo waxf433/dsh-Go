@@ -17791,6 +17791,38 @@ class L10nEs extends L10n {
   String get litePetPersonaMemory => 'Personalidad y memoria';
 
   @override
+  String get litePetProactive => 'Hablar sin que se lo pidan';
+
+  @override
+  String get litePetProactiveHint =>
+      'La observación automática aún no está conectada; estos ajustes se guardan en el dispositivo.';
+
+  @override
+  String get litePetProactiveDisabledHint =>
+      'La función aún se está conectando; activarla no inicia llamadas al modelo.';
+
+  @override
+  String get litePetProactiveFrequency => 'Frecuencia';
+
+  @override
+  String get litePetProactiveLow => 'Baja';
+
+  @override
+  String get litePetProactiveNormal => 'Normal';
+
+  @override
+  String get litePetProactiveHigh => 'Alta';
+
+  @override
+  String get litePetProactiveQuietHours => 'Horas de silencio';
+
+  @override
+  String get litePetProactiveQuietStart => 'Inicio del silencio';
+
+  @override
+  String get litePetProactiveQuietEnd => 'Fin del silencio';
+
+  @override
   String get litePetPersona => 'Personalidad de la mascota';
 
   @override

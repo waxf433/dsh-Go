@@ -17573,6 +17573,38 @@ class L10nEn extends L10n {
   String get litePetPersonaMemory => 'Persona and memory';
 
   @override
+  String get litePetProactive => 'Proactive speech';
+
+  @override
+  String get litePetProactiveHint =>
+      'Automatic observation is not connected yet; these preferences stay on this device.';
+
+  @override
+  String get litePetProactiveDisabledHint =>
+      'Automatic proactive speech is still being connected; enabling this does not call a model yet.';
+
+  @override
+  String get litePetProactiveFrequency => 'Frequency';
+
+  @override
+  String get litePetProactiveLow => 'Low';
+
+  @override
+  String get litePetProactiveNormal => 'Normal';
+
+  @override
+  String get litePetProactiveHigh => 'High';
+
+  @override
+  String get litePetProactiveQuietHours => 'Quiet hours';
+
+  @override
+  String get litePetProactiveQuietStart => 'Quiet hours start';
+
+  @override
+  String get litePetProactiveQuietEnd => 'Quiet hours end';
+
+  @override
   String get litePetPersona => 'Pet persona';
 
   @override

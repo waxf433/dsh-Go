@@ -135,6 +135,17 @@ class FixedPetPrefs extends PetPrefsController {
 
   @override
   Future<void> unhide() async => state = state.copyWith(clearHidden: true);
+
+  @override
+  Future<void> setProactiveEnabled(bool enabled) async => state = state.copyWith(proactiveEnabled: enabled);
+
+  @override
+  Future<void> setProactiveFrequency(PetProactiveFrequency frequency) async =>
+      state = state.copyWith(proactiveFrequency: frequency);
+
+  @override
+  Future<void> setProactiveQuietHours({required int start, required int end}) async =>
+      state = state.copyWith(quietStartMinutes: start, quietEndMinutes: end);
 }
 
 /// A running-strip activity for the harness.

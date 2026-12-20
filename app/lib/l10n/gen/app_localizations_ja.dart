@@ -16819,6 +16819,36 @@ class L10nJa extends L10n {
   String get litePetPersonaMemory => '性格と記憶';
 
   @override
+  String get litePetProactive => '自分から話す';
+
+  @override
+  String get litePetProactiveHint => '自動観察は未接続です。設定はこの端末に保存されます。';
+
+  @override
+  String get litePetProactiveDisabledHint => '自発会話機能は接続中です。有効にしてもモデル呼び出しは行われません。';
+
+  @override
+  String get litePetProactiveFrequency => '頻度';
+
+  @override
+  String get litePetProactiveLow => '少なめ';
+
+  @override
+  String get litePetProactiveNormal => '普通';
+
+  @override
+  String get litePetProactiveHigh => '多め';
+
+  @override
+  String get litePetProactiveQuietHours => '静かな時間';
+
+  @override
+  String get litePetProactiveQuietStart => '静かな時間の開始';
+
+  @override
+  String get litePetProactiveQuietEnd => '静かな時間の終了';
+
+  @override
   String get litePetPersona => 'ペットの性格設定';
 
   @override

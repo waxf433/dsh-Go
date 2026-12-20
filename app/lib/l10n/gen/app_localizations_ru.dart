@@ -18335,6 +18335,37 @@ class L10nRu extends L10n {
   String get litePetPersonaMemory => 'Характер и память';
 
   @override
+  String get litePetProactive => 'Говорить первой';
+
+  @override
+  String get litePetProactiveHint =>
+      'Автоматическое наблюдение пока не подключено; настройки хранятся на этом устройстве.';
+
+  @override
+  String get litePetProactiveDisabledHint => 'Функция ещё подключается; включение пока не вызывает модель.';
+
+  @override
+  String get litePetProactiveFrequency => 'Частота';
+
+  @override
+  String get litePetProactiveLow => 'Редко';
+
+  @override
+  String get litePetProactiveNormal => 'Обычно';
+
+  @override
+  String get litePetProactiveHigh => 'Часто';
+
+  @override
+  String get litePetProactiveQuietHours => 'Тихие часы';
+
+  @override
+  String get litePetProactiveQuietStart => 'Начало тихих часов';
+
+  @override
+  String get litePetProactiveQuietEnd => 'Конец тихих часов';
+
+  @override
   String get litePetPersona => 'Характер питомца';
 
   @override

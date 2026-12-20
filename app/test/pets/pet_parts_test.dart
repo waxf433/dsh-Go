@@ -12,6 +12,7 @@ import 'package:dsh_app/ui/chat/widgets/activity_strip.dart';
 import 'package:dsh_app/ui/chat/widgets/live_clock.dart';
 import 'package:dsh_app/ui/chat/widgets/whale_tail.dart';
 import 'package:dsh_app/ui/pets/pet_bubble.dart';
+import 'package:dsh_app/ui/pets/pet_customize_page.dart';
 import 'package:dsh_app/ui/pets/pet_picker.dart';
 import 'package:dsh_app/ui/pets/pet_settings_page.dart';
 import 'package:flutter/material.dart';
@@ -179,16 +180,13 @@ void main() {
       );
     });
 
-    test('quiet, hidden or off the chat page: not on screen (the banner comes back)', () {
+    test('hidden or off the chat page: not on screen (the banner comes back)', () {
       final c = ProviderContainer(
         overrides: [petPrefsProvider.overrideWith(() => FixedPetPrefs(const PetPrefs(loaded: true)))],
       );
       addTearDown(c.dispose);
       c.read(petLayerShownProvider.notifier).set(true);
       expect(c.read(petOnScreenProvider), isTrue);
-      c.read(petPrefsProvider.notifier).setQuiet(true);
-      expect(c.read(petOnScreenProvider), isFalse);
-      c.read(petPrefsProvider.notifier).setQuiet(false);
       c.read(chatOnScreenProvider.notifier).set(false);
       expect(c.read(petOnScreenProvider), isFalse);
       c.read(chatOnScreenProvider.notifier).set(true);
@@ -210,12 +208,13 @@ void main() {
   });
 
   group('宠物设置', () {
-    Future<ProviderContainer> page(WidgetTester tester) async {
+    Future<ProviderContainer> page(WidgetTester tester, {Brightness brightness = Brightness.light}) async {
       usePhoneView(tester);
       final clock = TestClock();
       await tester.pumpWidget(
         testApp(
           const PetSettingsPage(),
+          brightness: brightness,
           overrides: [
             petClockProvider.overrideWithValue(clock.call),
             petPackProvider.overrideWith((ref, id) async => diskPack(id)),
@@ -228,24 +227,20 @@ void main() {
       return ProviderScope.containerOf(tester.element(find.byType(PetSettingsPage)));
     }
 
+    /// The settings hub opens 宠物外观, which holds the picker and the size.
+    Future<ProviderContainer> customize(WidgetTester tester, {Brightness brightness = Brightness.light}) async {
+      await page(tester, brightness: brightness);
+      await tester.tap(find.text('宠物外观'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      return ProviderScope.containerOf(tester.element(find.byType(PetCustomizePage)));
+    }
+
     for (final brightness in Brightness.values) {
       testWidgets('golden (${brightness.name})', (tester) async {
         await warmSheets(tester, deepy, [deepy.animFor(PetStateName.idle)]);
         await warmSheets(tester, girl, [girl.animFor(PetStateName.idle)]);
-        usePhoneView(tester);
-        await tester.pumpWidget(
-          testApp(
-            const PetSettingsPage(),
-            brightness: brightness,
-            overrides: [
-              petClockProvider.overrideWithValue(TestClock().call),
-              petPackProvider.overrideWith((ref, id) async => diskPack(id)),
-              petPrefsProvider.overrideWith(() => FixedPetPrefs(const PetPrefs(loaded: true))),
-            ],
-          ),
-        );
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 400));
+        await customize(tester, brightness: brightness);
         final image = await tester.runAsync(() {
           final view = RendererBinding.instance.renderViews.first;
           return (view.debugLayer! as OffsetLayer).toImage(view.paintBounds);
@@ -273,6 +268,9 @@ void main() {
       );
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
+      await tester.tap(find.text('Pet appearance'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
       final image = await tester.runAsync(() {
         final view = RendererBinding.instance.renderViews.first;
         return (view.debugLayer! as OffsetLayer).toImage(view.paintBounds);
@@ -281,22 +279,27 @@ void main() {
       image!.dispose();
     });
 
-    testWidgets('three choices with names, the source line, size and quiet mode', (tester) async {
+    testWidgets('the hub lists its five entries', (tester) async {
       await page(tester);
+      expect(find.text('宠物外观'), findsOneWidget);
+      expect(find.text('唤醒与语音'), findsOneWidget);
+      expect(find.text('人格与记忆'), findsOneWidget);
+      expect(find.text('主动搭话'), findsOneWidget);
+    });
+
+    testWidgets('three choices with names, the source line and the size', (tester) async {
+      await customize(tester);
       expect(find.text('Deepy 小鲸鱼'), findsOneWidget);
       expect(find.text('鲸娘'), findsOneWidget);
       expect(find.text('不显示'), findsOneWidget);
-      expect(find.textContaining('来自 DSH-TUI'), findsOneWidget);
-      expect(find.text('大小'), findsOneWidget);
+      expect(find.textContaining('来自舒布-TUI'), findsOneWidget);
       for (final s in ['小', '标准', '大', '自定义']) {
         expect(find.text(s), findsOneWidget);
       }
-      expect(find.text('安静模式'), findsOneWidget);
-      expect(find.text('只做动作，不冒气泡'), findsOneWidget);
     });
 
-    testWidgets('choosing: the pet, its size, quiet; 不显示 folds the rest away', (tester) async {
-      final c = await page(tester);
+    testWidgets('choosing: the pet, its size; 不显示 folds the rest away', (tester) async {
+      final c = await customize(tester);
       await tester.tap(find.text('鲸娘'));
       await tester.pump();
       expect(c.read(petPrefsProvider).packId, 'whale-girl');
@@ -304,21 +307,16 @@ void main() {
       await tester.tap(find.text('大'));
       await tester.pump();
       expect(c.read(petPrefsProvider).size, PetSize.large);
-      await tester.ensureVisible(find.text('安静模式'));
-      await tester.tap(find.text('安静模式'));
-      await tester.pump();
-      expect(c.read(petPrefsProvider).quiet, isTrue);
       await tester.ensureVisible(find.text('不显示'));
       await tester.tap(find.text('不显示'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
       expect(c.read(petPrefsProvider).packId, noPetId);
-      expect(find.text('安静模式'), findsNothing);
       expect(find.byType(PetPreview), findsNWidgets(builtInPets.length + 1));
     });
 
     testWidgets('自定义: a slider under the sizes, saved on release, the pet at that height', (tester) async {
-      final c = await page(tester);
+      final c = await customize(tester);
       expect(find.byKey(const ValueKey('pet-custom-size')), findsNothing);
       await tester.tap(find.text('自定义'));
       await tester.pump();
