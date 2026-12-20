@@ -51,7 +51,6 @@ class Drive {
     List<PetRun> runs = const [],
     List<PetPending> pending = const [],
     bool viewed = false,
-    bool quiet = false,
     bool carrying = false,
     DateTime? touched,
     List<PetEvent> events = const [],
@@ -61,7 +60,6 @@ class Drive {
       runs: runs,
       pending: pending,
       viewed: viewed,
-      quiet: quiet,
       carrying: carrying,
       lastInteraction: touched ?? now,
     );
@@ -509,13 +507,6 @@ void main() {
       expect(d.mood.bubble!.kind, PetBubbleKind.failed);
     });
 
-    test('quiet mode: moves, no bubbles', () {
-      final d = Drive();
-      d.set(quiet: true, events: [event(PetEventKind.failed, 'b', t0)]);
-      expect(d.state, PetStateName.error);
-      expect(d.mood.bubble, isNull);
-    });
-
     test('only the global scope keeps bubbles', () {
       final d = Drive(scope: PetScope.focus);
       d.set(focus: focus('a'), events: [event(PetEventKind.failed, 'b', t0)]);
@@ -596,7 +587,6 @@ void main() {
       expect(map['tier'], 2);
       expect(map['packId'], 'deepy-whale');
       expect(map['size'], 'medium');
-      expect(map['quiet'], false);
       expect([map['fade'], map['alertSound'], map['alertHaptics']], [true, true, true]);
       expect(const PetState(fade: false, alertSound: false).toMap(), containsPair('fade', false));
       expect(const PetState(fade: false, alertSound: false).toMap(), containsPair('alertSound', false));

@@ -33,7 +33,6 @@ void main() {
         foreground: false,
         packId: 'deepy-whale',
         size: PetSize.large,
-        quiet: false,
         reduceMotion: true,
       );
       await PetOverlayChannel().push(state);
