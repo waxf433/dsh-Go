@@ -15658,6 +15658,9 @@ class L10nKo extends L10n {
   String get hubGroupAi => 'AI';
 
   @override
+  String get hubGroupAppearanceVoice => '모양 및 소리';
+
+  @override
   String get hubGroupCapabilities => '기능';
 
   @override
@@ -20639,8 +20642,7 @@ class L10nKo extends L10n {
       '연결이 끊기거나 앱을 다시 열거나 휴대폰을 재부팅한 뒤, Shubu가 스스로 root 관리자에 권한을 다시 요청해요. 허용 여부는 여전히 관리자가 결정해요.';
 
   @override
-  String get phoneKeepSharedDescription =>
-      '연결이 끊기거나 앱을 다시 열거나 휴대폰을 재부팅한 뒤, Shubu가 기존 권한으로 자동 재연결해요. 따로 권한을 요청하지는 않아요.';
+  String get phoneKeepSharedDescription => '연결이 끊기거나 앱을 다시 열거나 휴대폰을 재부팅한 뒤, Shubu가 기존 권한으로 자동 재연결해요. 따로 권한을 요청하지는 않아요.';
 
   @override
   String get phoneKeepAdbDescription =>
@@ -28474,8 +28476,7 @@ class L10nKo extends L10n {
   String get starPromptPlea2 => '딱 한 분, 바로 당신의 별 하나가 기다리고 있어요~';
 
   @override
-  String get starPromptBody3 =>
-      'Shubu는 광고도 없고 무료예요. 여러분의 Star 덕분에 더 많은 사람에게 닿을 수 있어요. 도움이 되었다면 작은 고래에게 별 하나 선물해 주실래요?';
+  String get starPromptBody3 => 'Shubu는 광고도 없고 무료예요. 여러분의 Star 덕분에 더 많은 사람에게 닿을 수 있어요. 도움이 되었다면 작은 고래에게 별 하나 선물해 주실래요?';
 
   @override
   String get starPromptPlea3 => '작은 고래가 반짝이는 눈으로 기다리고 있어요~';
@@ -29786,7 +29787,7 @@ class L10nKo extends L10n {
   String get stateProviderTokenCountInvalid => '숫자를 입력해 주세요(예: 128K)';
 
   @override
-  String get appSlogan => '언제 어디서나, 가고 싶을 때 바로 Go!';
+  String get appSlogan => 'DSH Go 기반 휴대폰 어시스턴트(Shubu)';
 
   @override
   String get statePasteEmpty => '클립보드에 붙여넣을 텍스트가 없어요';
@@ -29965,8 +29966,7 @@ class L10nKo extends L10n {
   String get systemActionsHandoffTitle => '직접 진행할 차례예요';
 
   @override
-  String get systemActionsHandoffNote =>
-      '작업을 마친 뒤 Shubu로 돌아와 \'계속\'을 누르세요. \'계속\'은 확인을 뜻할 뿐 AI가 다른 앱 안의 동작을 볼 수는 없어요.';
+  String get systemActionsHandoffNote => '작업을 마친 뒤 Shubu로 돌아와 \'계속\'을 누르세요. \'계속\'은 확인을 뜻할 뿐 AI가 다른 앱 안의 동작을 볼 수는 없어요.';
 
   @override
   String get systemActionsHandoffFailed => '반영되지 않았어요. 안내가 아직 보이면 다시 눌러 주세요';

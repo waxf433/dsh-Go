@@ -15597,6 +15597,9 @@ class L10nZh extends L10n {
   String get hubGroupAi => 'AI';
 
   @override
+  String get hubGroupAppearanceVoice => '外观与声音';
+
+  @override
   String get hubGroupCapabilities => '能力';
 
   @override
@@ -22666,8 +22669,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get pluginsPermissionLocalThirdParty =>
-      '插件以舒布权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取 API Key 与已授权手机存储。\n由第三方提供，舒布官方未审核。';
+  String get pluginsPermissionLocalThirdParty => '插件以舒布权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取 API Key 与已授权手机存储。\n由第三方提供，舒布官方未审核。';
 
   @override
   String get pluginsPermissionLocalTrusted => '插件以舒布权限运行，不受工作区沙箱限制：可读写文件、执行命令，读取 API Key 与已授权手机存储。\n请只安装你信任的插件。';
@@ -29640,7 +29642,7 @@ class L10nZh extends L10n {
   String get stateProviderTokenCountInvalid => '填写数字，如 128K';
 
   @override
-  String get appSlogan => '随时随刻，想go就Go！';
+  String get appSlogan => '基于 DSH Go 修改的手机助手（舒布）';
 
   @override
   String get statePasteEmpty => '剪贴板里没有可粘贴的文字';

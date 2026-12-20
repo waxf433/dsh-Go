@@ -15630,6 +15630,9 @@ class L10nJa extends L10n {
   String get hubGroupAi => 'AI';
 
   @override
+  String get hubGroupAppearanceVoice => '外観とサウンド';
+
+  @override
   String get hubGroupCapabilities => '機能';
 
   @override
@@ -19421,8 +19424,7 @@ class L10nJa extends L10n {
   String get phoneRestrictedBackOverlay => '「フローティングウィンドウ」設定に戻り、Shubu をオンにします。';
 
   @override
-  String get phoneRestrictedHuaweiOverlay =>
-      'Huawei HarmonyOS 4 以前では通常この手順は不要です。そのまま「フローティングウィンドウ」で Shubu をオンにしてください。';
+  String get phoneRestrictedHuaweiOverlay => 'Huawei HarmonyOS 4 以前では通常この手順は不要です。そのまま「フローティングウィンドウ」で Shubu をオンにしてください。';
 
   @override
   String get phoneRestrictedHuaweiAccessibility => 'Huawei HarmonyOS 4 以前では通常この手順は不要です。そのまま「ユーザー補助」で Shubu をオンにしてください。';
@@ -29733,7 +29735,7 @@ class L10nJa extends L10n {
   String get stateProviderTokenCountInvalid => '数値を入力してください（例：128K）';
 
   @override
-  String get appSlogan => 'いつでもどこでも、思い立ったらGo！';
+  String get appSlogan => 'DSH Goをベースにしたスマホアシスタント（Shubu）';
 
   @override
   String get statePasteEmpty => 'クリップボードに貼り付け可能なテキストがありません';

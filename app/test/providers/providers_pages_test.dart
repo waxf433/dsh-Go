@@ -2,6 +2,9 @@
 // with confirmation, the connection test, and measured row geometry.
 
 import 'package:dsh_app/l10n/l10n.dart';
+import 'package:dsh_app/state/agent_backend_state.dart'
+    show activeAgentBackendProvider, agentBackendsConnectionProvider;
+import 'package:dsh_app/state/model_channels_state.dart';
 import 'package:dsh_app/state/models_state.dart';
 import 'package:dsh_app/state/providers_state.dart';
 import 'package:dsh_app/ui/common/list_page_row.dart';
@@ -11,6 +14,7 @@ import 'package:dsh_app/ui/providers/provider_detail_page.dart';
 import 'package:dsh_app/ui/providers/provider_form_page.dart';
 import 'package:dsh_app/ui/providers/provider_widgets.dart' show Monogram;
 import 'package:dsh_app/ui/providers/providers_page.dart';
+import 'package:dsh_app/ui/remote/model_channels_page.dart';
 import 'package:dsh_app/ui/settings/settings_screen.dart';
 import 'package:dsh_app/ui/theme/theme.dart';
 import 'package:dsh_client/dsh_client.dart';
@@ -48,6 +52,8 @@ void main() {
     testWidgets('defaults first, then DeepSeek and each provider with its state, then 添加渠道', (tester) async {
       await _pump(tester, const ProvidersPage(), providerOverrides(sampleBackend(), account: signedInAccount));
       expect(find.text('4 个渠道 · 2 个可用'), findsOneWidget);
+      expect(find.text(appL10n.modelChannelsTitle), findsNothing);
+      expect(find.text('官方与订阅'), findsNothing);
       expect(find.textContaining('新渠道的模型'), findsNothing);
       expect(find.text('账号 · 雾蓝'), findsOneWidget);
       expect(find.text('OpenAI 兼容 · 3 个模型'), findsOneWidget);
@@ -70,6 +76,20 @@ void main() {
       await tester.tap(find.text('添加渠道'));
       await settle(tester);
       expect(find.byType(ProviderFormPage), findsOneWidget);
+    });
+
+    testWidgets('model channels open for the active external Agent only', (tester) async {
+      await _pump(tester, const ProvidersPage(), [
+        ...providerOverrides(sampleBackend()),
+        activeAgentBackendProvider.overrideWithValue('codex'),
+        agentBackendsConnectionProvider.overrideWithValue(null),
+        modelChannelsProvider.overrideWith((ref) async => null),
+      ]);
+      expect(find.text(appL10n.viewModelSelect), findsOneWidget);
+      expect(find.text('DeepSeek'), findsOneWidget);
+      await tester.tap(find.text(appL10n.modelChannelsTitle));
+      await settle(tester);
+      expect(tester.widget<ModelChannelsPage>(find.byType(ModelChannelsPage)).backendId, 'codex');
     });
 
     testWidgets('a remote host: its own providers, DeepSeek from its catalog', (tester) async {

@@ -41,8 +41,6 @@ import '../plugins/plugins_screen.dart';
 import '../pets/pet_settings_page.dart';
 import '../phone/phone_stop_watcher.dart';
 import '../phone/system_actions_host.dart';
-import '../remote/host_switcher.dart' show showHostSheet;
-import '../remote/remote_screen.dart';
 import '../safe_mode/safe_mode_notice_listener.dart';
 import '../session/agent_conversation_panel.dart' show AgentDetailPanel;
 import '../session/session_detail_page.dart';
@@ -243,10 +241,10 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
   }
 
   void _openDestination(DrawerDestination destination) {
+    if (destination == DrawerDestination.remote) return;
     final page = switch (destination) {
       // The active host's DSH Web, as every other 网页版 entry opens it.
-      DrawerDestination.web => null,
-      DrawerDestination.remote => const RemoteScreen(),
+      DrawerDestination.web || DrawerDestination.remote => null,
       DrawerDestination.plugins => const PluginsScreen(),
       DrawerDestination.engine => const EngineScreen(),
       DrawerDestination.settings => const SettingsScreen(),

@@ -2,7 +2,7 @@
 // English alike; the page around it (common words, recent searches, a result
 // opening its page at the row, a row that isn't there right now, 问 AI when
 // nothing matched and not in 网页模式, what only Android has on HarmonyOS); and
-// the two ways in (the hub's capsule, ⚙ held down in the drawer).
+// the absence of the old search shortcuts in the lite UI.
 
 import 'package:dsh_app/l10n/gen/app_localizations_en.dart';
 import 'package:dsh_app/l10n/l10n.dart';
@@ -12,6 +12,7 @@ import 'package:dsh_app/state/ask_ai.dart';
 import 'package:dsh_app/state/compose_inbox.dart';
 import 'package:dsh_app/state/hosts_state.dart';
 import 'package:dsh_app/state/settings_state.dart';
+import 'package:dsh_app/ui/common/list_page_row.dart';
 import 'package:dsh_app/ui/features/feature_catalog.dart';
 import 'package:dsh_app/ui/settings/index/spot_anchor.dart';
 import 'package:dsh_app/ui/settings/index/spots.dart';
@@ -103,7 +104,7 @@ void main() {
           hit.spot?.id,
       ];
       expect(ids('桌面宠物'), contains(Spots.petOutsideApp.id));
-      expect(ids('悬浮窗里显示'), isNot(contains(Spots.petOverlayShows.id)));
+      expect(ids('悬浮窗里显示'), isNot(contains('pet-overlay-shows')));
     });
 
     test('Android system commands find the phone page, not the engine shell', () {
@@ -111,7 +112,7 @@ void main() {
       for (final query in ['Android Shell', '系统命令', 'system-command']) {
         expect(_search(query).first.spot, androidShell, reason: query);
       }
-      expect(_search('bash').first.spot, SettingsIndex.entry(SettingsPageId.shell));
+      expect(_ids('bash'), isNot(contains(SettingsIndex.entry(SettingsPageId.shell).id)));
     });
 
     test('「始终允许」 finds the always-allow page', () {
@@ -149,21 +150,10 @@ void main() {
       expect(index.search('settings').single.spot, same(spot));
     });
 
-    test('「深色」 and 「dark」 both find 外观 first, whatever the app language', () {
-      expect(_ids('深色').first, Spots.darkMode.id);
-      expect(_ids('dark').first, Spots.darkMode.id);
-      expect(_ids('Dark mode').first, Spots.darkMode.id);
-    });
-
-    test('「统计」「隐私」「数据」 and 「analytics」 find 发送匿名使用统计', () {
-      expect(_ids('统计').first, Spots.usageStats.id);
-      expect(_ids('使用统计').first, Spots.usageStats.id);
-      expect(_ids('analytics').first, Spots.usageStats.id);
-      expect(_ids('usage stats').first, Spots.usageStats.id);
-      for (final q in ['隐私', '数据', 'privacy', 'telemetry']) {
-        expect(_ids(q), contains(Spots.usageStats.id), reason: q);
+    test('the hidden appearance page no longer surfaces in the index', () {
+      for (final q in ['深色', 'dark', 'Dark mode']) {
+        expect(_ids(q), isNot(contains(Spots.darkMode.id)), reason: q);
       }
-      expect(SettingsIndex.trail(Spots.usageStats, _zh), ['设置', '隐私与分享', '发送匿名使用统计']);
     });
 
     test('「保活」 and 「后台保活」 find 后台运行 by the old names, and say so', () {
@@ -177,12 +167,7 @@ void main() {
     });
 
     test('renamed pages answer to their old names', () {
-      for (final (old, page) in [
-        ('模型渠道', SettingsPageId.models),
-        ('引擎设置', SettingsPageId.engineParams),
-        ('语音识别', SettingsPageId.voice),
-        ('通用设置', SettingsPageId.interface),
-      ]) {
+      for (final (old, page) in [('模型渠道', SettingsPageId.models), ('语音识别', SettingsPageId.voice)]) {
         expect(_ids(old), contains(SettingsIndex.entry(page).id), reason: old);
       }
       expect(_ids('引擎'), contains(SettingsIndex.entry(SettingsPageId.engine).id));
@@ -196,10 +181,10 @@ void main() {
       expect(_ids('自动执行命令').first, permission);
     });
 
-    test('「api key」 finds the account and web search', () {
+    test('「api key」 does not surface the hidden account and web search entries', () {
       final ids = _ids('api key');
-      expect(ids, contains(SettingsIndex.entry(SettingsPageId.account).id));
-      expect(ids, contains(Spots.webSearchKey.id));
+      expect(ids, isNot(contains(SettingsIndex.entry(SettingsPageId.account).id)));
+      expect(ids, isNot(contains(Spots.webSearchKey.id)));
     });
 
     test('「宠物」: the pets page first', () {
@@ -208,7 +193,7 @@ void main() {
     });
 
     test('a title beats a synonym, a synonym the path; frequent wins a tie', () {
-      final hits = _search('通知');
+      final hits = _search(_zh.hubSettingsPhoneControl);
       expect(hits.first.match, SearchMatch.titleExact);
       for (final (a, b) in [for (var i = 1; i < hits.length; i++) (hits[i - 1], hits[i])]) {
         expect(a.score, greaterThanOrEqualTo(b.score));
@@ -233,10 +218,9 @@ void main() {
       for (final word in SettingsSearchPage.suggestions(_zh)) {
         expect(find.text(word), findsOneWidget);
       }
-      await tester.tap(find.text('深色模式'));
+      await tester.tap(find.text(_zh.botsPets));
       await tester.pumpAndSettle();
-      expect(find.textContaining('外观'), findsWidgets);
-      expect(find.text('设置 › 外观 › 主题'), findsOneWidget);
+      expect(find.text(_zh.botsPets), findsWidgets);
     });
 
     testWidgets('a synonym hit names the synonym after the title', (tester) async {
@@ -247,24 +231,22 @@ void main() {
 
     testWidgets('a result opens its page at the row, back comes here, and the search is remembered', (tester) async {
       await _pumpSearch(tester);
-      await _type(tester, '字号');
-      await tester.tap(find.text('对话字号'));
+      final target = Spots.phoneConfirm;
+      final query = target.title(_zh);
+      await _type(tester, query);
+      await tester.tap(find.widgetWithText(ListPageRow, query).last);
       for (var i = 0; i < 30; i++) {
         await tester.pump(const Duration(milliseconds: 50));
       }
-      expect(find.byType(SettingsScreen), findsOneWidget);
-      expect(find.byType(SpotFocus), findsOneWidget);
-      final row = tester.getRect(find.byKey(SpotKey(Spots.chatTextSize.id)));
-      expect(row.top, greaterThan(0));
-      expect(row.bottom, lessThan(844));
+      expect(tester.widget<SpotFocus>(find.byType(SpotFocus)).target, target.id);
       await tester.pump(const Duration(seconds: 2));
 
       tester.state<NavigatorState>(find.byType(Navigator)).pop();
       await tester.pumpAndSettle();
       expect(find.byType(SettingsSearchPage), findsOneWidget);
-      expect(_container(tester).read(recentSearchesProvider), ['字号']);
+      expect(_container(tester).read(recentSearchesProvider), [query]);
       final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getStringList(RecentSearches.key), ['字号']);
+      expect(prefs.getStringList(RecentSearches.key), [query]);
     });
 
     testWidgets('recent searches show before typing and fill the field', (tester) async {
@@ -280,8 +262,8 @@ void main() {
 
     testWidgets('a row that isn\'t there right now says why', (tester) async {
       await _pumpSearch(tester, overrides: _overrides(host: const HostRef.ssh('lab')));
-      await _type(tester, '个人偏好');
-      expect(find.text('连接本机时可用'), findsOneWidget);
+      await _type(tester, Spots.phoneFiles.title(_zh));
+      expect(find.text('连接本机时可用'), findsWidgets);
     });
 
     testWidgets('nothing found: 问 AI with the question as typed, into a new chat', (tester) async {
@@ -300,18 +282,18 @@ void main() {
       expect(find.textContaining('问 AI'), findsNothing);
     });
 
-    testWidgets('on HarmonyOS: the launcher icon, launch screen and picture shortcut are all there', (tester) async {
+    testWidgets('on HarmonyOS: the lite index does not surface launcher appearance entries', (tester) async {
       await _pumpSearch(tester, overrides: [..._overrides(), operatingSystemProvider.overrideWithValue('ohos')]);
       for (final q in [_zh.pluginsAppIcon, _zh.launchScreenTitle, _zh.iconShortcutRow]) {
         await _type(tester, q);
-        expect(find.text(q), findsWidgets, reason: q);
+        expect(find.text(q), findsOneWidget, reason: q); // The query itself.
         expect(find.text(_zh.harmonySearchUnavailable), findsNothing, reason: q);
       }
     });
 
     testWidgets('on HarmonyOS: what only Android has says so, a typo stays a typo', (tester) async {
       await _pumpSearch(tester, overrides: [..._overrides(), operatingSystemProvider.overrideWithValue('ohos')]);
-      for (final q in ['悬浮窗', '无障碍', '电池优化']) {
+      for (final q in ['Android Shell']) {
         await _type(tester, q);
         expect(find.text(_zh.harmonySearchUnavailable), findsOneWidget, reason: q);
         expect(find.text('没有找到相关设置'), findsNothing, reason: q);
@@ -330,10 +312,10 @@ void main() {
       expect(find.text(_zh.harmonySearchUnavailable), findsNothing);
     });
 
-    testWidgets('on HarmonyOS: the progress notification is listed by its own name', (tester) async {
+    testWidgets('on HarmonyOS: hidden progress notification settings stay out of search', (tester) async {
       await _pumpSearch(tester, overrides: [..._overrides(), operatingSystemProvider.overrideWithValue('ohos')]);
       await _type(tester, '进度通知');
-      expect(find.text(_zh.harmonyLiveSwitch), findsOneWidget);
+      expect(find.text(_zh.harmonyLiveSwitch), findsNothing);
       expect(find.text(_zh.liveSettingsSwitch), findsNothing);
     });
 
@@ -351,31 +333,23 @@ void main() {
   });
 
   group('ways in', () {
-    testWidgets('the hub\'s capsule opens search', (tester) async {
+    testWidgets('the lite hub does not expose a search capsule', (tester) async {
       usePhoneSurface(tester);
       await tester.pumpWidget(
         goldenApp(home: const SettingsScreen(), brightness: Brightness.light, overrides: _overrides()),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('settings-search')));
-      await tester.pumpAndSettle();
-      expect(find.byType(SettingsSearchPage), findsOneWidget);
+      expect(find.byKey(const ValueKey('settings-search')), findsNothing);
     });
 
-    testWidgets('⚙ held down in the drawer goes to search; a tap still opens settings', (tester) async {
-      var held = 0;
+    testWidgets('holding the drawer gear does nothing; a tap opens settings', (tester) async {
       var tapped = 0;
       await tester.pumpWidget(
         goldenApp(
           home: Scaffold(
             body: Align(
               alignment: Alignment.bottomCenter,
-              child: IdentityBar(
-                onHost: () {},
-                onFeatures: () {},
-                onSettings: () => tapped++,
-                onSettingsHold: () => held++,
-              ),
+              child: IdentityBar(onSettings: () => tapped++),
             ),
           ),
           brightness: Brightness.light,
@@ -383,13 +357,13 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      final gear = find.bySemanticsLabel('设置');
+      final gear = find.byKey(const ValueKey('identity-settings'));
       await tester.longPress(gear);
       await tester.pumpAndSettle();
-      expect((held, tapped), (1, 0));
+      expect(tapped, 0);
       await tester.tap(gear);
       await tester.pumpAndSettle();
-      expect((held, tapped), (1, 1));
+      expect(tapped, 1);
     });
   });
 }

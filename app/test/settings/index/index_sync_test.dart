@@ -8,8 +8,6 @@
 import 'package:dsh_app/l10n/l10n.dart';
 import 'package:dsh_app/runtime/runtime_bridge.dart';
 import 'package:dsh_app/runtime/runtime_state.dart';
-import 'package:dsh_app/state/account_state.dart';
-import 'package:dsh_app/state/balance_state.dart';
 import 'package:dsh_app/state/connection_state.dart';
 import 'package:dsh_app/state/settings_state.dart';
 import 'package:dsh_app/ui/engine/engine_screen.dart';
@@ -30,20 +28,17 @@ import 'package:dsh_app/ui/settings/background_guide_page.dart';
 import 'package:dsh_app/ui/settings/notification_settings.dart';
 import 'package:dsh_app/ui/settings/interface_page.dart';
 import 'package:dsh_app/ui/settings/performance_page.dart';
-import 'package:dsh_app/ui/settings/personalization_page.dart';
-import 'package:dsh_app/ui/settings/privacy_page.dart';
 import 'package:dsh_app/ui/settings/settings_screen.dart';
 import 'package:dsh_app/state/app_info.dart';
 import 'package:dsh_app/ui/settings/index/spots.dart';
 import 'package:dsh_app/ui/settings/settings_widgets.dart';
-import 'package:dsh_client/dsh_client.dart';
+import 'package:dsh_client/dsh_client.dart' hide SettingsSection;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../account/support.dart' show FixedAccount, sampleBalance, sampleProfile;
 import '../../engine_settings/support.dart' as engine;
 import '../../phone/harness.dart';
 import '../../plugins/support/fake_plugin_host.dart';
@@ -53,8 +48,6 @@ import '../../shell/golden_harness.dart';
 /// Rows that carry no spot on purpose, by page: a choice in a list (the
 /// list's spot covers it) or a row that only shows for a moment.
 final Map<SettingsPageId, List<String Function(L10n)>> _unlisted = {
-  // 鲸屿 opens a 3D keepsake, not a setting to look up.
-  SettingsPageId.hub: [(l) => l.whaleIslandSettingsEntryTitle],
   // The author's profiles are links, not settings to look up.
   SettingsPageId.about: [
     (l) => l.whaleIslandSettingsEntryTitle,
@@ -73,10 +66,6 @@ final Map<SettingsPageId, List<String Function(L10n)>> _unlisted = {
   SettingsPageId.pets: [(l) => l.botsPetShowNow, (l) => l.botsPetSwitchDisabled, (l) => l.botsPetHiddenToday],
   SettingsPageId.remote: [(l) => l.remoteWebConsole],
 };
-
-/// Entries whose row shows the thing itself rather than the page's name
-/// (the overview card shows who is signed in).
-const _ownTitle = {'page:account'};
 
 /// Spots drawn as a section of the page (a picker, a card of choices): the
 /// title is the section's heading, above the anchor.
@@ -100,7 +89,7 @@ const _sections = {
 /// than one way in; the name is the same).
 const _aliases = {
   SettingsPageId.phone: {'page:background'},
-  SettingsPageId.engine: {'page:background', 'page:diagnostics'},
+  SettingsPageId.engine: {'page:background'},
 };
 
 /// Pumps the page in Chinese, checks it, then again in English.
@@ -157,7 +146,6 @@ void _verify(WidgetTester tester, SettingsPageId page, L10n l10n, {required Set<
   expect(ids.toSet().difference(aliases), expected, reason: '$page ($lang)');
 
   for (final a in anchors) {
-    if (_ownTitle.contains(a.spot.id)) continue;
     final titles = {a.spot.title(l10n), ?a.spot.altTitle?.call(l10n)};
     final inside = {
       for (final t in tester.widgetList<Text>(
@@ -215,32 +203,18 @@ void main() {
     await _check(
       tester,
       SettingsPageId.hub,
-      () => _app(
-        tester,
-        ProviderScope(
-          overrides: [accountWalletBalanceProvider.overrideWithValue(sampleBalance)],
-          child: const SettingsScreen(),
-        ),
-        [
-          ..._running(),
-          accountProvider.overrideWith(
-            () =>
-                FixedAccount(const AccountState(phase: AccountPhase.signedIn, connected: true, profile: sampleProfile)),
-          ),
-        ],
-      ),
-      // HarmonyOS's own pages: 系统操作 stands in for 手机操控, Linux 环境 is extra.
-      absent: {'page:systemActions', 'page:linuxEnvironment'},
-    );
-  });
-
-  testWidgets('个性化', (tester) async {
-    await _check(
-      tester,
-      SettingsPageId.personalization,
-      () => _app(tester, const PersonalizationPage(), _running()),
-      // Only with this phone's engine files at hand.
-      absent: {'page:replyPrefs'},
+      () async {
+        await _app(tester, const SettingsScreen(), _running());
+        final l10n = appL10n;
+        expect(tester.widgetList<SettingsSection>(find.byType(SettingsSection)).map((s) => s.title), [
+          l10n.hubGroupAi,
+          l10n.hubPermissionPhone,
+          l10n.hubGroupAppearanceVoice,
+          l10n.pluginsSystem,
+        ]);
+      },
+      // HarmonyOS uses System Actions instead of Phone Control.
+      absent: {'page:systemActions'},
     );
   });
 
@@ -395,9 +369,6 @@ void main() {
     });
     testWidgets('界面', (tester) async {
       await _check(tester, SettingsPageId.interface, () => pumpEngine(tester, const InterfacePage()));
-    });
-    testWidgets('隐私与分享', (tester) async {
-      await _check(tester, SettingsPageId.privacy, () => pumpEngine(tester, const PrivacyPage()));
     });
   });
 }

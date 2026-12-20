@@ -11,14 +11,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../desktop/dsh_presence.dart' show dshPresenceProvider;
 import '../../l10n/l10n.dart';
 import '../../plugins/native/native_icons.dart';
-import '../../plugins/native/native_state.dart';
 import '../../plugins/seams/seams.dart';
 import '../../state/agent_backend_state.dart' show activeAgentBackendProvider;
 import '../../state/android_features.dart';
 import '../../state/connection_state.dart' show activeConnectionProvider;
 import '../../state/hosts_state.dart' show activeHostProvider;
 import '../../state/plugins_state.dart';
-import '../../state/slim_mode_state.dart';
 import '../common/feature_tile.dart';
 import '../agents/team_page.dart';
 import '../hive/hive_front.dart';
@@ -487,12 +485,11 @@ final _sectionsWithoutAndroid = <FeatureSection>[
 /// The section the host's plugin panels join.
 String get pluginFeatureSection => appL10n.catalogPlugins;
 
-/// What 精简模式's 社区 takes out of 全部功能.
-const _communityItems = {'forum', 'community'};
-
-// 舒布 keeps the assistant and its pet tools; plugin, social and remote-host
-// entry points were never wanted. Data and engine capabilities stay in place.
+// Hide non-lite entries from discovery without changing the shared routes.
 const _shubuHiddenItems = {
+  'terminal',
+  'subagents',
+  'schedules',
   'plugins',
   'cordis',
   'hive',
@@ -503,6 +500,8 @@ const _shubuHiddenItems = {
   'community',
   'ds-bot',
   'share-profile',
+  'workspaces',
+  'web',
   'remote',
 };
 
@@ -516,23 +515,6 @@ List<FeatureSection> _withoutShubuHidden(List<FeatureSection> sections) {
   }
   return out;
 }
-
-/// [sections] without the forum and the groups.
-List<FeatureSection> _withoutCommunity(List<FeatureSection> sections) => [
-  for (final section in sections)
-    if (section.items.any((item) => _communityItems.contains(item.id)))
-      FeatureSection.localized(
-        section.titleIn,
-        [
-          for (final item in section.items)
-            if (!_communityItems.contains(item.id)) item,
-        ],
-        note: section.note,
-        id: section.id,
-      )
-    else
-      section,
-];
 
 /// Whether DSH-only entries in 全部功能 should be shown and probed.
 ///
@@ -564,41 +546,11 @@ List<FeatureSection> _withoutDsh(List<FeatureSection> sections) => [
       ),
 ];
 
-/// 全部功能's sections, with an entry per plugin panel the host has (`main`)
-/// at the end of 插件, and without 社区 when 精简模式 put it away. Exactly
-/// [featureSections] without either (on Android).
+/// The lite discovery catalog; the raw registry still owns deep links.
 final featureSectionsProvider = Provider.autoDispose<List<FeatureSection>>((ref) {
   final base = ref.watch(androidSystemFeaturesProvider) ? featureSections : _sectionsWithoutAndroid;
-  final community = ref.watch(slimModeProvider.select((s) => s.shows(SlimFeature.community)));
-  final withoutShubu = _withoutShubuHidden(base);
-  final sections = community ? withoutShubu : _withoutCommunity(withoutShubu);
-  if (!ref.watch(dshFeaturesAvailableProvider)) return _withoutDsh(sections);
-  final plan = ref.watch(seatPlanProvider(const SeatRequest(slot: Slots.main, placement: SeatPlacement.page)));
-  final items = plan.visible;
-  if (items.isEmpty) return sections;
-  final bundles = ref.watch(installedPluginsProvider.select((s) => s.value));
-  final inventory = ref.watch(seatInventoryProvider);
-  final panels = [
-    for (final item in items)
-      pluginPanelFeature(
-        item,
-        bundles: bundles,
-        inventory: inventory,
-        // A native panel's plugin may have declared a title of its own.
-        owner: item.mode == SeatMode.native ? ref.watch(nativePluginTitleProvider(item.occupant.package)) : null,
-      ),
-  ];
-  return [
-    for (final section in sections)
-      section.items.any((item) => item.id == 'plugins')
-          ? FeatureSection.localized(
-              (l10n) => l10n.catalogPlugins,
-              [...section.items, ...panels],
-              note: section.note,
-              id: section.id,
-            )
-          : section,
-  ];
+  final sections = _withoutShubuHidden(base);
+  return ref.watch(dshFeaturesAvailableProvider) ? sections : _withoutDsh(sections);
 });
 
 /// One plugin panel as an entry: its native or island page, or DSH Web (the

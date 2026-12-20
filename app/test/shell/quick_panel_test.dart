@@ -14,16 +14,11 @@ import 'package:dsh_app/state/quick_panel_state.dart';
 import 'package:dsh_app/ui/chat/chat_screen.dart';
 import 'package:dsh_app/ui/chat/render/code_block.dart';
 import 'package:dsh_app/ui/engine/engine_screen.dart';
-import 'package:dsh_app/ui/features/all_features_page.dart';
-import 'package:dsh_app/ui/plugins/plugins_screen.dart';
-import 'package:dsh_app/ui/remote/remote_screen.dart';
 import 'package:dsh_app/ui/session/session_detail_page.dart';
-import 'package:dsh_app/ui/settings/search/settings_search_page.dart';
 import 'package:dsh_app/ui/settings/settings_screen.dart';
 import 'package:dsh_app/ui/shell/home_shell.dart';
 import 'package:dsh_app/ui/shell/quick_panel.dart';
 import 'package:dsh_app/ui/shell/sessions_drawer.dart';
-import 'package:dsh_app/ui/web/local_web_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -59,11 +54,12 @@ Future<void> _pump(
   Size size = _phone,
   LayoutPrefs prefs = const LayoutPrefs(loaded: true),
   String? reply,
+  String? session = 's1',
 }) async {
   useWindow(tester, size);
   _androidSlop(tester);
   mockClipboard(tester);
-  await tester.pumpWidget(homeApp(prefs: prefs, chat: reply == null ? null : (_) => _reply(reply)));
+  await tester.pumpWidget(homeApp(session: session, prefs: prefs, chat: reply == null ? null : (_) => _reply(reply)));
   await pumpFrames(tester, 8);
 }
 
@@ -472,12 +468,12 @@ void main() {
       useWindow(tester, const Size(780, 390), right: 40);
       _androidSlop(tester);
       mockClipboard(tester);
-      await tester.pumpWidget(homeApp());
+      await tester.pumpWidget(homeApp(session: null));
       await pumpFrames(tester, 8);
       await _swipe(tester, const Offset(400, 200), const Offset(-8, 0));
-      expect(tester.getSize(_panel).width, QuickPanel.conversationWidth + 40);
+      expect(tester.getSize(_panel).width, QuickPanel.width + 40);
       expect(tester.getTopRight(_panel).dx, 780);
-      expect(tester.getTopRight(_row(DrawerDestination.plugins)).dx, lessThanOrEqualTo(740));
+      expect(tester.getTopRight(_row(DrawerDestination.engine)).dx, lessThanOrEqualTo(740));
       expect(tester.takeException(), isNull);
     });
 
@@ -497,21 +493,18 @@ void main() {
   });
 
   group('the rows', () {
-    testWidgets('an install that never chose anything: 插件, 本机引擎, 设置, in that order', (tester) async {
-      await _pump(tester);
+    testWidgets('an install that never chose anything: 本机引擎, 设置, in that order', (tester) async {
+      await _pump(tester, session: null);
       await _swipeOpen(tester);
       final rows = QuickPanelPrefs.defaultItems.map(_row).toList();
       for (final row in rows) {
         expect(row, findsOneWidget);
       }
-      expect(tester.getTopLeft(rows[0]).dx, lessThan(tester.getTopLeft(rows[1]).dx));
-      expect(tester.getTopLeft(rows[1]).dx, lessThan(tester.getTopLeft(rows[2]).dx));
-      expect(find.byTooltip('插件'), findsOneWidget);
-      expect(find.byTooltip('本机引擎'), findsOneWidget);
-      expect(find.byTooltip('设置'), findsOneWidget);
+      expect(tester.getTopLeft(rows[0]).dy, lessThan(tester.getTopLeft(rows[1]).dy));
       for (final other in [
         DrawerDestination.web,
         DrawerDestination.remote,
+        DrawerDestination.plugins,
         DrawerDestination.settingsSearch,
         DrawerDestination.features,
       ]) {
@@ -520,20 +513,15 @@ void main() {
     });
 
     final pages = <DrawerDestination, Type>{
-      DrawerDestination.web: LocalWebScreen,
-      DrawerDestination.remote: RemoteScreen,
-      DrawerDestination.plugins: PluginsScreen,
       DrawerDestination.engine: EngineScreen,
       DrawerDestination.settings: SettingsScreen,
-      DrawerDestination.settingsSearch: SettingsSearchPage,
-      DrawerDestination.features: AllFeaturesPage,
     };
     for (final MapEntry(key: destination, value: page) in pages.entries) {
       testWidgets('${destination.name} opens its page; back lands on the chat', (tester) async {
         SharedPreferences.setMockInitialValues({
           QuickPanelController.itemsKey: [destination.name],
         });
-        await _pump(tester);
+        await _pump(tester, session: null);
         await _swipeOpen(tester);
         await tester.tap(_row(destination));
         await pumpFrames(tester, 8);
@@ -547,11 +535,11 @@ void main() {
       });
     }
 
-    testWidgets('ids no destination answers to are dropped, repeats too; the order holds', (tester) async {
+    testWidgets('unknown, hidden and repeated ids are dropped; the order holds', (tester) async {
       SharedPreferences.setMockInitialValues({
-        QuickPanelController.itemsKey: ['settings', 'gone', 'dshgo://open/settings', 'web', 'settings'],
+        QuickPanelController.itemsKey: ['settings', 'gone', 'web', 'plugins', 'engine', 'settings'],
       });
-      await _pump(tester);
+      await _pump(tester, session: null);
       await _swipeOpen(tester);
       final rows = tester
           .widgetList(
@@ -564,7 +552,7 @@ void main() {
           )
           .map((w) => (w.key! as ValueKey<String>).value)
           .toList();
-      expect(rows, ['quick-panel-settings', 'quick-panel-web']);
+      expect(rows, ['quick-panel-settings', 'quick-panel-engine']);
     });
   });
 

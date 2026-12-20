@@ -11,7 +11,6 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../remote/agent_engine_bar.dart';
-import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
 import '../../plugins/native/native_model.dart' show NativeAction;
 import '../../plugins/native/native_state.dart' show nativePluginTitleProvider, nativeSessionActionsProvider;
@@ -22,7 +21,6 @@ import '../../state/agent_backend_state.dart';
 import '../../state/bots_state.dart';
 import '../../state/connection_state.dart';
 import '../../state/engine_control.dart';
-import '../../state/hosts_state.dart';
 import '../../state/drawer_view_state.dart';
 import '../../state/session_attention_state.dart';
 import '../../state/session_deletion_state.dart';
@@ -44,15 +42,13 @@ import '../common/scroll_edge_fade.dart';
 import '../common/smooth_size.dart';
 import '../common/read_list_status.dart';
 import '../common/status_dot.dart';
+import '../engine/engine_status.dart';
 import '../engine/file_sharing_actions.dart';
 import '../engine/root_maintenance_banner.dart';
 import '../onboarding/local_install.dart';
 import '../pets/pet_settings_page.dart';
 import '../modes/mode_switch.dart';
 import '../plugins/native/native_taps.dart' show nativeControlKey, nativeWorkOfProvider, runNativeAction;
-import '../remote/host_status.dart';
-import '../remote/host_switcher.dart' show showHostSheet;
-import '../remote/network_details_sheet.dart' show showRemoteNetworkDetails;
 import '../safe_mode/engine_failure_card.dart';
 import '../safe_mode/safe_mode_banner.dart';
 import '../share/share_entry.dart';
@@ -95,7 +91,7 @@ Color sessionSelectionColor(BuildContext context) {
 /// The sessions drawer: brand and "新对话" on top, search, the workspace
 /// switcher with the list's options, the status filters, the active host's
 /// conversations (pinned, folders, then by day), and an identity bar at the
-/// bottom (the host, 网页版, 设置). In multi-select the brand row and the
+/// bottom (local engine, pet, settings). In multi-select the brand row and the
 /// identity bar give way to the selection header and its action bar.
 class SessionsDrawer extends ConsumerWidget {
   const SessionsDrawer({
@@ -280,9 +276,9 @@ class SessionsDrawer extends ConsumerWidget {
                       child: ExcludeSemantics(
                         excluding: selecting,
                         child: IdentityBar(
+                          onEngine: () => onOpen(DrawerDestination.engine),
                           onPets: openPets,
                           onSettings: () => onOpen(DrawerDestination.settings),
-                          onSettingsHold: () => onOpen(DrawerDestination.settingsSearch),
                         ),
                       ),
                     ),
@@ -887,16 +883,13 @@ class _WorkspaceEmptyState extends ConsumerWidget {
   }
 }
 
-/// No sessions: either the engine (or remote host) isn't up yet, or there
-/// simply are none.
+/// No sessions: either the local engine isn't up yet, or there are none.
 class _EmptyState extends ConsumerWidget {
   const _EmptyState();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final host = ref.watch(activeHostProvider);
-    if (!host.isLocal) return _RemoteEmptyState(host: host);
     final status = ref.watch(localRuntimeProvider.select((s) => s.status));
     if (status.rootMaintenanceEnabled) {
       return _Centered(
@@ -957,94 +950,38 @@ class _EmptyState extends ConsumerWidget {
   }
 }
 
-/// Empty list on a remote host: connecting, failed (with the reason and a
-/// retry), or connected with no conversations yet.
-class _RemoteEmptyState extends ConsumerWidget {
-  const _RemoteEmptyState({required this.host});
-
-  final HostRef host;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final name = ref.watch(hostNameProvider(host)) ?? l10n.commonRemoteHost;
-    final status = ref.watch(hostLinkStatusProvider(host)).value ?? HostLinkStatus.idle;
-    final liveConnected = ref.watch(
-      activeConnectionProvider.select(
-        (c) =>
-            !c.isLoading &&
-            !c.hasError &&
-            c.value != null &&
-            c.value!.hasDsh &&
-            c.value!.kind == host.kind &&
-            c.value!.hostId == host.id,
-      ),
-    );
-    void retry() => ref.read(remoteConnectionProvider(host).notifier).retry();
-    final effectivePhase =
-        status.phase == HostLinkPhase.idle && liveConnected ? HostLinkPhase.connected : status.phase;
-    final view = switch (effectivePhase) {
-      HostLinkPhase.connected => EmptyView(
-        compact: true,
-        icon: AppIcons.chat,
-        title: l10n.shellNoChatsYet,
-        message: l10n.shellNewChatsHint,
-      ),
-      HostLinkPhase.failed => EmptyView(
-        compact: true,
-        icon: AppIcons.disconnected,
-        title: l10n.shellHostUnreachable(name),
-        message: status.error?.message ?? l10n.commonConnectionFailed,
-        actionLabel: status.error?.retryable ?? true ? l10n.commonRetry : null,
-        onAction: retry,
-      ),
-      HostLinkPhase.reconnecting => EmptyView(
-        compact: true,
-        icon: AppIcons.reconnecting,
-        title: l10n.shellHostReconnecting(name),
-        message: status.error?.message,
-        actionLabel: l10n.shellRetryNow,
-        onAction: retry,
-      ),
-      _ => EmptyView(
-        compact: true,
-        icon: AppIcons.reconnecting,
-        title: l10n.shellHostConnecting(name),
-        message: status.step == null ? l10n.shellHostChatsAfterConnecting : '${status.step!.label}…',
-      ),
-    };
-    return _Centered(child: view);
-  }
-}
-
-/// The drawer's footer: the pet settings and settings keys, as modules.
-class IdentityBar extends StatelessWidget {
+/// The drawer's footer: local engine status and the settings modules.
+class IdentityBar extends ConsumerWidget {
   const IdentityBar({
     super.key,
     required this.onSettings,
-    this.onSettingsHold,
+    this.onEngine,
     this.onPets,
   });
 
   final VoidCallback onSettings;
-
-  /// ⚙ held down: straight to settings search.
-  final VoidCallback? onSettingsHold;
+  final VoidCallback? onEngine;
 
   /// The pet settings key beside the settings key, when the caller has one.
   final VoidCallback? onPets;
 
-  /// The module keys.
-  static const keySize = 48.0;
-
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final pets = onPets;
     return Padding(
       padding: const EdgeInsets.fromLTRB(10, 9, 10, 30),
       child: Column(
         children: [
+          if (onEngine != null) ...[
+            EngineStatusChip(
+              key: const ValueKey('identity-local-engine'),
+              state: ref.watch(localRuntimeProvider),
+              prefix: l10n.hubSettingsEngine,
+              onTap: onEngine,
+            ),
+            const SizedBox(height: 8),
+          ],
           if (pets != null) ...[
             ModuleBarButton(
               key: const ValueKey('identity-pets'),
@@ -1059,55 +996,8 @@ class IdentityBar extends StatelessWidget {
             icon: AppIcons.settings,
             label: l10n.commonSettings,
             onTap: onSettings,
-            onLongPress: onSettingsHold,
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// 44dp pill-glass circle (no blur: the drawer is already glass).
-class _RoundButton extends StatelessWidget {
-  const _RoundButton({required this.icon, required this.tooltip, required this.onTap, this.onLongPress});
-
-  final IconData icon;
-  final String tooltip;
-  final VoidCallback onTap;
-  final VoidCallback? onLongPress;
-
-  @override
-  Widget build(BuildContext context) {
-    final hold = onLongPress;
-    Widget button = SizedBox.square(
-      dimension: IdentityBar.keySize,
-      child: GlassSurface(
-        tier: GlassTier.pill,
-        circle: true,
-        onTap: onTap,
-        child: Center(child: Icon(icon, size: 22, color: Theme.of(context).colorScheme.onSurface)),
-      ),
-    );
-    if (hold != null) {
-      button = GestureDetector(
-        onLongPress: () {
-          Feel.press();
-          hold();
-        },
-        child: button,
-      );
-    }
-    return Tooltip(
-      message: tooltip,
-      // Holding it does something of its own.
-      triggerMode: hold == null ? null : TooltipTriggerMode.manual,
-      child: Semantics(
-        button: true,
-        label: tooltip,
-        onTap: onTap,
-        onLongPress: hold,
-        excludeSemantics: true,
-        child: button,
       ),
     );
   }

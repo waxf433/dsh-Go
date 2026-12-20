@@ -17069,6 +17069,9 @@ class L10nRu extends L10n {
   String get hubGroupAi => 'ИИ';
 
   @override
+  String get hubGroupAppearanceVoice => 'Оформление и звук';
+
+  @override
   String get hubGroupCapabilities => 'Возможности';
 
   @override
@@ -25637,10 +25640,10 @@ class L10nRu extends L10n {
   String get remoteDshMode => 'Управление экземпляром';
 
   @override
-  String get remoteManaged => 'Запуск';
+  String get remoteManaged => 'Управляемый запуск';
 
   @override
-  String get remoteAttachOnly => 'Подключение';
+  String get remoteAttachOnly => 'Только подключение';
 
   @override
   String get remoteAgentsOnly => 'Агенты';
@@ -32445,7 +32448,7 @@ class L10nRu extends L10n {
   String get stateProviderTokenCountInvalid => 'Введите число, например 128K';
 
   @override
-  String get appSlogan => 'В любое время, в любом месте — просто Go!';
+  String get appSlogan => 'Помощник для телефона на основе DSH Go (Shubu)';
 
   @override
   String get statePasteEmpty => 'В буфере обмена нет текста для вставки';
@@ -37989,7 +37992,8 @@ class L10nRu extends L10n {
   String get viewTipFolderNewChat => 'Удерживайте папку в боковой панели, чтобы сразу начать новый чат в ней';
 
   @override
-  String get viewTipSwitchHost => 'Нажмите на имя хоста внизу боковой панели, чтобы переключиться на Shubu на компьютере';
+  String get viewTipSwitchHost =>
+      'Нажмите на имя хоста внизу боковой панели, чтобы переключиться на Shubu на компьютере';
 
   @override
   String get viewTipPasteImage => 'Скриншоты и стикеры из клавиатуры можно вставлять прямо в поле ввода';
@@ -39784,8 +39788,7 @@ class L10nRu extends L10n {
   String get viewTimerAlarmChannel => 'Таймеры';
 
   @override
-  String get viewTimerAlarmOff =>
-      'Уведомления отключены — таймер не сможет оповестить о завершении, пока Shubu в фоне';
+  String get viewTimerAlarmOff => 'Уведомления отключены — таймер не сможет оповестить о завершении, пока Shubu в фоне';
 
   @override
   String get viewTimerAlarmSettings => 'Включить';

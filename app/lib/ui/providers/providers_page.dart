@@ -1,12 +1,10 @@
-// 模型渠道 (a list page): official DeepSeek and OpenAI, legacy subscriptions
-// through the engine's sign-in bridge, and the active engine's custom routes.
-
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/l10n.dart';
 import '../../state/account_state.dart';
+import '../../state/agent_backend_state.dart' show activeAgentBackendProvider;
 import '../../state/connection_state.dart';
 import '../../state/models_state.dart';
 import '../../state/providers_state.dart';
@@ -22,6 +20,7 @@ import '../common/status_chip.dart';
 import '../features/feature_kit.dart';
 import '../features/feature_widgets.dart';
 import '../onboarding/api_key_page.dart' show maskApiKey;
+import '../remote/model_channels_page.dart';
 import '../settings/index/spots.dart';
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
@@ -46,19 +45,8 @@ class ProvidersPage extends ConsumerWidget {
     final async = ref.watch(customProvidersProvider);
     final view = ref.watch(providerListViewProvider);
     final snapshot = view.authoritative ? async.value : null;
-    final subs = ref.watch(subscriptionsProvider).value;
-    final legacy = [
-      if (subs != null && subs.available)
-        for (final status in subs.statuses)
-          if (status.subscription != Subscription.chatgptOfficial) status,
-    ];
-    final official = ref.watch(officialChatGptStatusProvider);
-    final officialReady =
-        official?.signedIn == true &&
-        official?.signOutPending != true &&
-        official?.planEnabled == true &&
-        _officialModelsReady(ref.watch(modelCatalogProvider));
-    final summary = _summary(ref, conn, snapshot, legacy, hasOfficial: official != null, officialReady: officialReady);
+    final summary = _summary(ref, conn, snapshot);
+    final agent = ref.watch(activeAgentBackendProvider);
     return AppPage.list(
       title: l10n.engineProvidersTitle,
       subtitle: view.readOnly && (view.value != null || snapshot != null)
@@ -68,18 +56,21 @@ class ProvidersPage extends ConsumerWidget {
           : Text(summary),
       children: [
         const NewChatDefaultsCard(),
-        ListPageCard(
-          title: '官方与订阅',
-          children: [
-            ListPageRow(
-              leading: const Monogram('官方'),
-              title: '官方与订阅',
-              subtitle: 'DeepSeek、OpenAI、ChatGPT、Claude',
-              chevron: true,
-              onTap: () => _push(context, const OfficialProvidersPage()),
+        const _OfficialAccounts(),
+        if (agent != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 24),
+            child: ListPageCard(
+              children: [
+                ListPageRow(
+                  icon: AppIcons.providers,
+                  spot: SettingsIndex.entry(SettingsPageId.agentChannels),
+                  chevron: true,
+                  onTap: () => Navigator.of(context).push(ModelChannelsPage.route(agent)),
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
         if (view.value?.supported == false)
           FeatureMessage(
             icon: AppIcons.unsupported,
@@ -163,14 +154,7 @@ class OfficialProvidersPage extends ConsumerWidget {
 /// 「4 个渠道 · 2 个可用」(prefixed with the host when it is a remote one):
 /// every row but 「添加渠道」, and those ready to serve. Null until the
 /// custom providers are read, so the figures never jump.
-String? _summary(
-  WidgetRef ref,
-  HostConnection? conn,
-  ProvidersSnapshot? snapshot,
-  List<SubscriptionStatus> legacy, {
-  required bool hasOfficial,
-  required bool officialReady,
-}) {
+String? _summary(WidgetRef ref, HostConnection? conn, ProvidersSnapshot? snapshot) {
   if (conn == null || snapshot == null) return null;
   final remote = !conn.isThisDevice;
   final bool deepSeek;
@@ -180,11 +164,9 @@ String? _summary(
     final account = ref.watch(accountProvider);
     deepSeek = account.signedIn || ref.watch(settingsProvider.select((s) => s.hasApiKey));
   }
-  final total = 1 + (hasOfficial ? 1 : 0) + legacy.length + snapshot.providers.length;
+  final total = 1 + snapshot.providers.length;
   final ready = [
     deepSeek,
-    officialReady,
-    for (final s in legacy) s.signedIn,
     for (final p in snapshot.providers) snapshot.healthOf(p) == ProviderHealth.ready,
   ].where((ok) => ok).length;
   final counts = appL10n.engineProvidersSummary(total, ready);
@@ -202,7 +184,7 @@ bool _officialModelsReady(AsyncValue<ModelCatalog?> catalog) {
 /// DeepSeek uses the app's account / API key locally and the catalog remotely.
 /// OpenAI is only added when the local bridge offers official ChatGPT sign-in.
 class _OfficialAccounts extends ConsumerWidget {
-  const _OfficialAccounts({required this.openAi, required this.openAiReady});
+  const _OfficialAccounts({this.openAi, this.openAiReady = false});
 
   final SubscriptionStatus? openAi;
   final bool openAiReady;
@@ -244,7 +226,7 @@ class _OfficialAccounts extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 24),
       child: ListPageCard(
-        title: l10n.engineProvidersOfficial,
+        title: openAi == null ? null : l10n.engineProvidersOfficial,
         children: [row, if (openAi case final status?) _SubscriptionRow(status: status, ready: openAiReady)],
       ),
     );

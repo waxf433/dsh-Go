@@ -127,6 +127,7 @@
   "hubPluginComponentCount": "{count, plural, one{{count} компонент} few{{count} компонента} many{{count} компонентов} other{{count} компонента}}",
   "hubPluginComponentSeparator": ", ",
   "hubGroupAi": "ИИ",
+  "hubGroupAppearanceVoice": "Оформление и звук",
   "hubGroupCapabilities": "Возможности",
   "hubGroupGeneral": "Общие",
   "hubGroupHosts": "Хосты",

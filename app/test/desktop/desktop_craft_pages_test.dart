@@ -342,9 +342,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('Desktop SettingsScreen uses frosted glass search capsule with click cursor and zero overflow', (
-      tester,
-    ) async {
+    testWidgets('Desktop SettingsScreen hides search and retains system controls without overflow', (tester) async {
       for (final size in [const Size(1180, 760), const Size(880, 600)]) {
         useDesktop(tester, size);
         mockClipboard(tester);
@@ -357,17 +355,8 @@ void main() {
         await _settle(tester);
 
         expect(find.byType(SettingsScreen), findsOneWidget);
-        final search = find.byKey(const ValueKey('settings-search'));
-        expect(search, findsOneWidget);
-        final glass = tester.widget<GlassSurface>(
-          find.descendant(of: search, matching: find.byType(GlassSurface)).first,
-        );
-        expect(glass.tier, GlassTier.card);
-        expect(find.descendant(of: search, matching: find.byType(BackdropFilter)), findsNothing);
-        final hover = tester.widget<DesktopHover>(
-          find.descendant(of: search, matching: find.byType(DesktopHover)).first,
-        );
-        expect(hover.cursor, SystemMouseCursors.click);
+        expect(find.byKey(const ValueKey('settings-search')), findsNothing);
+        expect(find.byKey(const ValueKey('settings-auto-start')), findsOneWidget);
         expect(tester.takeException(), isNull);
       }
     });

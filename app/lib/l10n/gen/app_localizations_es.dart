@@ -7862,7 +7862,8 @@ class L10nEs extends L10n {
   String get chatTimelineDiscuss => 'Nota';
 
   @override
-  String get chatTimelineDiscussHint => 'Se guarda en la línea de tiempo; Shubu la leerá y responderá en un punto seguro';
+  String get chatTimelineDiscussHint =>
+      'Se guarda en la línea de tiempo; Shubu la leerá y responderá en un punto seguro';
 
   @override
   String get chatTimelinePriority => 'Prioridad';
@@ -16547,6 +16548,9 @@ class L10nEs extends L10n {
   String get hubGroupAi => 'IA';
 
   @override
+  String get hubGroupAppearanceVoice => 'Apariencia y sonido';
+
+  @override
   String get hubGroupCapabilities => 'Capacidades';
 
   @override
@@ -20141,7 +20145,8 @@ class L10nEs extends L10n {
       'Conéctate a Wi-Fi y activa \"Depuración inalámbrica\" en Opciones de desarrollador (normalmente en \"Sistema\" o \"Ajustes adicionales\").';
 
   @override
-  String get phoneDndStartPairingStep => 'Vuelve aquí y toca \"Iniciar emparejamiento\"; Shubu enviará una notificación.';
+  String get phoneDndStartPairingStep =>
+      'Vuelve aquí y toca \"Iniciar emparejamiento\"; Shubu enviará una notificación.';
 
   @override
   String get phoneDndGetPairingCodeStep =>
@@ -24907,7 +24912,7 @@ class L10nEs extends L10n {
   String get remoteManaged => 'Gestionado';
 
   @override
-  String get remoteAttachOnly => 'Conectar';
+  String get remoteAttachOnly => 'Solo conectar';
 
   @override
   String get remoteAgentsOnly => 'Agentes';
@@ -31520,7 +31525,7 @@ class L10nEs extends L10n {
   String get stateProviderTokenCountInvalid => 'Introduce un número, como 128K';
 
   @override
-  String get appSlogan => 'Cuando quieras, donde quieras. ¡Solo Go!';
+  String get appSlogan => 'Asistente móvil basado en DSH Go (Shubu)';
 
   @override
   String get statePasteEmpty => 'No hay texto en el portapapeles para pegar';
@@ -36996,7 +37001,8 @@ class L10nEs extends L10n {
   String get viewTipFolderNewChat => 'Mantén pulsada una carpeta en la barra lateral para iniciar un chat dentro';
 
   @override
-  String get viewTipSwitchHost => 'Toca el nombre del host al pie de la barra lateral para cambiar a Shubu en tu equipo';
+  String get viewTipSwitchHost =>
+      'Toca el nombre del host al pie de la barra lateral para cambiar a Shubu en tu equipo';
 
   @override
   String get viewTipPasteImage => 'Puedes pegar capturas y stickers de tu teclado directamente en el cuadro de texto';

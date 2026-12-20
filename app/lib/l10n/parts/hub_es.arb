@@ -127,6 +127,7 @@
   "hubPluginComponentCount": "{count, plural, one{1 componente} other{{count} componentes}}",
   "hubPluginComponentSeparator": ", ",
   "hubGroupAi": "IA",
+  "hubGroupAppearanceVoice": "Apariencia y sonido",
   "hubGroupCapabilities": "Capacidades",
   "hubGroupGeneral": "General",
   "hubGroupHosts": "Hosts",

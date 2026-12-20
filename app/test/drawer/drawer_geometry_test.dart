@@ -19,8 +19,6 @@ import 'package:dsh_app/ui/shell/drawer/folder_mark.dart';
 import 'package:dsh_app/ui/shell/drawer/selection_bars.dart';
 import 'package:dsh_app/ui/shell/home_shell.dart';
 import 'package:dsh_app/ui/shell/sessions_drawer.dart';
-import 'package:dsh_app/ui/theme/app_icons.dart';
-import 'package:dsh_app/ui/theme/theme.dart';
 import 'package:dsh_app/ui/workspace/workspace_switcher.dart';
 import 'package:dsh_client/dsh_client.dart' show SessionSummary;
 import 'package:flutter/material.dart';
@@ -170,17 +168,14 @@ void main() {
   });
 
   group('multi-select', () {
-    testWidgets('完成 takes 新对话’s place; 全选 on the 20 line; count centred', (tester) async {
+    testWidgets('完成 aligns with the right edge; 全选 on the 20 line; count centred', (tester) async {
       final container = await _pump(tester);
       final drawer = _rect(tester, find.byType(SessionsDrawer));
-      final newChat = _rect(tester, find.byType(NewChatButton));
       container.read(drawerSelectionProvider.notifier).start('s2');
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 600));
       final done = _rect(tester, find.byType(DoneButton));
-      expect(done.height, _near(newChat.height));
-      expect(done.right, _near(newChat.right));
-      expect(done.center.dy, _near(newChat.center.dy));
+      expect(drawer.right - done.right, _near(10));
       final all = _rect(tester, find.descendant(of: find.byType(DrawerSelectionHeader), matching: find.text('全选')));
       expect(all.left - drawer.left, _near(20));
       final count = _rect(tester, find.text('已选 1 个'));
@@ -225,29 +220,17 @@ void main() {
   });
 
   group('identity bar', () {
-    testWidgets('全部功能 and 设置: equal keys, 8 apart, as tall as the host pill, 10 from the edge', (tester) async {
+    testWidgets('local engine status is above equal pet and settings bars', (tester) async {
       await _pump(tester);
       final drawer = _rect(tester, find.byType(SessionsDrawer));
-      final bar = find.byType(IdentityBar);
-      // The two glass circles, left to right; their icons say which is which.
-      Rect key(IconData icon) =>
-          _rect(tester, find.ancestor(of: find.byIcon(icon), matching: find.byType(GlassSurface)).first);
-      final features = key(AppIcons.allFeatures);
-      final settings = key(AppIcons.settings);
-      final pill = _rect(
-        tester,
-        find.descendant(of: bar, matching: find.byKey(const ValueKey('identity-host-controls'))),
-      );
-      expect(features.size, settings.size);
-      expect(features.width, _near(44));
-      expect(features.height, _near(44));
-      expect(settings.left - features.right, _near(8));
-      expect(features.left - pill.right, _near(8));
+      final pets = _rect(tester, find.byKey(const ValueKey('identity-pets')));
+      final settings = _rect(tester, find.byKey(const ValueKey('identity-settings')));
+      final engine = _rect(tester, find.byKey(const ValueKey('identity-local-engine')));
+      expect(pets.size, settings.size);
+      expect(settings.top - pets.bottom, _near(8));
+      expect(pets.top - engine.bottom, _near(8));
       expect(drawer.right - settings.right, _near(10));
-      expect(pill.left - drawer.left, _near(10));
-      expect(pill.height, _near(features.height));
-      expect(pill.center.dy, _near(features.center.dy));
-      expect(settings.center.dy, _near(features.center.dy));
+      expect(settings.left - drawer.left, _near(10));
     });
   });
 

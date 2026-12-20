@@ -11,7 +11,8 @@ class QuickPanelPrefs {
   const QuickPanelPrefs({this.swipe = true, this.items = defaultItems});
 
   /// What an install that never chose anything lists.
-  static const defaultItems = [DrawerDestination.plugins, DrawerDestination.engine, DrawerDestination.settings];
+  static const allowedItems = [DrawerDestination.engine, DrawerDestination.settings];
+  static const defaultItems = allowedItems;
 
   /// A left swipe over the chat opens the panel.
   final bool swipe;
@@ -45,10 +46,10 @@ class QuickPanelController extends Notifier<QuickPanelPrefs> {
       final stored = prefs.getStringList(itemsKey);
       state = QuickPanelPrefs(
         swipe: prefs.getBool(swipeKey) ?? true,
-        // An id no destination answers to (one that was removed) is dropped.
+        // Do not rewrite old preferences just because a destination is hidden.
         items: stored == null
             ? QuickPanelPrefs.defaultItems
-            : {for (final id in stored) ?DrawerDestination.values.asNameMap()[id]}.toList(),
+            : _allowed(stored.map((id) => DrawerDestination.values.asNameMap()[id])),
       );
     } catch (_) {
       // No preferences backend: the defaults, for this run.
@@ -71,13 +72,19 @@ class QuickPanelController extends Notifier<QuickPanelPrefs> {
   Future<void> setItems(List<DrawerDestination> items) async {
     await _loaded;
     if (!ref.mounted) return;
-    state = state.copyWith(items: List.unmodifiable(items));
+    final selected = _allowed(items);
+    state = state.copyWith(items: selected);
     try {
-      await (await SharedPreferences.getInstance()).setStringList(itemsKey, [for (final d in items) d.name]);
+      await (await SharedPreferences.getInstance()).setStringList(itemsKey, [for (final d in selected) d.name]);
     } catch (_) {
       // Kept for this run only.
     }
   }
+
+  static List<DrawerDestination> _allowed(Iterable<DrawerDestination?> items) => List.unmodifiable({
+    for (final item in items)
+      if (item != null && QuickPanelPrefs.allowedItems.contains(item)) item,
+  });
 }
 
 final quickPanelProvider = NotifierProvider<QuickPanelController, QuickPanelPrefs>(QuickPanelController.new);

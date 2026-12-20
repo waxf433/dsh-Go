@@ -127,6 +127,7 @@
   "hubPluginComponentCount": "{count}個",
   "hubPluginComponentSeparator": "、",
   "hubGroupAi": "AI",
+  "hubGroupAppearanceVoice": "外観とサウンド",
   "hubGroupCapabilities": "機能",
   "hubGroupGeneral": "一般",
   "hubGroupHosts": "ホスト",

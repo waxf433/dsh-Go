@@ -54,7 +54,7 @@ Finder _sheetRow(DrawerDestination destination) => _inSheet(find.byKey(ValueKey(
 
 /// The rows from top to bottom.
 List<DrawerDestination> _rows(WidgetTester tester) {
-  final rows = [...DrawerDestination.values]
+  final rows = [...QuickPanelPrefs.allowedItems]
     ..sort((a, b) => tester.getTopLeft(_sheetRow(a)).dy.compareTo(tester.getTopLeft(_sheetRow(b)).dy));
   return rows;
 }
@@ -81,13 +81,13 @@ Future<void> _drag(WidgetTester tester, DrawerDestination destination, int rows)
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  testWidgets('an install that never chose anything: on, 插件、本机引擎、设置, nothing stored', (tester) async {
+  testWidgets('an install that never chose anything: on, 本机引擎、设置, nothing stored', (tester) async {
     await _pump(tester);
     expect(
       tester.widget<Switch>(find.descendant(of: find.byKey(_swipeRow), matching: find.byType(Switch))).value,
       isTrue,
     );
-    expect(find.descendant(of: find.byKey(_itemsRow), matching: find.text('插件、本机引擎、设置')), findsOneWidget);
+    expect(find.descendant(of: find.byKey(_itemsRow), matching: find.text('本机引擎、设置')), findsOneWidget);
     expect(await _stored(), isNull);
     expect((await SharedPreferences.getInstance()).getBool(QuickPanelController.swipeKey), isNull);
   });
@@ -109,67 +109,46 @@ void main() {
   testWidgets('the sheet: what shows first, in order, then the rest', (tester) async {
     await _pump(tester);
     await _openSheet(tester);
-    expect(_rows(tester), [
-      DrawerDestination.plugins,
-      DrawerDestination.engine,
-      DrawerDestination.settings,
-      DrawerDestination.web,
-      DrawerDestination.remote,
-      DrawerDestination.settingsSearch,
-      DrawerDestination.features,
-    ]);
+    expect(_rows(tester), [DrawerDestination.engine, DrawerDestination.settings]);
+    for (final destination in DrawerDestination.values.where((d) => !QuickPanelPrefs.allowedItems.contains(d))) {
+      expect(_sheetRow(destination), findsNothing);
+    }
   });
 
   testWidgets('ticking adds, unticking removes; only names go into storage', (tester) async {
     await _pump(tester);
     await _openSheet(tester);
 
-    await tester.tap(_sheetRow(DrawerDestination.remote));
-    await _settle(tester);
-    expect(await _stored(), ['plugins', 'engine', 'settings', 'remote']);
-
     await tester.tap(_sheetRow(DrawerDestination.engine));
     await _settle(tester);
-    expect(await _stored(), ['plugins', 'settings', 'remote']);
-    expect(_container(tester).read(quickPanelProvider).items, [
-      DrawerDestination.plugins,
-      DrawerDestination.settings,
-      DrawerDestination.remote,
-    ]);
+    expect(await _stored(), ['settings']);
+    expect(_container(tester).read(quickPanelProvider).items, [DrawerDestination.settings]);
 
     // Unticked, a row stays where it is until the sheet is opened again.
-    expect(_rows(tester).take(2), [DrawerDestination.plugins, DrawerDestination.engine]);
+    expect(_rows(tester), [DrawerDestination.engine, DrawerDestination.settings]);
     await tester.tap(_sheetRow(DrawerDestination.engine));
     await _settle(tester);
-    expect(await _stored(), ['plugins', 'engine', 'settings', 'remote']);
+    expect(await _stored(), ['engine', 'settings']);
 
     await tester.binding.handlePopRoute();
     await _settle(tester);
-    expect(find.descendant(of: find.byKey(_itemsRow), matching: find.text('插件、本机引擎、设置、远程主机')), findsOneWidget);
+    expect(find.descendant(of: find.byKey(_itemsRow), matching: find.text('本机引擎、设置')), findsOneWidget);
   });
 
   testWidgets('the handle reorders; what is ticked is stored in the rows\' order', (tester) async {
     await _pump(tester);
     await _openSheet(tester);
 
-    await _drag(tester, DrawerDestination.settings, -2);
-    expect(_rows(tester).take(3), [DrawerDestination.settings, DrawerDestination.plugins, DrawerDestination.engine]);
-    expect(await _stored(), ['settings', 'plugins', 'engine']);
-
-    // An unticked row moved up, then ticked, takes the place it was put in.
-    await _drag(tester, DrawerDestination.features, -5);
-    expect(_rows(tester).take(3), [DrawerDestination.settings, DrawerDestination.features, DrawerDestination.plugins]);
-    expect(await _stored(), ['settings', 'plugins', 'engine']);
-    await tester.tap(_sheetRow(DrawerDestination.features));
-    await _settle(tester);
-    expect(await _stored(), ['settings', 'features', 'plugins', 'engine']);
+    await _drag(tester, DrawerDestination.settings, -1);
+    expect(_rows(tester), [DrawerDestination.settings, DrawerDestination.engine]);
+    expect(await _stored(), ['settings', 'engine']);
     expect(_container(tester).read(quickPanelProvider).items.first, DrawerDestination.settings);
   });
 
   testWidgets('nothing ticked: the row says so and there is no panel; ticking brings it back', (tester) async {
     await _pump(tester);
     await _openSheet(tester);
-    for (final d in [DrawerDestination.plugins, DrawerDestination.engine, DrawerDestination.settings]) {
+    for (final d in QuickPanelPrefs.allowedItems) {
       await tester.tap(_sheetRow(d));
       await _settle(tester);
     }
@@ -181,9 +160,9 @@ void main() {
     expect(find.descendant(of: find.byKey(_itemsRow), matching: find.text('没有选择，左滑不会打开')), findsOneWidget);
 
     await _openSheet(tester);
-    await tester.tap(_sheetRow(DrawerDestination.web));
+    await tester.tap(_sheetRow(DrawerDestination.engine));
     await _settle(tester);
-    expect(await _stored(), ['web']);
+    expect(await _stored(), ['engine']);
     expect(_container(tester).read(quickPanelProvider).available, isTrue);
   });
 
@@ -221,11 +200,13 @@ void main() {
       expect(prefs.items, QuickPanelPrefs.defaultItems);
     });
 
-    test('an id nothing answers to is dropped, a repeat too, the order kept', () async {
+    test('hidden, unknown and duplicate ids are filtered without rewriting preferences', () async {
+      const stored = ['plugins', 'settings', 'gone', 'remote', 'engine', 'settings'];
       SharedPreferences.setMockInitialValues({
-        QuickPanelController.itemsKey: ['features', 'gone', 'web', 'features', ''],
+        QuickPanelController.itemsKey: stored,
       });
-      expect((await load(container())).items, [DrawerDestination.features, DrawerDestination.web]);
+      expect((await load(container())).items, [DrawerDestination.settings, DrawerDestination.engine]);
+      expect(await _stored(), stored);
     });
 
     test('nothing left is nothing, not the defaults: the person chose those', () async {
@@ -238,13 +219,13 @@ void main() {
     test('a change made while the stored values load is not undone by them', () async {
       SharedPreferences.setMockInitialValues({
         QuickPanelController.swipeKey: true,
-        QuickPanelController.itemsKey: ['web'],
+        QuickPanelController.itemsKey: ['settings'],
       });
       final c = container();
       c.read(quickPanelProvider);
       await c.read(quickPanelProvider.notifier).setSwipe(false);
       expect(c.read(quickPanelProvider).swipe, isFalse);
-      expect(c.read(quickPanelProvider).items, [DrawerDestination.web]);
+      expect(c.read(quickPanelProvider).items, [DrawerDestination.settings]);
     });
   });
 

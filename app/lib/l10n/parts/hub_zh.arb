@@ -282,6 +282,7 @@
   },
   "hubPluginComponentSeparator": "、",
   "hubGroupAi": "AI",
+  "hubGroupAppearanceVoice": "外观与声音",
   "hubGroupCapabilities": "能力",
   "hubGroupGeneral": "通用",
   "hubGroupHosts": "主机",

@@ -165,7 +165,7 @@ void main() {
     expect(find.text('对话同步中断'), findsOneWidget);
   });
 
-  testWidgets('header and drawer recover the same remote host independently of chat sync', (tester) async {
+  testWidgets('chat header recovers its remote host independently of chat sync', (tester) async {
     final changes = StreamController<HostLinkStatus>.broadcast(sync: true);
     addTearDown(changes.close);
     final harness = ChatHarness(
@@ -184,7 +184,7 @@ void main() {
           body: Column(
             children: [
               const Expanded(child: ChatScreen()),
-              IdentityBar(onHost: () {}, onFeatures: () {}, onSettings: () {}),
+              IdentityBar(onSettings: () {}),
             ],
           ),
         ),
@@ -196,7 +196,7 @@ void main() {
     ChatHeader header() => tester.widget<ChatHeader>(headerFinder);
     void expectLinkLabel(String label) {
       expect(header().status.label, label);
-      expect(find.descendant(of: find.byType(IdentityBar), matching: find.text(label)), findsOneWidget);
+      expect(find.descendant(of: find.byType(IdentityBar), matching: find.text(label)), findsNothing);
     }
 
     changes.add(const HostLinkStatus(HostLinkPhase.connected, path: RelayPath.p2p));

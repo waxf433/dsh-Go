@@ -159,8 +159,8 @@ class SettingsPageMeta {
   final List<String> links;
   final SpotCondition? condition;
 
-  /// Whether [parent] draws a row for it. 全部功能 has none: the drawer opens
-  /// it, and search still finds it.
+  /// Whether [parent] draws an indexed row for it. A hidden branch may still
+  /// have direct links and entries elsewhere in the app.
   final bool row;
 
   /// Android's own (androidSystemFeaturesProvider), and so is all that is on
@@ -270,14 +270,21 @@ abstract final class SettingsIndex {
   /// Rows that aren't page entries.
   static final List<SettingSpot> rows = List.unmodifiable(_rows);
 
-  /// Every spot: the rows and each page's entry.
+  /// Discoverable spots. Hidden hub branches remain addressable by link.
   static final List<SettingSpot> spots = [
     for (final p in _pages)
-      if (p.parent != null) p.entry,
-    ..._rows,
+      if (p.parent != null && _isDiscoverable(p.id)) p.entry,
+    for (final s in _rows)
+      if (s.page != SettingsPageId.hub && _isDiscoverable(s.page)) s,
   ];
 
-  static final Map<String, SettingSpot> _byId = {for (final s in spots) s.id: s};
+  static bool _isDiscoverable(SettingsPageId id) => chain(id).every((p) => page(p).row);
+
+  static final Map<String, SettingSpot> _byId = {
+    for (final p in _pages)
+      if (p.parent != null) p.entry.id: p.entry,
+    for (final s in _rows) s.id: s,
+  };
 
   static SettingsPageMeta page(SettingsPageId id) => pages[id]!;
 
@@ -286,7 +293,8 @@ abstract final class SettingsIndex {
   static SettingSpot entry(SettingsPageId id) => pages[id]!.entry;
 
   /// The spots on [page], entries to its child pages included.
-  static Iterable<SettingSpot> on(SettingsPageId page) => spots.where((s) => s.page == page);
+  static Iterable<SettingSpot> on(SettingsPageId page) =>
+      (page == SettingsPageId.hub ? spots : _byId.values).where((s) => s.page == page);
 
   /// The page a `dshgo://open/<id>` link names, by its page links.
   static SettingsPageMeta? pageForLink(String id) => _pages.where((p) => p.links.contains(id)).firstOrNull;
@@ -379,11 +387,9 @@ const pluginFormPrefix = 'plugin:';
 
 // The hub's groups, by intent.
 String _ai(L10n l) => l.hubGroupAi;
-String _abilities(L10n l) => l.hubGroupCapabilities;
-String _look(L10n l) => l.hubSettingsAppearance;
-String _general(L10n l) => l.hubGroupGeneral;
-String _hosts(L10n l) => l.hubGroupHosts;
-String _help(L10n l) => l.hubGroupHelp;
+String _phone(L10n l) => l.hubPermissionPhone;
+String _look(L10n l) => l.hubGroupAppearanceVoice;
+String _system(L10n l) => l.pluginsSystem;
 
 final _pages = <SettingsPageMeta>[
   SettingsPageMeta(SettingsPageId.hub, title: (l) => l.commonSettings, parent: null, links: const ['settings']),
@@ -396,11 +402,11 @@ final _pages = <SettingsPageMeta>[
     freq: Freq.medium,
     links: const ['models'],
   ),
-  // Agents' official sign-in or a channel (ModelChannelsPage); reached from
-  // the Agents row and search, no row of its own on the hub.
+  // Only shown in Models while an external Agent is active.
   SettingsPageMeta(
     SettingsPageId.agentChannels,
     title: (l) => l.modelChannelsTitle,
+    parent: SettingsPageId.models,
     keywords: (l) => l.searchKwAgentChannels,
     links: const ['agent-channels'],
     row: false,
@@ -420,11 +426,11 @@ final _pages = <SettingsPageMeta>[
     keywords: (l) => '桌宠预设,Agent 预设,${l.searchKwAgentPresets}',
     links: const ['agent-presets'],
   ),
-  // 能力
+  // 手机
   SettingsPageMeta(
     SettingsPageId.phone,
     title: (l) => l.phoneControlTitle,
-    group: _abilities,
+    group: _phone,
     keywords: (l) => l.searchKwPhone,
     freq: Freq.medium,
     links: const ['phone'],
@@ -434,7 +440,7 @@ final _pages = <SettingsPageMeta>[
   SettingsPageMeta(
     SettingsPageId.systemActions,
     title: (l) => l.systemActionsTitle,
-    group: _abilities,
+    group: _phone,
     keywords: (l) => l.searchKwSystemActions,
     freq: Freq.medium,
     links: const ['system-actions'],
@@ -443,10 +449,10 @@ final _pages = <SettingsPageMeta>[
   SettingsPageMeta(
     SettingsPageId.linuxEnvironment,
     title: (l) => l.linuxTitle,
-    group: _abilities,
     keywords: (l) => l.searchKwLinux,
     freq: Freq.low,
     links: const ['linux'],
+    row: false,
     ohosOnly: true,
   ),
   SettingsPageMeta(
@@ -492,35 +498,35 @@ final _pages = <SettingsPageMeta>[
   SettingsPageMeta(
     SettingsPageId.webSearch,
     title: (l) => l.engineSearchTitle,
-    group: _abilities,
     keywords: (l) => l.searchKwWebSearch,
     freq: Freq.medium,
     links: const ['web-search'],
+    row: false,
   ),
   SettingsPageMeta(
     SettingsPageId.media,
     title: (l) => l.mediaSettingsTitle,
-    group: _abilities,
     keywords: (l) => l.searchKwMediaGeneration,
     freq: Freq.medium,
     links: const ['media'],
+    row: false,
   ),
   SettingsPageMeta(
     SettingsPageId.plugins,
     title: (l) => l.hubPlugins,
-    group: _abilities,
     keywords: (l) => l.searchKwPlugins,
     freq: Freq.medium,
     links: const ['plugins'],
+    row: false,
   ),
-  // 外观
+  // 外观与声音
   SettingsPageMeta(
     SettingsPageId.appearance,
     title: (l) => l.pluginsTheme,
-    group: _look,
     keywords: (l) => l.searchKwTheme,
     freq: Freq.medium,
     links: const ['appearance'],
+    row: false,
   ),
   SettingsPageMeta(
     SettingsPageId.pets,
@@ -546,26 +552,25 @@ final _pages = <SettingsPageMeta>[
     keywords: (_) => '悬浮,悬浮窗,App外显示,显示时机,变淡,悬浮设置',
     links: const ['pet-overlay'],
   ),
-  // 通用
   SettingsPageMeta(
     SettingsPageId.interface,
     title: (l) => l.hubSettingsInterface,
-    group: _general,
     keywords: (l) => l.searchKwInterface,
     links: const ['interface'],
+    row: false,
   ),
   SettingsPageMeta(
     SettingsPageId.notifications,
     title: (l) => l.pluginsNotifications,
-    group: _general,
     keywords: (l) => l.searchKwNotifications,
     freq: Freq.medium,
     links: const ['notifications'],
+    row: false,
   ),
   SettingsPageMeta(
     SettingsPageId.voice,
     title: (l) => l.voiceSettingsTitle,
-    group: _general,
+    group: _look,
     keywords: (l) => l.searchKwVoice,
     ohosKeywords: (l) => l.harmonyKwVoice,
     links: const ['voice'],
@@ -580,14 +585,14 @@ final _pages = <SettingsPageMeta>[
   SettingsPageMeta(
     SettingsPageId.performance,
     title: (l) => l.performanceTitle,
-    group: _general,
     keywords: (l) => l.searchKwPerformance,
     links: const ['performance'],
+    row: false,
   ),
   SettingsPageMeta(
     SettingsPageId.backupRestore,
     title: (_) => '备份与恢复配置',
-    group: _general,
+    group: _system,
     keywords: (_) => '备份,恢复,配置,导入,导出,分享码,backup,restore',
     freq: Freq.medium,
     links: const ['backup-restore'],
@@ -604,17 +609,16 @@ final _pages = <SettingsPageMeta>[
   SettingsPageMeta(
     SettingsPageId.systemAccess,
     title: (l) => l.accessPageTitle,
-    group: _abilities,
+    group: _phone,
     keywords: (l) => l.searchKwSystemAccess,
     ohosKeywords: (l) => l.harmonyKwSystemAccess,
     freq: Freq.medium,
     links: const ['system-permissions'],
   ),
-  // 主机
   SettingsPageMeta(
     SettingsPageId.engine,
     title: (l) => l.hubSettingsEngine,
-    group: _hosts,
+    group: _system,
     keywords: (l) => l.searchKwEngine,
     freq: Freq.medium,
     links: const ['engine'],
@@ -622,17 +626,17 @@ final _pages = <SettingsPageMeta>[
   SettingsPageMeta(
     SettingsPageId.remote,
     title: (l) => l.commonRemoteHost,
-    group: _hosts,
     keywords: (l) => l.searchKwRemote,
     freq: Freq.medium,
     links: const ['remote'],
+    row: false,
   ),
   SettingsPageMeta(
     SettingsPageId.engineParams,
     title: (l) => l.engineSettingsTitle,
-    group: _hosts,
     keywords: (l) => l.searchKwEngineParams,
     links: const ['engine-settings'],
+    row: false,
   ),
   SettingsPageMeta(
     SettingsPageId.subagent,
@@ -669,28 +673,27 @@ final _pages = <SettingsPageMeta>[
     links: const ['all-features'],
     row: false,
   ),
-  // 帮助与关于
   SettingsPageMeta(
     SettingsPageId.diagnostics,
     title: (l) => l.phoneEngineDiagnostics,
-    group: _help,
+    parent: SettingsPageId.engine,
     keywords: (l) => l.searchKwDiagnostics,
     links: const ['diagnostics'],
   ),
   SettingsPageMeta(
     SettingsPageId.about,
     title: (l) => l.hubAbout,
-    group: _help,
+    group: _system,
     keywords: (l) => l.searchKwAbout,
     links: const ['about'],
   ),
-  // The overview card.
   SettingsPageMeta(
     SettingsPageId.account,
     title: (l) => l.engineAccountTitle,
     keywords: (l) => l.searchKwAccount,
     freq: Freq.medium,
     links: const ['account'],
+    row: false,
   ),
 ];
 
@@ -702,7 +705,6 @@ abstract final class Spots {
   static final chatTextSize = SettingSpot(
     'chat-text-size',
     page: SettingsPageId.hub,
-    group: _look,
     title: (l) => l.hubSettingsChatTextSize,
     keywords: (l) => l.searchKwTextSize,
     freq: Freq.medium,
@@ -711,21 +713,18 @@ abstract final class Spots {
   static final foldTurns = SettingSpot(
     'fold-turns',
     page: SettingsPageId.hub,
-    group: _look,
     title: (l) => l.hubSettingsCollapseSteps,
     keywords: (l) => l.searchKwFoldTurns,
   );
   static final language = SettingSpot(
     'language',
     page: SettingsPageId.hub,
-    group: _general,
     title: (l) => l.localeTitle,
     keywords: (l) => l.searchKwLanguage,
   );
   static final askAi = SettingSpot(
     'ask-ai',
     page: SettingsPageId.hub,
-    group: _help,
     title: (l) => l.askAiHelpTitle,
     keywords: (l) => l.searchKwHelp,
     condition: SpotCondition.nativeUi,
@@ -733,20 +732,9 @@ abstract final class Spots {
   static final community = SettingSpot(
     'community',
     page: SettingsPageId.hub,
-    group: _help,
     title: (l) => l.hubSettingsCommunity,
     keywords: (l) => l.searchKwCommunity,
     condition: SpotCondition.communityShown,
-  );
-
-  // The agents the Host can run (AgentsPage); a row of the hub, not an
-  // indexed page: its rows are whatever the Host has.
-  static final agents = SettingSpot(
-    'agents',
-    page: SettingsPageId.hub,
-    group: _ai,
-    title: (l) => l.agentsTitle,
-    keywords: (l) => l.searchKwAgents,
   );
 
   // 模型.
@@ -1324,7 +1312,6 @@ final _rows = <SettingSpot>[
   Spots.language,
   Spots.askAi,
   Spots.community,
-  Spots.agents,
   Spots.addProvider,
   Spots.permissionCurrent,
   Spots.permissionDefault,

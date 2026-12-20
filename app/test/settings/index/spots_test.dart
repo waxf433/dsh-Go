@@ -105,10 +105,18 @@ void main() {
     expect(SettingsIndex.trail(SettingsIndex.entry(SettingsPageId.phone), zh), ['设置', '手机操控']);
     expect(SettingsIndex.trail(Spots.phoneConfirm, en), ['Settings', 'Phone control', 'Confirmation']);
     // A page shows the pages down to itself; a row the page it is on.
-    expect(SettingsIndex.path(SettingsIndex.entry(SettingsPageId.phone), zh), ['设置', '能力', '手机操控']);
-    expect(SettingsIndex.path(Spots.phoneConfirm, zh), ['设置', '能力', '手机操控']);
+    expect(SettingsIndex.path(SettingsIndex.entry(SettingsPageId.phone), zh), ['设置', '手机', '手机操控']);
+    expect(SettingsIndex.path(Spots.phoneConfirm, zh), ['设置', '手机', '手机操控']);
     expect(SettingsIndex.path(SettingsIndex.entry(SettingsPageId.permission), zh), ['设置', 'AI', '权限']);
     expect(SettingsIndex.path(Spots.phoneFiles, en), ['Settings', 'AI', 'Permissions']);
-    expect(SettingsIndex.path(Spots.chatTextSize, zh), ['设置', zh.hubSettingsAppearance]);
+  });
+
+  test('hidden hub branches and rows do not surface, but their links still resolve', () {
+    for (final link in ['agent-channels', 'performance', 'account', 'chat-text-size']) {
+      final spot = SettingsIndex.pageForLink(link)?.entry ?? SettingsIndex.spotForLink(link)!;
+      expect(SettingsIndex.spots, isNot(contains(spot)), reason: link);
+      expect(SettingsIndex.on(SettingsPageId.hub), isNot(contains(spot)), reason: link);
+      expect(settingsPageForLink(link), isNotNull, reason: link);
+    }
   });
 }

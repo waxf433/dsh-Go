@@ -127,6 +127,7 @@
   "hubPluginComponentCount": "{count}개",
   "hubPluginComponentSeparator": ", ",
   "hubGroupAi": "AI",
+  "hubGroupAppearanceVoice": "모양 및 소리",
   "hubGroupCapabilities": "기능",
   "hubGroupGeneral": "일반",
   "hubGroupHosts": "호스트",

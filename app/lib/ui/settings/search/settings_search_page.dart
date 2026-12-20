@@ -93,10 +93,10 @@ class SettingsSearchPage extends ConsumerStatefulWidget {
 
   /// The few words offered before anything is typed.
   static List<String> suggestions(L10n l10n) => [
-    l10n.searchSuggestDark,
-    if (!isDesktop) l10n.searchSuggestBackground else l10n.hubSettingsInterface,
+    l10n.engineProvidersTitle,
+    if (!isDesktop) l10n.hubSettingsEngine,
     l10n.searchSuggestPermission,
-    l10n.searchSuggestTextSize,
+    l10n.botsPets,
   ];
 
   @override

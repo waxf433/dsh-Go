@@ -16342,6 +16342,9 @@ class L10nEn extends L10n {
   String get hubGroupAi => 'AI';
 
   @override
+  String get hubGroupAppearanceVoice => 'Appearance and Sound';
+
+  @override
   String get hubGroupCapabilities => 'Capabilities';
 
   @override
@@ -16594,8 +16597,7 @@ class L10nEn extends L10n {
   }
 
   @override
-  String get stargazerBadgeHint =>
-      'Clue: Star Shubu on GitHub and verify on the About page to forge this gilded medal';
+  String get stargazerBadgeHint => 'Clue: Star Shubu on GitHub and verify on the About page to forge this gilded medal';
 
   @override
   String get stargazerInviteEyebrow => 'STARGAZER · KEEPSAKE MEDAL';
@@ -31131,7 +31133,7 @@ class L10nEn extends L10n {
   String get stateProviderTokenCountInvalid => 'Enter a number, like 128K';
 
   @override
-  String get appSlogan => 'Anytime, anywhere. Just Go!';
+  String get appSlogan => 'A phone assistant based on DSH Go (Shubu)';
 
   @override
   String get statePasteEmpty => 'No text on the clipboard to paste';

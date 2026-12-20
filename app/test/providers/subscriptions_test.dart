@@ -133,7 +133,7 @@ List<String> _mockClipboard(WidgetTester tester) {
 
 void main() {
   group('rows', () {
-    testWidgets('signed in shows the account; signed out a 登录 capsule', (tester) async {
+    testWidgets('the Models page omits subscriptions even when the bridge is available', (tester) async {
       final bridge = FakeSubscriptionBackend(statuses: _signedInChatGpt);
       await _pump(
         tester,
@@ -150,17 +150,14 @@ void main() {
           subscriptions: bridge,
         ),
       );
-      expect(find.text('订阅'), findsOneWidget);
-      expect(find.text('已登录 · me@example.com'), findsOneWidget);
-      expect(find.widgetWithText(FilledButton, '登录'), findsOneWidget);
+      expect(find.text('官方与订阅'), findsNothing);
+      expect(find.textContaining('me@example.com'), findsNothing);
+      expect(find.widgetWithText(FilledButton, '登录'), findsNothing);
       final titles = [
         for (final row in tester.widgetList<ListPageRow>(find.byType(ListPageRow)))
           row.title ?? row.spot?.title(appL10n),
       ];
-      expect(titles, [appL10n.viewModelSelect, 'DeepSeek', 'ChatGPT', 'Claude', 'My Gateway', '添加渠道']);
-      // Plain letters, no brand marks: 「G」 and 「C」.
-      expect(find.text('G'), findsOneWidget);
-      expect(find.text('C'), findsOneWidget);
+      expect(titles, [appL10n.viewModelSelect, 'DeepSeek', 'My Gateway', '添加渠道']);
     });
 
     testWidgets('no bridge on the engine: no rows, no gap', (tester) async {
@@ -177,7 +174,7 @@ void main() {
     testWidgets('the 登录 capsule ends 16 in, centred on the row', (tester) async {
       await _pump(
         tester,
-        const ProvidersPage(),
+        const OfficialProvidersPage(),
         providerOverrides(FakeProviderBackend(), subscriptions: FakeSubscriptionBackend()),
       );
       final row = tester.getRect(find.widgetWithText(ListPageRow, 'Claude'));
@@ -197,7 +194,7 @@ void main() {
         steps: const [LoginStep(phase: LoginPhase.open, url: _url)],
       );
       final browser = FakeBrowser();
-      await _pump(tester, const ProvidersPage(), [
+      await _pump(tester, const OfficialProvidersPage(), [
         ...providerOverrides(FakeProviderBackend(profiles: const [_officialProfile]), subscriptions: bridge),
         operatingSystemProvider.overrideWithValue('android'),
         modelCatalogProvider.overrideWith((ref) async => _codexCatalog),
@@ -234,7 +231,7 @@ void main() {
           statuses: const [SubscriptionStatus(subscription: _official, signedIn: false, reconnectAvailable: true)],
           steps: const [LoginStep(phase: LoginPhase.failed)],
         );
-        await _pump(tester, const ProvidersPage(), [
+        await _pump(tester, const OfficialProvidersPage(), [
           ...providerOverrides(FakeProviderBackend(), subscriptions: bridge),
           operatingSystemProvider.overrideWithValue('android'),
           modelCatalogProvider.overrideWith((ref) async => _codexCatalog),
@@ -255,7 +252,7 @@ void main() {
 
     testWidgets('pending sign-out blocks login and can be retried after a refreshed failure', (tester) async {
       final bridge = _PendingSignOutBridge();
-      await _pump(tester, const ProvidersPage(), [
+      await _pump(tester, const OfficialProvidersPage(), [
         ...providerOverrides(FakeProviderBackend(), subscriptions: bridge),
         operatingSystemProvider.overrideWithValue('android'),
         modelCatalogProvider.overrideWith((ref) async => _officialCatalog),
@@ -302,7 +299,7 @@ void main() {
         addTearDown(client.close);
         final host = local ? HostRef.local : const HostRef.ssh('mock-host');
         final overrides = providerOverrides(FakeProviderBackend(isLocal: local), subscriptions: bridge);
-        await _pump(tester, const ProvidersPage(), [
+        await _pump(tester, const OfficialProvidersPage(), [
           for (final override in overrides)
             if (override.origin != activeConnectionProvider) override,
           activeHostProvider.overrideWith(() => FixedActiveHost(host)),
@@ -326,7 +323,7 @@ void main() {
         statuses: const [SubscriptionStatus(subscription: _official, signedIn: true, planEnabled: true)],
       );
       var profileReads = 0;
-      await _pump(tester, const ProvidersPage(), [
+      await _pump(tester, const OfficialProvidersPage(), [
         ...providerOverrides(FakeProviderBackend(), subscriptions: bridge),
         operatingSystemProvider.overrideWithValue('android'),
         modelCatalogProvider.overrideWith((ref) async => _officialCatalog),
@@ -335,7 +332,6 @@ void main() {
           return _officialProfile;
         }),
       ]);
-      expect(find.text('2 个渠道 · 2 个可用'), findsOneWidget);
       await tester.tap(find.text('OpenAI'));
       await settle(tester);
       expect(tester.widget<SubscriptionPage>(find.byType(SubscriptionPage)).subscription, _official);
@@ -349,12 +345,11 @@ void main() {
 
     testWidgets('a disabled plan stays signed in and unconfirmed revocation refreshes to signed out', (tester) async {
       final bridge = _UnconfirmedRevocationBridge();
-      await _pump(tester, const ProvidersPage(), [
+      await _pump(tester, const OfficialProvidersPage(), [
         ...providerOverrides(FakeProviderBackend(), subscriptions: bridge),
         operatingSystemProvider.overrideWithValue('android'),
         modelCatalogProvider.overrideWith((ref) async => _officialCatalog),
       ]);
-      expect(find.text('2 个渠道 · 1 个可用'), findsOneWidget);
       await tester.tap(find.text('OpenAI'));
       await settle(tester);
       expect(find.widgetWithText(ListPageRow, '已登录'), findsOneWidget);

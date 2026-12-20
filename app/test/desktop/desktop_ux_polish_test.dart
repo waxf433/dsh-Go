@@ -693,9 +693,7 @@ void main() {
       expect(picked, highlightedIds.single);
     });
 
-    testWidgets('Alt+Left and mouse side back button navigate back; Esc ignores active IME composition on subpage', (
-      tester,
-    ) async {
+    testWidgets('Alt+Left and mouse side back button navigate back from Settings', (tester) async {
       useDesktop(tester, const Size(1280, 800));
       mockClipboard(tester);
       await tester.pumpWidget(desktopApp(overrides: desktopOverrides()));
@@ -716,29 +714,6 @@ void main() {
       await tester.tapAt(const Offset(640, 400), buttons: kBackMouseButton, kind: PointerDeviceKind.mouse);
       await _settle(tester);
       expect(find.byType(SettingsScreen), findsNothing);
-
-      // Open Settings -> SettingsSearchPage: Esc while IME composing must NOT pop the page.
-      await _command(tester, LogicalKeyboardKey.comma);
-      await tester.tap(find.byKey(const ValueKey('settings-search')));
-      await _settle(tester);
-      final searchField = tester.widget<TextField>(find.byType(TextField).last);
-      searchField.controller!.value = const TextEditingValue(
-        text: 'shense',
-        selection: TextSelection.collapsed(offset: 6),
-        composing: TextRange(start: 0, end: 6),
-      );
-      await tester.pump();
-      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-      await _settle(tester, 10);
-      expect(find.byKey(const ValueKey('settings-search-field')), findsOneWidget);
-
-      // After composition ends, Esc pops SettingsSearchPage back to SettingsScreen.
-      searchField.controller!.value = const TextEditingValue(text: '深色', selection: TextSelection.collapsed(offset: 2));
-      await tester.pump();
-      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-      await _settle(tester);
-      expect(find.byKey(const ValueKey('settings-search-field')), findsNothing);
-      expect(find.byType(SettingsScreen), findsOneWidget);
     });
 
     testWidgets('DesktopTitleBar double-click toggles maximize and exposes tooltips', (tester) async {
