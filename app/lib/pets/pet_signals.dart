@@ -98,11 +98,18 @@ class UserPetsController extends AsyncNotifier<List<PetPack>> {
 
   /// Checks and unpacks [zip] (pet_library.dart). Returns the pet and whether
   /// it replaced one of the same id; throws [PetImportException].
-  Future<({PetPack pack, bool replaced})> import(File zip) async {
+  Future<({PetPack pack, bool replaced})> import(File zip) => _import((library) => library.install(zip));
+
+  Future<({PetPack pack, bool replaced})> importShimeji(ShimejiImportPreview preview) =>
+      _import((library) => library.installShimeji(preview));
+
+  Future<({PetPack pack, bool replaced})> _import(
+    Future<({String id, bool replaced})> Function(PetLibrary) install,
+  ) async {
     final carrying = ref.read(petCarryingProvider.notifier);
     carrying.set(true);
     try {
-      final (:id, :replaced) = await ref.read(petLibraryProvider).install(zip);
+      final (:id, :replaced) = await install(ref.read(petLibraryProvider));
       _changed(id);
       final pack = await ref.read(petPackProvider(id).future);
       await _relist((was) => [...was.where((p) => p.id != id), pack]);
@@ -228,23 +235,12 @@ void petHearAlert(Ref ref, ChatAlert alert, {bool bubble = false}) {
   final onScreen = ref.read(petOnScreenProvider);
   final text = alert.speechText?.trim();
   final showReply = current && onScreen && alert.kind == AlertKind.done && text != null && text.isNotEmpty;
-  final speak =
-      showReply &&
-      ref.read(petVoiceSoundProvider) &&
-      !ref.read(petVoiceOwnerProvider).active;
+  final speak = showReply && ref.read(petVoiceSoundProvider) && !ref.read(petVoiceOwnerProvider).active;
   ref
       .read(petEventBusProvider)
-      .alert(
-        alert,
-        ref.read(petClockProvider)(),
-        bubble: bubble || showReply,
-        asked: asked,
-        replyPreview: showReply,
-      );
+      .alert(alert, ref.read(petClockProvider)(), bubble: bubble || showReply, asked: asked, replyPreview: showReply);
   if (speak) {
-    unawaited(
-      ref.read(readAloudProvider.notifier).toggle(alert.key, text!, onError: (Object _) {}),
-    );
+    unawaited(ref.read(readAloudProvider.notifier).toggle(alert.key, text, onError: (Object _) {}));
   }
 }
 
@@ -275,10 +271,7 @@ final petLayerShownProvider = NotifierProvider<FlagController, bool>(() => FlagC
 /// the chat is the current route. Alerts for other conversations then go to
 /// its bubble instead of the glass banner.
 final petOnScreenProvider = Provider<bool>(
-  (ref) =>
-      ref.watch(petLayerShownProvider) &&
-      ref.watch(chatOnScreenProvider) &&
-      ref.watch(appForegroundProvider),
+  (ref) => ref.watch(petLayerShownProvider) && ref.watch(chatOnScreenProvider) && ref.watch(appForegroundProvider),
 );
 
 /// How far the pet reaches above its perch (logical px), for the chat list's
@@ -561,8 +554,7 @@ final petFocusProvider = NotifierProvider<PetFocusController, PetFocus?>(PetFocu
 /// Tools whose exact call preview supports inline Allow/Deny actions (`approvalPreview`).
 const _inlineApprovableTools = {'bash', 'pwsh', 'write', 'edit', 'str_replace_editor', 'web_fetch'};
 
-bool _isPlanReview(UserQuestionRequest request) =>
-    request.questions.any((q) => q.intent?['kind'] == 'plan-review');
+bool _isPlanReview(UserQuestionRequest request) => request.questions.any((q) => q.intent?['kind'] == 'plan-review');
 
 /// Pending approvals and questions on one host, with real host `eventId`s and
 /// subagent-to-root lineage resolution.
@@ -770,7 +762,8 @@ PetFocus petFocusOf(HostRef host, String sessionId, ChatState s, RunActivity? ac
     compacting: compacting,
     waitingKey: approval?.eventId ?? question?.eventId,
     waitingQuestion: question != null && !isPlan,
-    waitingApprovable: approval != null && approval.callId != null && _inlineApprovableTools.contains(approval.toolName),
+    waitingApprovable:
+        approval != null && approval.callId != null && _inlineApprovableTools.contains(approval.toolName),
   );
 }
 

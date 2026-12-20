@@ -29,11 +29,13 @@ import 'codex_pet_converter.dart';
 import 'overlay_channel.dart' show petOverlayChannelProvider;
 import 'pet_pack.dart';
 import 'pet_pack_validator.dart';
+import 'shimeji_pet_converter.dart';
 import '../workshop/workshop_models.dart';
 import '../workshop/workshop_receipt.dart';
 import '../workshop/workshop_export.dart';
 
-export 'pet_pack_validator.dart' show petSheetDecodedCap, petSheetSideCap, overlayPackProblem, pngSize, pngIntact;
+export 'pet_pack_validator.dart'
+    show petArchiveByteCap, petSheetDecodedCap, petSheetSideCap, overlayPackProblem, pngSize, pngIntact;
 
 part 'pet_library_export.dart';
 
@@ -77,6 +79,18 @@ class PetImportException implements Exception {
   String toString() => 'PetImportException(${problem.name}${detail == null ? '' : ': $detail'})';
 }
 
+/// Holds the actual validated conversion so confirmation installs precisely
+/// what was previewed, without reading the picked archive again.
+class ShimejiImportPreview {
+  const ShimejiImportPreview._(this._conversion);
+
+  final ShimejiPetConversion _conversion;
+
+  PetPack get pack => _conversion.validated.pack;
+  int get mappedActionCount => _conversion.mappedActionCount;
+  List<String> get unmappedActionNames => _conversion.unmappedActionNames;
+}
+
 /// A folder name as kept here: lower-case letters and digits in dash-joined runs.
 final _plainId = RegExp(r'^[a-z0-9]+(?:-[a-z0-9]+)*$');
 
@@ -100,7 +114,8 @@ class PetLibrary {
   /// Injects one listing read boundary; installs and receipt-fenced removals
   /// still use their real files and the ordinary transaction path.
   @visibleForTesting
-  PetLibrary.withWorkshopReceiptReader(this._root, {
+  PetLibrary.withWorkshopReceiptReader(
+    this._root, {
     required Future<WorkshopReceipt?> Function(Directory) readReceipt,
     this.onRestored,
   }) : _readWorkshopReceipt = readReceipt;
@@ -155,11 +170,31 @@ class PetLibrary {
 
   /// Checks and unpacks [zip]; a pet with the same id is replaced. Returns
   /// its id and whether it replaced one.
-  Future<({String id, bool replaced})> install(File zip, {WorkshopReceipt? workshop, bool replaceExisting = false}) => _exclusive(() async {
+  Future<({String id, bool replaced})> install(File zip, {WorkshopReceipt? workshop, bool replaceExisting = false}) =>
+      _installArchive(zip.path, workshop: workshop, replaceExisting: replaceExisting);
+
+  Future<ShimejiImportPreview?> inspectShimeji(File file) => _inspectShimeji(file.path);
+
+  Future<({String id, bool replaced})> installShimeji(ShimejiImportPreview preview) =>
+      _installArchive(null, prepared: preview._conversion.validated);
+
+  Future<({String id, bool replaced})> _installArchive(
+    String? path, {
+    WorkshopReceipt? workshop,
+    bool replaceExisting = false,
+    ValidatedPetPack? prepared,
+  }) => _exclusive(() async {
     final root = await _root();
     await _tidy(root);
-    final (:id, :backup) = await compute(_install, (zip.path, root.path, DateTime.now().microsecondsSinceEpoch,
-      workshop == null ? null : jsonEncode(workshop.toJson()), replaceExisting));
+    final args = (
+      path,
+      root.path,
+      DateTime.now().microsecondsSinceEpoch,
+      workshop == null ? null : jsonEncode(workshop.toJson()),
+      replaceExisting,
+      prepared,
+    );
+    final (:id, :backup) = prepared == null ? await compute(_install, args) : await _install(args);
     // The new one is in: the old one's folder goes when it can (else on a
     // later tidy), which is no reason to call the install failed.
     if (backup != null) await _discard(Directory(backup));
@@ -171,7 +206,9 @@ class PetLibrary {
     final root = await _root();
     await _tidy(root);
     final receipt = await WorkshopReceipt.read(Directory('${root.path}/$id'));
-    if (receipt != null && (receipt.kind != 'pet' || userPetIdFor(receipt.id) != id)) workshopInvalid('workshop_install_record');
+    if (receipt != null && (receipt.kind != 'pet' || userPetIdFor(receipt.id) != id)) {
+      workshopInvalid('workshop_install_record');
+    }
     return receipt;
   });
 
@@ -214,18 +251,32 @@ class PetLibrary {
   /// A normalized schema-1 archive containing only the manifest and its
   /// referenced PNGs. Unknown metadata and local workshop receipts stay out.
   /// Public attribution overrides are explicit, for a new workshop submission.
-  Future<File> exportZip(String id, File destination, {String? publicId, String? author, String? license, String? source}) => _exclusive(() async {
+  Future<File> exportZip(
+    String id,
+    File destination, {
+    String? publicId,
+    String? author,
+    String? license,
+    String? source,
+  }) => _exclusive(() async {
     if (!isUserPet(id) || !_plainId.hasMatch(id)) throw const PetImportException(PetImportProblem.noPack);
     final root = await _root();
     await _tidy(root);
     final target = await workshopExportTarget(destination);
     final output = target.path;
-    final home = await root.exists() ? await root.resolveSymbolicLinks() : root.absolute.uri.normalizePath().toFilePath();
+    final home = await root.exists()
+        ? await root.resolveSymbolicLinks()
+        : root.absolute.uri.normalizePath().toFilePath();
     final prefix = home.endsWith(Platform.pathSeparator) ? home : '$home${Platform.pathSeparator}';
     if (output == home || output.startsWith(prefix)) throw const PetImportException(PetImportProblem.storage);
-    await workshopCommitExport(target, (staging) => compute(_exportPet, ('${root.path}/$id', staging.path, <String, String>{
-      'id': ?publicId, 'author': ?author, 'license': ?license, 'source': ?source,
-    })));
+    await workshopCommitExport(
+      target,
+      (staging) => compute(_exportPet, (
+        '${root.path}/$id',
+        staging.path,
+        <String, String>{'id': ?publicId, 'author': ?author, 'license': ?license, 'source': ?source},
+      )),
+    );
     return destination;
   });
 
@@ -367,6 +418,9 @@ PetImportException _importProblem(PetValidationException error) {
     'sheet-size',
     'sheet-count',
     'sheet-total-size',
+    'shimeji-xml-limit',
+    'shimeji-action-limit',
+    'shimeji-frame-limit',
   }.contains(code)) {
     return PetImportException(PetImportProblem.tooLarge, detail);
   }
@@ -378,12 +432,14 @@ PetImportException _importProblem(PetValidationException error) {
       code.startsWith('png-') ||
       code == 'codex-sheet-name' ||
       code == 'codex-atlas-size' ||
+      code == 'shimeji-frame-reference' ||
       code.startsWith('codex-webp-')) {
     return PetImportException(PetImportProblem.badSheet, detail);
   }
   if (code.startsWith('json-') ||
       code.startsWith('pack-') ||
       code.startsWith('codex-') ||
+      code.startsWith('shimeji-') ||
       code.startsWith('metadata-') ||
       code.startsWith('market-') ||
       code == 'archive-pack-count') {
@@ -392,24 +448,40 @@ PetImportException _importProblem(PetValidationException error) {
   return PetImportException(PetImportProblem.notAZip, detail);
 }
 
-Future<({String id, String? backup})> _install((String, String, int, String?, bool) args) async {
-  final (zipPath, rootPath, stamp, receiptJson, replaceExisting) = args;
+Future<ShimejiImportPreview?> _inspectShimeji(String path) async {
+  try {
+    final archive = PetArchive.read(await _readArchive(File(path)));
+    if (archive.manifestPaths('pack.json').isNotEmpty ||
+        archive.manifestPaths('pet.json').isNotEmpty ||
+        !ShimejiPetConverter.hasManifest(archive)) {
+      return null;
+    }
+    return ShimejiImportPreview._(ShimejiPetConverter.convert(archive));
+  } on PetValidationException catch (error) {
+    throw _importProblem(error);
+  }
+}
+
+Future<ValidatedPetPack> _convertArchive(String path, {required bool local}) async {
+  final archive = PetArchive.read(await _readArchive(File(path)));
+  // A bad native or Codex manifest must not fall back to a hidden format.
+  if (archive.manifestPaths('pack.json').isNotEmpty) return PetPackValidator.validatePetArchive(archive);
+  if (archive.manifestPaths('pet.json').isNotEmpty) return CodexPetConverter.convert(archive).validated;
+  if (local && ShimejiPetConverter.hasManifest(archive)) return ShimejiPetConverter.convert(archive).validated;
+  throw const PetImportException(PetImportProblem.noPack);
+}
+
+Future<({String id, String? backup})> _install((String?, String, int, String?, bool, ValidatedPetPack?) args) async {
+  final (zipPath, rootPath, stamp, receiptJson, replaceExisting, prepared) = args;
   final staging = Directory('$rootPath/.staging-$stamp');
   try {
-    final archive = PetArchive.read(await _readArchive(File(zipPath)));
-    final ValidatedPetPack validated;
-    if (archive.manifestPaths('pack.json').isNotEmpty) {
-      // A schema-1 manifest is authoritative; a bad pack never falls back to
-      // a second format hidden in the same archive.
-      validated = PetPackValidator.validatePetArchive(archive);
-    } else {
-      if (archive.manifestPaths('pet.json').isEmpty) throw const PetImportException(PetImportProblem.noPack);
-      validated = CodexPetConverter.convert(archive).validated;
-    }
+    final validated = prepared ?? await _convertArchive(zipPath!, local: receiptJson == null);
     final json = validated.json, pack = validated.pack, bytes = validated.sheets;
     if (receiptJson != null) {
       final receipt = WorkshopReceipt.fromJson(jsonDecode(receiptJson));
-      if (receipt.kind != 'pet' || receipt.id != pack.id) throw const PetImportException(PetImportProblem.badPack, 'workshop_identity');
+      if (receipt.kind != 'pet' || receipt.id != pack.id) {
+        throw const PetImportException(PetImportProblem.badPack, 'workshop_identity');
+      }
     }
 
     // Written aside, then swapped in, so a pet is never half there.
@@ -424,7 +496,13 @@ Future<({String id, String? backup})> _install((String, String, int, String?, bo
     await File('${staging.path}/pack.json').writeAsString(jsonEncode(kept), flush: true);
     if (receiptJson != null) await File('${staging.path}/$workshopReceiptName').writeAsString(receiptJson, flush: true);
     final live = Directory('$rootPath/$id');
-    if (receiptJson != null) await workshopCheckReplacement(live, WorkshopReceipt.fromJson(jsonDecode(receiptJson)), replaceExisting: replaceExisting);
+    if (receiptJson != null) {
+      await workshopCheckReplacement(
+        live,
+        WorkshopReceipt.fromJson(jsonDecode(receiptJson)),
+        replaceExisting: replaceExisting,
+      );
+    }
     final old = Directory('$rootPath/.old-$stamp-$id');
     final replaced = await live.exists();
     if (replaced) await live.rename(old.path);

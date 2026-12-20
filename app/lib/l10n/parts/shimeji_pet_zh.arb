@@ -1,0 +1,12 @@
+{
+  "litePetShimejiHint": "导入你自己的像素宠物：舒布宠物 ZIP、Codex 宠物 ZIP、Shimeji ZIP 或 .mascot。长按已导入的宠物可以删除。",
+  "litePetShimejiNoPack": "压缩包内没有可识别的舒布、Codex 或 Shimeji 宠物",
+  "litePetShimejiUnknownAuthor": "未标注",
+  "litePetShimejiAuthor": "作者：{author}",
+  "@litePetShimejiAuthor": {"placeholders": {"author": {"type": "String"}}},
+  "litePetShimejiLicense": "许可：{license}",
+  "@litePetShimejiLicense": {"placeholders": {"license": {"type": "String"}}},
+  "litePetShimejiMapped": "已匹配动作：{count}",
+  "@litePetShimejiMapped": {"placeholders": {"count": {"type": "int"}}},
+  "litePetShimejiUnmapped": "未匹配的动作仅作待机备选："
+}

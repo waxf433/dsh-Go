@@ -29358,6 +29358,34 @@ class L10nEn extends L10n {
   String get autoResumeUntitled => 'Untitled session';
 
   @override
+  String get litePetShimejiHint =>
+      'Import a DSH, Codex, or Shimeji pet ZIP, or a .mascot archive. Touch and hold an imported pet to delete it.';
+
+  @override
+  String get litePetShimejiNoPack => 'No recognized DSH, Codex, or Shimeji pet was found in this archive';
+
+  @override
+  String get litePetShimejiUnknownAuthor => 'Not specified';
+
+  @override
+  String litePetShimejiAuthor(String author) {
+    return 'Author: $author';
+  }
+
+  @override
+  String litePetShimejiLicense(String license) {
+    return 'License: $license';
+  }
+
+  @override
+  String litePetShimejiMapped(int count) {
+    return 'Mapped actions: $count';
+  }
+
+  @override
+  String get litePetShimejiUnmapped => 'Unmapped actions are used only as idle alternatives:';
+
+  @override
   String get slimTitle => 'Simple mode';
 
   @override

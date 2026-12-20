@@ -1,0 +1,9 @@
+{
+  "litePetShimejiHint": "DSH・Codex・Shimeji のペット ZIP、または .mascot を読み込めます。読み込んだペットは長押しで削除できます。",
+  "litePetShimejiNoPack": "このアーカイブ内に DSH・Codex・Shimeji のペットが見つかりません",
+  "litePetShimejiUnknownAuthor": "記載なし",
+  "litePetShimejiAuthor": "作者：{author}",
+  "litePetShimejiLicense": "ライセンス：{license}",
+  "litePetShimejiMapped": "対応するアクション：{count}",
+  "litePetShimejiUnmapped": "対応しないアクションは待機時のバリエーションとしてのみ使われます："
+}

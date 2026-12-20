@@ -47,13 +47,25 @@ final petPackPickerProvider = Provider<Future<File?> Function()>(
     );
     final sink = temp.openWrite();
     try {
-      await sink.addStream(picked.readAsByteStream());
-    } finally {
+      await sink.addStream(_boundedArchive(picked.readAsByteStream()));
       await sink.close();
+    } on Object {
+      await sink.close().then((_) {}, onError: (_) {});
+      await temp.delete().then((_) {}, onError: (_) {});
+      rethrow;
     }
     return temp;
   },
 );
+
+Stream<List<int>> _boundedArchive(Stream<List<int>> source) async* {
+  var size = 0;
+  await for (final chunk in source) {
+    size += chunk.length;
+    if (size > petArchiveByteCap) throw const PetImportException(PetImportProblem.tooLarge);
+    yield chunk;
+  }
+}
 
 /// What went wrong with a pack, in words.
 String petImportProblemText(L10n l10n, PetImportException error) => switch (error.problem) {
@@ -119,7 +131,11 @@ class _PetPickerState extends ConsumerState<PetPicker> {
     try {
       zip = await ref.read(petPackPickerProvider)();
       if (zip == null || !mounted) return;
-      final (:pack, :replaced) = await ref.read(userPetsProvider.notifier).import(zip);
+      final preview = await ref.read(petLibraryProvider).inspectShimeji(zip);
+      if (!mounted) return;
+      if (preview != null && (await _confirmShimeji(preview) != true || !mounted)) return;
+      final pets = ref.read(userPetsProvider.notifier);
+      final (:pack, :replaced) = await (preview == null ? pets.import(zip) : pets.importShimeji(preview));
       if (!mounted) return;
       _pick(pack.id);
       messenger?.showSnackBar(
@@ -137,6 +153,41 @@ class _PetPickerState extends ConsumerState<PetPicker> {
       if (mounted) setState(() => _importing = false);
     }
   }
+
+  Future<bool?> _confirmShimeji(ShimejiImportPreview preview) => showAppDialog<bool>(
+    context: context,
+    builder: (dialog) {
+      final l10n = dialog.l10n;
+      final pack = preview.pack;
+      final author = pack.author?.trim();
+      final license = pack.license?.trim();
+      return AlertDialog(
+        title: Text(pack.name),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l10n.litePetShimejiAuthor(author == null || author.isEmpty ? l10n.litePetShimejiUnknownAuthor : author),
+              ),
+              if (license != null && license.isNotEmpty) Text(l10n.litePetShimejiLicense(license)),
+              Text(l10n.litePetShimejiMapped(preview.mappedActionCount)),
+              if (preview.unmappedActionNames.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(l10n.litePetShimejiUnmapped),
+                Text(preview.unmappedActionNames.join(' · ')),
+              ],
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(l10n.commonCancel)),
+          FilledButton(onPressed: () => Navigator.pop(dialog, true), child: Text(l10n.botsPetImport)),
+        ],
+      );
+    },
+  );
 
   Future<void> _showCodexWarnings(PetPack pack, List<String> warnings) => showAppDialog<void>(
     context: context,

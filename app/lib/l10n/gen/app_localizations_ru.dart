@@ -30612,6 +30612,34 @@ class L10nRu extends L10n {
   String get autoResumeUntitled => 'Безымянная сессия';
 
   @override
+  String get litePetShimejiHint =>
+      'Импортируйте ZIP с питомцем DSH, Codex или Shimeji либо архив .mascot. Удерживайте импортированного питомца, чтобы удалить его.';
+
+  @override
+  String get litePetShimejiNoPack => 'В архиве не найден питомец DSH, Codex или Shimeji';
+
+  @override
+  String get litePetShimejiUnknownAuthor => 'Не указан';
+
+  @override
+  String litePetShimejiAuthor(String author) {
+    return 'Автор: $author';
+  }
+
+  @override
+  String litePetShimejiLicense(String license) {
+    return 'Лицензия: $license';
+  }
+
+  @override
+  String litePetShimejiMapped(int count) {
+    return 'Сопоставлено действий: $count';
+  }
+
+  @override
+  String get litePetShimejiUnmapped => 'Несопоставленные действия проигрываются только в режиме ожидания:';
+
+  @override
   String get slimTitle => 'Упрощённый режим';
 
   @override

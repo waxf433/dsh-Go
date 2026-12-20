@@ -25,6 +25,13 @@ bool pngIntact(Uint8List bytes) {
 }
 
 (int, int) _validatePng(Uint8List bytes, String path) {
+  final decoded = decodePetPng(bytes, path: path);
+  return (decoded.width, decoded.height);
+}
+
+/// Verify and decode an untrusted static PNG without passing unchecked IDAT
+/// or ancillary chunks to the image decoder.
+image.Image decodePetPng(Uint8List bytes, {required String path}) {
   _require(bytes.length <= petSheetByteCap, 'sheet-size', path);
   final size = pngSize(bytes);
   _require(size != null && bytes.length >= 33, 'png-header', path);
@@ -164,12 +171,12 @@ bool pngIntact(Uint8List bytes) {
       'png-decode',
       path,
     );
+    return decoded!;
   } on PetValidationException {
     rethrow;
   } on Object {
     throw PetValidationException('png-decode', path);
   }
-  return (w, h);
 }
 
 Uint8List _pngZlib(Uint8List compressed, int cap, String kind, String path, {bool reserveFull = false}) {

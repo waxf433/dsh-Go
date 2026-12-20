@@ -1,0 +1,9 @@
+{
+  "litePetShimejiHint": "Импортируйте ZIP с питомцем DSH, Codex или Shimeji либо архив .mascot. Удерживайте импортированного питомца, чтобы удалить его.",
+  "litePetShimejiNoPack": "В архиве не найден питомец DSH, Codex или Shimeji",
+  "litePetShimejiUnknownAuthor": "Не указан",
+  "litePetShimejiAuthor": "Автор: {author}",
+  "litePetShimejiLicense": "Лицензия: {license}",
+  "litePetShimejiMapped": "Сопоставлено действий: {count}",
+  "litePetShimejiUnmapped": "Несопоставленные действия проигрываются только в режиме ожидания:"
+}

@@ -81,7 +81,7 @@ class PetCustomizePage extends ConsumerWidget {
     final made = !isUserPet(id)
         ? l10n.botsPetSource
         : [?pack?.author, ?pack?.license].where((s) => s.trim().isNotEmpty).join(' · ');
-    return [if (made.isNotEmpty) made, l10n.botsPetImportHint].join('\n');
+    return [if (made.isNotEmpty) made, l10n.litePetShimejiHint].join('\n');
   }
 
   static String _clock(DateTime t) => '${t.hour}:${t.minute.toString().padLeft(2, '0')}';

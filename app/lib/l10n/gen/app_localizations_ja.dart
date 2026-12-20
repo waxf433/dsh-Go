@@ -28036,6 +28036,33 @@ class L10nJa extends L10n {
   String get autoResumeUntitled => '無題のセッション';
 
   @override
+  String get litePetShimejiHint => 'DSH・Codex・Shimeji のペット ZIP、または .mascot を読み込めます。読み込んだペットは長押しで削除できます。';
+
+  @override
+  String get litePetShimejiNoPack => 'このアーカイブ内に DSH・Codex・Shimeji のペットが見つかりません';
+
+  @override
+  String get litePetShimejiUnknownAuthor => '記載なし';
+
+  @override
+  String litePetShimejiAuthor(String author) {
+    return '作者：$author';
+  }
+
+  @override
+  String litePetShimejiLicense(String license) {
+    return 'ライセンス：$license';
+  }
+
+  @override
+  String litePetShimejiMapped(int count) {
+    return '対応するアクション：$count';
+  }
+
+  @override
+  String get litePetShimejiUnmapped => '対応しないアクションは待機時のバリエーションとしてのみ使われます：';
+
+  @override
   String get slimTitle => 'シンプルモード';
 
   @override

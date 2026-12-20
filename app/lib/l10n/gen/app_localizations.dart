@@ -51089,6 +51089,48 @@ abstract class L10n {
   /// **'未命名会话'**
   String get autoResumeUntitled;
 
+  /// No description provided for @litePetShimejiHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'导入你自己的像素宠物：舒布宠物 ZIP、Codex 宠物 ZIP、Shimeji ZIP 或 .mascot。长按已导入的宠物可以删除。'**
+  String get litePetShimejiHint;
+
+  /// No description provided for @litePetShimejiNoPack.
+  ///
+  /// In zh, this message translates to:
+  /// **'压缩包内没有可识别的舒布、Codex 或 Shimeji 宠物'**
+  String get litePetShimejiNoPack;
+
+  /// No description provided for @litePetShimejiUnknownAuthor.
+  ///
+  /// In zh, this message translates to:
+  /// **'未标注'**
+  String get litePetShimejiUnknownAuthor;
+
+  /// No description provided for @litePetShimejiAuthor.
+  ///
+  /// In zh, this message translates to:
+  /// **'作者：{author}'**
+  String litePetShimejiAuthor(String author);
+
+  /// No description provided for @litePetShimejiLicense.
+  ///
+  /// In zh, this message translates to:
+  /// **'许可：{license}'**
+  String litePetShimejiLicense(String license);
+
+  /// No description provided for @litePetShimejiMapped.
+  ///
+  /// In zh, this message translates to:
+  /// **'已匹配动作：{count}'**
+  String litePetShimejiMapped(int count);
+
+  /// No description provided for @litePetShimejiUnmapped.
+  ///
+  /// In zh, this message translates to:
+  /// **'未匹配的动作仅作待机备选：'**
+  String get litePetShimejiUnmapped;
+
   /// No description provided for @slimTitle.
   ///
   /// In zh, this message translates to:

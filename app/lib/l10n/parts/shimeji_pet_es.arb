@@ -1,0 +1,9 @@
+{
+  "litePetShimejiHint": "Importa un ZIP de DSH, Codex o Shimeji, o un archivo .mascot. Mantén pulsada una mascota importada para eliminarla.",
+  "litePetShimejiNoPack": "No se encontró ninguna mascota de DSH, Codex o Shimeji en este archivo",
+  "litePetShimejiUnknownAuthor": "Sin indicar",
+  "litePetShimejiAuthor": "Autoría: {author}",
+  "litePetShimejiLicense": "Licencia: {license}",
+  "litePetShimejiMapped": "Acciones asignadas: {count}",
+  "litePetShimejiUnmapped": "Las acciones sin asignar solo se usan como alternativas en reposo:"
+}

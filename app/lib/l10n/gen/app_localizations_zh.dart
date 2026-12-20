@@ -27941,6 +27941,33 @@ class L10nZh extends L10n {
   String get autoResumeUntitled => '未命名会话';
 
   @override
+  String get litePetShimejiHint => '导入你自己的像素宠物：舒布宠物 ZIP、Codex 宠物 ZIP、Shimeji ZIP 或 .mascot。长按已导入的宠物可以删除。';
+
+  @override
+  String get litePetShimejiNoPack => '压缩包内没有可识别的舒布、Codex 或 Shimeji 宠物';
+
+  @override
+  String get litePetShimejiUnknownAuthor => '未标注';
+
+  @override
+  String litePetShimejiAuthor(String author) {
+    return '作者：$author';
+  }
+
+  @override
+  String litePetShimejiLicense(String license) {
+    return '许可：$license';
+  }
+
+  @override
+  String litePetShimejiMapped(int count) {
+    return '已匹配动作：$count';
+  }
+
+  @override
+  String get litePetShimejiUnmapped => '未匹配的动作仅作待机备选：';
+
+  @override
   String get slimTitle => '精简模式';
 
   @override

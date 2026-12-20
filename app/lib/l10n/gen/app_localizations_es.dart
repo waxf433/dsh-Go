@@ -29735,6 +29735,34 @@ class L10nEs extends L10n {
   String get autoResumeUntitled => 'Sesión sin título';
 
   @override
+  String get litePetShimejiHint =>
+      'Importa un ZIP de DSH, Codex o Shimeji, o un archivo .mascot. Mantén pulsada una mascota importada para eliminarla.';
+
+  @override
+  String get litePetShimejiNoPack => 'No se encontró ninguna mascota de DSH, Codex o Shimeji en este archivo';
+
+  @override
+  String get litePetShimejiUnknownAuthor => 'Sin indicar';
+
+  @override
+  String litePetShimejiAuthor(String author) {
+    return 'Autoría: $author';
+  }
+
+  @override
+  String litePetShimejiLicense(String license) {
+    return 'Licencia: $license';
+  }
+
+  @override
+  String litePetShimejiMapped(int count) {
+    return 'Acciones asignadas: $count';
+  }
+
+  @override
+  String get litePetShimejiUnmapped => 'Las acciones sin asignar solo se usan como alternativas en reposo:';
+
+  @override
   String get slimTitle => 'Modo simple';
 
   @override
