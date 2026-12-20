@@ -16744,6 +16744,108 @@ class L10nZh extends L10n {
   String get searchKwLinux => 'Linux,终端,命令行,虚拟机,gh,GitHub CLI,python,pip,代理';
 
   @override
+  String get litePetAppearance => '宠物外观';
+
+  @override
+  String get litePetOverlay => '悬浮窗';
+
+  @override
+  String get litePetVoice => '唤醒与语音';
+
+  @override
+  String get litePetPersonaMemory => '人格与记忆';
+
+  @override
+  String get litePetPersona => '宠物人格';
+
+  @override
+  String get litePetName => '名字';
+
+  @override
+  String get litePetPersonality => '性格';
+
+  @override
+  String get litePetSpeechStyle => '说话风格';
+
+  @override
+  String get litePetUserAddress => '怎么称呼你';
+
+  @override
+  String get litePetBoundaries => '边界';
+
+  @override
+  String get litePetHistory => '宠物对话历史';
+
+  @override
+  String get litePetYou => '你';
+
+  @override
+  String get litePetInteractions => '互动记录';
+
+  @override
+  String litePetInteractionLabel(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'tap': '轻戳',
+      'pet': '抚摸',
+      'wake': '语音唤醒',
+      'chat': '对话',
+      'other': '互动',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get litePetMood => '当前情绪';
+
+  @override
+  String litePetMoodLabel(String mood) {
+    String _temp0 = intl.Intl.selectLogic(mood, {'calm': '平静', 'happy': '开心', 'sleepy': '困倦', 'other': '平常'});
+    return '$_temp0';
+  }
+
+  @override
+  String get litePetFacts => '长期记忆';
+
+  @override
+  String get litePetAddFact => '添加记忆';
+
+  @override
+  String get litePetMemoryEmpty => '还没有保存记录';
+
+  @override
+  String get litePetMemoryFailure => '宠物记忆操作失败。';
+
+  @override
+  String get litePetExport => '导出宠物备份';
+
+  @override
+  String get litePetExportDone => '已保存宠物备份。';
+
+  @override
+  String get litePetExportDetail => '备份包含人格、宠物对话、记忆和互动记录，文件未加密，请保存在私密位置。';
+
+  @override
+  String get litePetRestore => '恢复宠物备份';
+
+  @override
+  String get litePetRestoreDone => '已恢复宠物备份。';
+
+  @override
+  String get litePetRestoreDetail => '恢复将替换当前宠物的人格和记忆，不会影响普通对话和其他 App 数据。';
+
+  @override
+  String get litePetBackupEntry => '宠物记忆备份';
+
+  @override
+  String get litePetBackupEntryDetail => '单独导出或恢复宠物记忆，不与 App 设置和普通对话混在一起。';
+
+  @override
+  String get litePetClear => '清除宠物记忆';
+
+  @override
+  String get litePetClearDetail => '是否清除宠物对话、长期记忆和互动记录，并重置情绪？人格和普通对话将保留。';
+
+  @override
   String get liveThinking => '正在思考';
 
   @override

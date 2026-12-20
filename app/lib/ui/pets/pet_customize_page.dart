@@ -13,7 +13,6 @@ import '../../pets/pet_prefs.dart';
 import '../../pets/pet_signals.dart';
 import '../../pets/pet_state.dart';
 import '../common/expand_reveal.dart';
-import '../settings/index/spots.dart';
 import '../settings/settings_widgets.dart';
 import '../shell/page_frame.dart';
 import 'pet_custom_size.dart';
@@ -35,7 +34,7 @@ class PetCustomizePage extends ConsumerWidget {
     final hidden = prefs.hiddenAt(now) ? prefs.hiddenUntil : null;
     final notifier = ref.read(petPrefsProvider.notifier);
     return AppPage.list(
-      title: '宠物自定义',
+      title: l10n.litePetAppearance,
       children: [
         SettingsSection(
           footer: Text(_source(l10n, prefs.packId, ref.watch(petPackProvider(prefs.packId)).value)),

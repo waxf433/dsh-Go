@@ -16820,6 +16820,108 @@ class L10nKo extends L10n {
   String get searchKwLinux => 'Linux,터미널,명령줄,CLI,가상 머신,gh,GitHub CLI,python,pip,프록시';
 
   @override
+  String get litePetAppearance => '펫 외형';
+
+  @override
+  String get litePetOverlay => '플로팅 펫';
+
+  @override
+  String get litePetVoice => '호출어 및 음성';
+
+  @override
+  String get litePetPersonaMemory => '성격 및 기억';
+
+  @override
+  String get litePetPersona => '펫 성격 설정';
+
+  @override
+  String get litePetName => '이름';
+
+  @override
+  String get litePetPersonality => '성격';
+
+  @override
+  String get litePetSpeechStyle => '말투';
+
+  @override
+  String get litePetUserAddress => '펫이 나를 부르는 호칭';
+
+  @override
+  String get litePetBoundaries => '지켜야 할 선';
+
+  @override
+  String get litePetHistory => '펫 대화 기록';
+
+  @override
+  String get litePetYou => '나';
+
+  @override
+  String get litePetInteractions => '상호작용 기록';
+
+  @override
+  String litePetInteractionLabel(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'tap': '톡 건드리기',
+      'pet': '쓰다듬기',
+      'wake': '음성 호출',
+      'chat': '대화',
+      'other': '상호작용',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get litePetMood => '현재 기분';
+
+  @override
+  String litePetMoodLabel(String mood) {
+    String _temp0 = intl.Intl.selectLogic(mood, {'calm': '차분함', 'happy': '기쁨', 'sleepy': '졸림', 'other': '평소'});
+    return '$_temp0';
+  }
+
+  @override
+  String get litePetFacts => '장기 기억';
+
+  @override
+  String get litePetAddFact => '기억 추가';
+
+  @override
+  String get litePetMemoryEmpty => '아직 저장된 기록이 없습니다';
+
+  @override
+  String get litePetMemoryFailure => '펫 기억 작업을 완료하지 못했습니다.';
+
+  @override
+  String get litePetExport => '펫 백업 내보내기';
+
+  @override
+  String get litePetExportDone => '펫 백업을 저장했습니다.';
+
+  @override
+  String get litePetExportDetail => '백업에는 펫의 성격, 대화, 기억, 상호작용 기록이 포함됩니다. 암호화되지 않으므로 비공개 위치에 보관하세요.';
+
+  @override
+  String get litePetRestore => '펫 백업 복원';
+
+  @override
+  String get litePetRestoreDone => '펫 백업을 복원했습니다.';
+
+  @override
+  String get litePetRestoreDetail => '현재 펫의 성격과 기억을 교체합니다. 일반 대화와 다른 앱 데이터는 변경되지 않습니다.';
+
+  @override
+  String get litePetBackupEntry => '펫 기억 백업';
+
+  @override
+  String get litePetBackupEntryDetail => '앱 설정 및 일반 대화와 별도로 펫의 기억을 내보내거나 복원합니다.';
+
+  @override
+  String get litePetClear => '펫 기억 지우기';
+
+  @override
+  String get litePetClearDetail => '펫의 대화, 장기 기억, 상호작용 기록을 삭제하고 기분을 초기화할까요? 성격과 일반 대화는 유지됩니다.';
+
+  @override
   String get liveThinking => '생각하는 중';
 
   @override

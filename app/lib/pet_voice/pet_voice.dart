@@ -11,20 +11,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../companion/companion_voice.dart' show speechSpeakerProvider;
 import '../companion/companion_voice_source.dart' show CompanionVoiceSource;
-import '../l10n/l10n.dart';
-import '../speech/call/chat_call.dart';
+import '../pets/lite_pet_memory.dart';
 import '../speech/call/voice_call.dart';
 import '../speech/deepseek_speech.dart' show deepSeekSpeechGapProvider, deepSeekSpeechProvider;
 import '../speech/speech_audio.dart' show speechAudioProvider;
 import '../speech/speech_out.dart';
 import '../speech/speech_settings.dart' show callSettingsProvider, speechVoiceSettingsProvider;
 import '../speech/voice_cloud.dart' show callRecognizerProvider;
-import '../state/app_notes.dart' show appNote;
-import '../state/chat_state.dart' show chatProvider;
-import '../state/connection_state.dart' show activeConnectionProvider;
-import '../state/sessions_state.dart' show currentSessionProvider, sessionsProvider;
 import '../state/voice_state.dart' show voiceBridgeProvider;
 import '../voice/voice_bridge.dart' show VoicePermission;
+import 'lite_pet_conversation.dart';
 
 const _soundKey = 'shubu_voice_sound';
 const _channelName = 'shubu/voice';
@@ -75,22 +71,22 @@ final petVoiceSoundProvider = NotifierProvider<PetVoiceSoundController, bool>(Pe
 /// DshApp watches this on Android, so a headless engine started for a wake
 /// has the owner (and its channel handler) installed.
 final petVoiceOwnerProvider = Provider<PetVoiceOwner>((ref) {
-  final owner = PetVoiceOwner(ref, ref.container);
+  final owner = PetVoiceOwner(ref);
   ref.onDispose(owner.dispose);
   return owner;
 });
 
 class PetVoiceOwner {
-  PetVoiceOwner(this._ref, this._container) {
+  PetVoiceOwner(this._ref) {
     if (!Platform.isAndroid) return;
     unawaited(_install());
   }
 
   final Ref _ref;
-  final ProviderContainer _container;
   final MethodChannel _channel = const MethodChannel(_channelName);
 
   VoiceCallController? _call;
+  LitePetMemory? _memory;
   Timer? _idle;
   CallPhase? _phase;
   bool _closed = false;
@@ -105,7 +101,6 @@ class PetVoiceOwner {
   /// 20 s without speech while listening: hang up. Restarted only on entering
   /// listening; mic levels keep notifying and must not extend it.
   static const _idleLimit = Duration(seconds: 20);
-  static const _connectLimit = Duration(seconds: 12);
   static const _messageTime = Duration(milliseconds: 1500);
   static const _userCaptionTail = 60;
   static const _assistantCaptionTail = 160;
@@ -155,27 +150,8 @@ class PetVoiceOwner {
 
   Future<void> _begin(int generation) async {
     _publish('正在准备…');
-    final connected = await _waitConnection(generation);
+    final memory = await _ref.read(litePetMemoryProvider.future);
     if (_closed || generation != _generation) return;
-    if (!connected) {
-      await _finish(status: '暂时无法连接', message: '连接还没有准备好', pause: _messageTime);
-      return;
-    }
-
-    final selected = await _idleSelected(generation);
-    if (_closed || generation != _generation) return;
-    final String sessionId;
-    if (selected != null) {
-      sessionId = selected;
-    } else {
-      final created = await _createSession(generation);
-      if (_closed || generation != _generation) return;
-      if (created == null) {
-        await _finish(status: '暂时无法开始', message: '没能创建新的对话', pause: _messageTime);
-        return;
-      }
-      sessionId = created;
-    }
 
     final playSound = await _ref.read(petVoiceSoundProvider.notifier).ready();
     final voice = await _ref.read(speechVoiceSettingsProvider.notifier).ready();
@@ -204,90 +180,25 @@ class PetVoiceOwner {
 
     final call = VoiceCallController(
       audio: audio,
-      conversation: ChatCallConversation(_container, () async => sessionId),
+      conversation: LitePetCallConversation(memory, _ref.read(litePetReplyProvider)),
       recognizer: recognizer,
       voice: () => playSound
-          ? speechOutFor(
-              chosen,
-              deepseek: deepseek,
-              audio: audio,
-              speaker: speaker,
-              call: true,
-              levels: true,
-              gap: gap,
-            )
+          ? speechOutFor(chosen, deepseek: deepseek, audio: audio, speaker: speaker, call: true, levels: true, gap: gap)
           : _SilentSpeechOut(),
       permission: () async => await bridge.requestPermission() == VoicePermission.granted,
       choices: () async {
         final saved = await callSettings.ready();
-        return (
-          bargeIn: saved.bargeIn,
-          speaker: saved.speaker,
-          spokenHint: saved.spoken ? appNote(appL10n.speechCallHint) : null,
-          pause: saved.pause,
-        );
+        return (bargeIn: saved.bargeIn, speaker: saved.speaker, spokenHint: null, pause: saved.pause);
       },
-      cutNote: (heard) => appNote(heard.isEmpty ? appL10n.speechCallCutEarly : appL10n.speechCallCutNote(heard)),
+      // Persist what was actually said, never app hints or interruption notes.
+      verbatimInput: () => true,
       keepInBackground: () async => true,
-      callTitle: '舒布',
+      callTitle: memory.persona.name.trim().isEmpty ? '舒布' : memory.persona.name.trim(),
     )..addListener(_onChanged);
+    _memory = memory;
     _call = call;
     await call.start();
     // If it ended while starting, the listener has already cleaned it up.
-  }
-
-  /// Wait for the active connection, showing a caption meanwhile. The wait is
-  /// bounded so a wake can never keep KWS paused forever.
-  Future<bool> _waitConnection(int generation) async {
-    final deadline = DateTime.now().add(_connectLimit);
-    while (true) {
-      if (_closed || generation != _generation) return false;
-      if (_ref.read(activeConnectionProvider).value != null) return true;
-      if (!DateTime.now().isBefore(deadline)) return false;
-      await Future<void>.delayed(const Duration(milliseconds: 200));
-    }
-  }
-
-  /// The conversation shown in the chat, if it is idle. A conversation with a
-  /// running turn or queued messages is skipped so wake-word speech is sent
-  /// immediately into a fresh conversation instead of waiting in that queue.
-  /// Saving the list is only needed when it has not been read yet.
-  Future<String?> _idleSelected(int generation) async {
-    final current = _ref.read(currentSessionProvider);
-    if (current == null) return null;
-    var sessions = _ref.read(sessionsProvider).value;
-    if (sessions == null) {
-      try {
-        sessions = await _ref.read(sessionsProvider.future).timeout(const Duration(seconds: 3));
-      } on Object {
-        sessions = null;
-      }
-    }
-    if (_closed || generation != _generation) return null;
-    if (_ref.read(currentSessionProvider) != current) return null;
-    if (sessions == null) {
-      final chat = _ref.read(chatProvider(current));
-      if (chat.running || chat.pending.any((p) => p.queued && !p.isAutomatic)) return null;
-      return current;
-    }
-    for (final session in sessions) {
-      if (session.sessionId != current) continue;
-      if (session.running) return null;
-      final chat = _ref.read(chatProvider(current));
-      if (chat.running || chat.pending.any((p) => p.queued && !p.isAutomatic)) return null;
-      return current;
-    }
-    return null;
-  }
-
-  Future<String?> _createSession(int generation) async {
-    try {
-      final id = await _ref.read(sessionsProvider.notifier).create();
-      if (_closed || generation != _generation) return null;
-      return id;
-    } on Object {
-      return null;
-    }
   }
 
   void _onChanged() {
@@ -304,6 +215,7 @@ class PetVoiceOwner {
         if (!_started) {
           _started = true;
           unawaited(_send('started'));
+          unawaited(_memory!.recordInteraction(LitePetInteractionKind.wake).catchError((Object _) {}));
         }
         _armIdle();
       } else {
@@ -315,7 +227,8 @@ class PetVoiceOwner {
     if (heard.isNotEmpty) _user = heard;
     final reply = call.caption.trim();
     if (reply.isNotEmpty) _assistant = reply;
-    _publish(_status(phase));
+    final conversation = call.conversation as LitePetCallConversation;
+    _publish(phase == CallPhase.listening && conversation.replyFailed ? '暂时无法回复，请检查模型连接' : _status(phase));
   }
 
   void _armIdle() {
@@ -334,14 +247,7 @@ class PetVoiceOwner {
     final key = '$status\u0000$user\u0000$assistant';
     if (key == _captionKey) return;
     _captionKey = key;
-    unawaited(
-      _send('caption', {
-        'visible': true,
-        'status': status,
-        'user': user,
-        'assistant': assistant,
-      }),
-    );
+    unawaited(_send('caption', {'visible': true, 'status': status, 'user': user, 'assistant': assistant}));
   }
 
   /// The native pet bubble shows a few lines; send a rolling tail, not the whole reply.
@@ -372,6 +278,7 @@ class PetVoiceOwner {
     _phase = null;
     final call = _call;
     _call = null;
+    _memory = null;
     try {
       // A listener may be in the middle of a notification: tear down after it.
       await Future<void>.microtask(() {
@@ -415,6 +322,7 @@ class PetVoiceOwner {
     _idle = null;
     final call = _call;
     _call = null;
+    _memory = null;
     if (call != null) {
       call
         ..removeListener(_onChanged)

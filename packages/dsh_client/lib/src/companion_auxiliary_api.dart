@@ -644,6 +644,90 @@ extension CompanionAuxiliaryApi on DshClient {
       path: '$_path/screen',
     );
   }
+
+  /// A sessionless, tool-free round on the on-device engine. Null means the
+  /// bridge did not advertise the route, before any prompt left the phone.
+  Future<CompanionAuxiliaryResult?> callLitePet(
+    ModelSelection selection, {
+    required String requestId,
+    required String system,
+    required String input,
+    required DshHttpAbort abort,
+    required void Function(String) onText,
+    required void Function(Map<String, Object?>) onUsage,
+  }) async {
+    final transport = carrier;
+    if (transport is! DshHttpCarrier ||
+        !const {'127.0.0.1', '::1', 'localhost'}.contains(transport.connection.baseUri.host) ||
+        abort.isAborted) {
+      return null;
+    }
+    if (!_id(selection.provider) || !_id(selection.model) || !_id(requestId) || !_text(system) || !_text(input)) {
+      throw const CompanionAuxiliaryFailure(code: 'invalid-request', terminal: 'preflight_error', notSent: true);
+    }
+    const path = '$_path/pet';
+    final response = await transport.connection.get(
+      path,
+      query: {'provider': selection.provider, 'model': selection.model},
+      timeout: const Duration(seconds: 8),
+      followRedirects: false,
+      maxResponseBytes: 4096,
+    );
+    if (response.statusCode == 404) return null;
+    if (response.statusCode != 200 || response.contentType != 'application/json') {
+      throw DshHttpException(response.statusCode, 'Pet model capability request failed');
+    }
+    final map = _map(jsonDecode(utf8.decode(response.body)));
+    if (map == null ||
+        map['v'] != 1 ||
+        map['kind'] != 'pet' ||
+        map['provider'] != selection.provider ||
+        map['model'] != selection.model ||
+        !_id(map['instanceId']) ||
+        map['supported'] is! bool) {
+      _protocol();
+    }
+    if (map['supported'] == false) return null;
+    final instanceId = map['instanceId']! as String;
+    return _postAuxiliary(
+      transport,
+      body: utf8.encode(
+        jsonEncode({
+          'v': 1,
+          'kind': 'pet',
+          'instanceId': instanceId,
+          'requestId': requestId,
+          'provider': selection.provider,
+          'model': selection.model,
+          'system': system,
+          'input': input,
+          'maxTokens': 320,
+        }),
+      ),
+      instanceId: instanceId,
+      provider: selection.provider,
+      model: selection.model,
+      requestId: requestId,
+      abort: abort,
+      onDispatchUncertain: () {},
+      onSent: () {},
+      onUsage: onUsage,
+      headerTimeout: const Duration(seconds: 10),
+      idleTimeout: const Duration(seconds: 45),
+      maxRequestBytes: _maxInputBytes,
+      path: path,
+      observation: _Receipt(
+        instanceId,
+        selection.provider,
+        selection.model,
+        requestId,
+        () {},
+        onText: (text) {
+          if (!abort.isAborted) onText(text);
+        },
+      ),
+    );
+  }
 }
 
 Future<CompanionAuxiliaryResult> _postAuxiliary(
@@ -757,13 +841,14 @@ Future<CompanionAuxiliaryResult> _postAuxiliary(
 }
 
 class _Receipt {
-  _Receipt(this.instanceId, this.provider, this.model, this.requestId, this.onSent);
+  _Receipt(this.instanceId, this.provider, this.model, this.requestId, this.onSent, {this.onText});
 
   final String instanceId;
   final String provider;
   final String model;
   final String requestId;
   final void Function() onSent;
+  final void Function(String)? onText;
   final _textOutput = StringBuffer();
   final _normalizedUsage = <Map<String, Object?>>[];
   Map<String, Object?>? _startUsage, _finalUsage, _finishUsage;
@@ -793,6 +878,7 @@ class _Receipt {
       _outputBytes += utf8.encode(text).length;
       if (_outputBytes > _maxInputBytes) _protocol();
       _textOutput.write(text);
+      onText?.call(text);
     } else if (type == 'usage') {
       final raw = _map(frame['raw']);
       if (frame['semantics'] != 'cumulative' ||
@@ -894,10 +980,18 @@ class _Receipt {
 }
 
 class _AgentReceipt extends _Receipt {
-  _AgentReceipt(super.instanceId, super.provider, super.model, super.requestId, super.onSent, this.abort, this.onText);
+  _AgentReceipt(
+    super.instanceId,
+    super.provider,
+    super.model,
+    super.requestId,
+    super.onSent,
+    this.abort,
+    this.onAgentText,
+  );
 
   final DshHttpAbort abort;
-  final void Function(String) onText;
+  final void Function(String) onAgentText;
   Map<String, Object?>? message, _pendingMessage;
   var emptyResponseCompleted = false;
   var _messageSeen = false;
@@ -908,7 +1002,7 @@ class _AgentReceipt extends _Receipt {
     // Validate the same accepted/request/route identity and settle usage first.
     final result = super.add(frame);
     if (frame['type'] == 'text') {
-      if (!abort.isAborted) onText(frame['text'] as String);
+      if (!abort.isAborted) onAgentText(frame['text'] as String);
     } else if (frame['type'] == 'message') {
       if (_messageSeen) _invalidMessage = true;
       _messageSeen = true;

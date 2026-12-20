@@ -1,6 +1,3 @@
-// 设置 › 外观 › 宠物: 宠物自定义入口、桌宠预设、创意工坊、功能和悬浮设置入口。
-// Entry: [PetEntryTile] on the 外观 page.
-
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -12,15 +9,13 @@ import '../../pets/pet_prefs.dart';
 import '../../pets/pet_signals.dart';
 import '../../pets/pet_state.dart';
 import '../../state/android_features.dart';
-import '../common/expand_reveal.dart';
-import '../features/agent_presets_page.dart';
 import '../settings/settings_widgets.dart';
+import '../settings/voice_settings_page.dart';
 import '../theme/app_icons.dart';
 import '../shell/page_frame.dart';
-import '../workshop/workshop_screen.dart';
 import 'pet_customize_page.dart';
-import 'pet_functions_page.dart';
 import 'pet_overlay_settings_page.dart';
+import 'pet_persona_memory_page.dart';
 import 'pet_picker.dart';
 
 /// 设置 › 宠物: the chosen pet (or 不显示) on the right; opens
@@ -69,6 +64,7 @@ class PetSettingsPage extends ConsumerWidget {
           children: [
             SettingsTile(
               spot: SettingsIndex.entry(SettingsPageId.petCustomize),
+              title: l10n.litePetAppearance,
               icon: AppIcons.pet,
               value: Text(name),
               onTap: () => unawaited(PetCustomizePage.open(context)),
@@ -77,55 +73,21 @@ class PetSettingsPage extends ConsumerWidget {
         ),
         SettingsSection(
           children: [
-            SettingsTile(
-              spot: SettingsIndex.entry(SettingsPageId.agentPresets),
-              icon: AppIcons.presetStandard,
-              subtitle: l10n.catalogAgentPresetsSummary,
-              onTap: () => unawaited(
-                Navigator.of(context).push(
-                  MaterialPageRoute<void>(builder: (_) => const AgentPresetsPage(title: '桌宠预设')),
-                ),
-              ),
-            ),
-          ],
-        ),
-        // 创意工坊: pets other people made. Only where this build has one to open.
-        if (ref.watch(workshopAvailableProvider))
-          SettingsSection(
-            children: [
+            if (hasOutsideOverlay)
               SettingsTile(
-                      spot: Spots.workshop,
-                      icon: AppIcons.workshop,
-                      subtitle: l10n.workshopEntrySubtitle,
-                onTap: () => unawaited(
-                  Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const WorkshopScreen())),
-                ),
+                spot: SettingsIndex.entry(SettingsPageId.petOverlay),
+                title: l10n.litePetOverlay,
+                icon: AppIcons.overlayOpacity,
+                onTap: () => unawaited(PetOverlaySettingsPage.open(context)),
               ),
-            ],
-          ),
-        SettingsSection(
-          children: [
             SettingsTile(
-              icon: AppIcons.allFeatures,
-              title: '功能',
-              subtitle: '鱼·人格、记忆、日记、主动与酷安',
-              onTap: () => unawaited(PetFunctionsPage.open(context)),
+              title: l10n.litePetVoice,
+              onTap: () => unawaited(
+                Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const VoiceSettingsPage())),
+              ),
             ),
+            SettingsTile(title: l10n.litePetPersonaMemory, onTap: () => unawaited(PetPersonaMemoryPage.open(context))),
           ],
-        ),
-        ExpandReveal(
-          open: prefs.enabled,
-          child: hasOutsideOverlay
-              ? SettingsSection(
-                  children: [
-                    SettingsTile(
-                      spot: SettingsIndex.entry(SettingsPageId.petOverlay),
-                      icon: AppIcons.overlayOpacity,
-                      onTap: () => unawaited(PetOverlaySettingsPage.open(context)),
-                    ),
-                  ],
-                )
-              : const SizedBox.shrink(),
         ),
       ],
     );

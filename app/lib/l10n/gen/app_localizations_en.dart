@@ -17544,6 +17544,117 @@ class L10nEn extends L10n {
   String get searchKwLinux => 'Linux,terminal,command line,virtual machine,gh,GitHub CLI,python,pip,proxy';
 
   @override
+  String get litePetAppearance => 'Pet appearance';
+
+  @override
+  String get litePetOverlay => 'Floating pet';
+
+  @override
+  String get litePetVoice => 'Wake word and voice';
+
+  @override
+  String get litePetPersonaMemory => 'Persona and memory';
+
+  @override
+  String get litePetPersona => 'Pet persona';
+
+  @override
+  String get litePetName => 'Name';
+
+  @override
+  String get litePetPersonality => 'Personality';
+
+  @override
+  String get litePetSpeechStyle => 'Speaking style';
+
+  @override
+  String get litePetUserAddress => 'What the pet calls you';
+
+  @override
+  String get litePetBoundaries => 'Boundaries';
+
+  @override
+  String get litePetHistory => 'Pet conversation history';
+
+  @override
+  String get litePetYou => 'You';
+
+  @override
+  String get litePetInteractions => 'Interactions';
+
+  @override
+  String litePetInteractionLabel(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'tap': 'Tap',
+      'pet': 'Petting',
+      'wake': 'Voice wake',
+      'chat': 'Conversation',
+      'other': 'Interaction',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get litePetMood => 'Current mood';
+
+  @override
+  String litePetMoodLabel(String mood) {
+    String _temp0 = intl.Intl.selectLogic(mood, {
+      'calm': 'Calm',
+      'happy': 'Happy',
+      'sleepy': 'Sleepy',
+      'other': 'Neutral',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get litePetFacts => 'Long-term memories';
+
+  @override
+  String get litePetAddFact => 'Add a memory';
+
+  @override
+  String get litePetMemoryEmpty => 'Nothing saved yet';
+
+  @override
+  String get litePetMemoryFailure => 'Couldn\'t complete the pet memory action.';
+
+  @override
+  String get litePetExport => 'Export pet backup';
+
+  @override
+  String get litePetExportDone => 'Pet backup saved.';
+
+  @override
+  String get litePetExportDetail =>
+      'This unencrypted backup includes the persona, pet conversations, memories, and interactions. Save it somewhere private.';
+
+  @override
+  String get litePetRestore => 'Restore pet backup';
+
+  @override
+  String get litePetRestoreDone => 'Pet backup restored.';
+
+  @override
+  String get litePetRestoreDetail =>
+      'This replaces your current pet persona and memories. Ordinary conversations and other app data will not change.';
+
+  @override
+  String get litePetBackupEntry => 'Pet memory backup';
+
+  @override
+  String get litePetBackupEntryDetail =>
+      'Export or restore pet memory separately from app settings and ordinary conversations.';
+
+  @override
+  String get litePetClear => 'Clear pet memory';
+
+  @override
+  String get litePetClearDetail =>
+      'Delete the pet\'s conversations, long-term memories and interactions, and reset its mood? This keeps the persona and ordinary conversations.';
+
+  @override
   String get liveThinking => 'Thinking';
 
   @override

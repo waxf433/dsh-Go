@@ -464,6 +464,61 @@ void main() {
     await host.close();
   });
 
+  test('pet probes locally, posts only text, and yields validated deltas', () async {
+    final capability = <String, Object?>{..._capability(), 'kind': 'pet'}..remove('capability');
+    host.answer = (request) => request.method == 'GET'
+        ? _json(request, capability)
+        : _frames(request, [
+            _accepted(capability),
+            _dispatch(),
+            {'type': 'text', 'requestId': _request, 'text': '你好'},
+            _finish(capability),
+          ]);
+    final deltas = <String>[];
+    final result = await client.callLitePet(
+      const ModelSelection(provider: 'deepseek', model: 'deepseek-flash'),
+      requestId: _request,
+      system: 'Pet persona',
+      input: 'Pet history and new text',
+      abort: DshHttpAbort(),
+      onText: deltas.add,
+      onUsage: (_) {},
+    );
+    expect(result?.text, '你好');
+    expect(deltas, ['你好']);
+    expect(host.paths.map((p) => p.path), ['$_path/pet', '$_path/pet']);
+    expect(host.paths.first.queryParameters, {'provider': 'deepseek', 'model': 'deepseek-flash'});
+    expect(host.bodies, [
+      null,
+      {
+        'v': 1,
+        'kind': 'pet',
+        'instanceId': _instance,
+        'requestId': _request,
+        'provider': 'deepseek',
+        'model': 'deepseek-flash',
+        'system': 'Pet persona',
+        'input': 'Pet history and new text',
+        'maxTokens': 320,
+      },
+    ]);
+  });
+
+  test('pet does not post prompts to a bridge without the new route', () async {
+    host.answer = (request) => _json(request, {}, status: 404);
+    final result = await client.callLitePet(
+      const ModelSelection(provider: 'deepseek', model: 'deepseek-flash'),
+      requestId: _request,
+      system: 'Pet persona',
+      input: 'Pet history and new text',
+      abort: DshHttpAbort(),
+      onText: (_) => fail('No reply for unsupported route'),
+      onUsage: (_) => fail('No metering for unsupported route'),
+    );
+    expect(result, isNull);
+    expect(host.bodies, [null]);
+  });
+
   test('Agent input is encoded once and posts the old snapshot bytes', () async {
     host.capability['agent'] = {'v': 1, 'tools': 'return-only', 'streaming': true};
     final counted = _Counted();
@@ -1012,11 +1067,7 @@ void main() {
 
   for (final (name, contentType, body) in [
     ('truncated-object', ContentType.json, '{'),
-    (
-      'truncated-preflight',
-      ContentType.json,
-      '{"error":{"code":"companion/auxiliary-busy"},"dispatched":false',
-    ),
+    ('truncated-preflight', ContentType.json, '{"error":{"code":"companion/auxiliary-busy"},"dispatched":false'),
     ('oversized-html', ContentType.html, '<html>${'x' * 16384}</html>'),
   ]) {
     test('HTTP 429 keeps status for $name error metadata without dispatch proof', () async {

@@ -68,12 +68,11 @@ List<Override> petOverrides({
   PetSignals? signals,
   PetSize size = PetSize.medium,
   double position = PetPrefs.defaultPosition,
-  bool quiet = false,
 }) => [
   petClockProvider.overrideWithValue(clock.call),
   petPackProvider.overrideWith((ref, id) async => id == pack.id ? pack : diskPack(id)),
   petPrefsProvider.overrideWith(
-    () => FixedPetPrefs(PetPrefs(packId: pack.id, size: size, position: position, quiet: quiet, loaded: true)),
+    () => FixedPetPrefs(PetPrefs(packId: pack.id, size: size, position: position, loaded: true)),
   ),
   testSignalsProvider.overrideWith(() => TestSignals(signals ?? PetSignals(lastInteraction: clock.now))),
   // As the app's own signals do: the last touch on the page counts.
@@ -86,7 +85,6 @@ List<Override> petOverrides({
       runs: s.runs,
       pending: s.pending,
       carrying: s.carrying,
-      quiet: s.quiet,
       lastInteraction: touched.isAfter(s.lastInteraction) ? touched : s.lastInteraction,
     );
   }),
@@ -128,9 +126,6 @@ class FixedPetPrefs extends PetPrefsController {
 
   @override
   Future<void> setCustomHeight(double dp) async => state = state.copyWith(customHeight: dp);
-
-  @override
-  Future<void> setQuiet(bool v) async => state = state.copyWith(quiet: v);
 
   @override
   Future<void> setPosition(double v) async => state = state.copyWith(position: v.clamp(0.0, 1.0));

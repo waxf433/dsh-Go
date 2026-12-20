@@ -6,6 +6,7 @@ import { CompanionError, fields, isObject } from './schema.js';
 import { contextId, FULL_PRESET } from './prompt-context.js';
 
 const ROOT = '/dsh-go/v1/companion/auxiliary';
+const PET_PATH = `${ROOT}/pet`;
 const MAX_BYTES = 65536;
 const MAX_SCREEN_BYTES = 2 * 1024 * 1024;
 const MAX_RECEIPTS = 4096;
@@ -26,6 +27,17 @@ function validate(value) {
     throw failure(400, 'invalid-request', 'Invalid companion auxiliary request');
   }
   return Object.fromEntries(inputKeys.map(key => [key, value[key]]));
+}
+
+function validatePet(value) {
+  const keys = ['v', 'instanceId', 'requestId', 'provider', 'model', 'kind', 'system', 'input', 'maxTokens'];
+  if (!fields(value, keys) || value.v !== 1 || value.kind !== 'pet' ||
+      !['instanceId', 'requestId', 'provider', 'model'].every(key => contextId(value[key])) ||
+      !text(value.system) || !text(value.input) ||
+      !Number.isSafeInteger(value.maxTokens) || value.maxTokens < 1 || value.maxTokens > 800) {
+    throw failure(400, 'invalid-request', 'Invalid pet text request');
+  }
+  return Object.fromEntries(keys.map(key => [key, value[key]]));
 }
 
 const plainText = value => typeof value === 'string' &&
@@ -246,6 +258,18 @@ export function createCompanionAuxiliaryRoutes({ ctx, send, readJson, instanceId
     return { llm, selected, guard, capability };
   }
 
+  function resolvePet(provider, model) {
+    if (!contextId(provider) || !contextId(model)) throw failure(400, 'invalid-request', 'A pet model selection is required');
+    const llm = ctx.get('llm');
+    const guard = () => {
+      if (closed || raw(ctx.get('llm')) !== raw(llm)) throw failure(409, 'selection-changed', 'The pet model service changed');
+    };
+    guard();
+    const capability = llm?.companionAuxiliaryCapability?.(provider);
+    return { llm, selected: { provider, model }, guard,
+      capability: capability?.noTools === true && typeof llm?.prepareCompanionAuxiliaryCall === 'function' ? capability : undefined };
+  }
+
   function snapshot(record) {
     return { v: 1, instanceId, requestId: record.requestId, phase: record.finished ? 'finished' : 'accepted',
       // An active pre-fetch request can still dispatch later: never prove false.
@@ -323,7 +347,8 @@ export function createCompanionAuxiliaryRoutes({ ctx, send, readJson, instanceId
       res.writeHead(200, { 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' });
       emit({ type: 'accepted', instanceId, provider: body.provider, model: body.model });
       controller.signal.throwIfAborted();
-      const target = body.kind === 'screen' ? await resolveScreen(body, controller.signal) : await resolve(body.sessionId, body);
+      const target = body.kind === 'pet' ? resolvePet(body.provider, body.model)
+        : body.kind === 'screen' ? await resolveScreen(body, controller.signal) : await resolve(body.sessionId, body);
       record.agent = target.agent;
       if (!target.capability || typeof target.llm.prepareCompanionAuxiliaryCall !== 'function') throw failure(422, 'unavailable', 'This provider has no callable auxiliary model transport');
       if (body.kind === 'agent' && !agentSupported(target.capability)) throw failure(422, 'unavailable', 'This Host has no callable companion Agent transport');
@@ -455,8 +480,15 @@ export function createCompanionAuxiliaryRoutes({ ctx, send, readJson, instanceId
       if (path !== ROOT && !path.startsWith(`${ROOT}/`)) return false;
       try {
         admit(req);
+        if (path === PET_PATH && !['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket?.remoteAddress)) {
+          throw failure(403, 'forbidden', 'Pet model transport requires a local connection');
+        }
         const url = new URL(req.url, 'http://dsh-go.invalid');
-        if (path === ROOT && req.method === 'GET') {
+        if (path === PET_PATH && req.method === 'GET') {
+          req.resume();
+          const pet = resolvePet(url.searchParams.get('provider'), url.searchParams.get('model'));
+          send(res, 200, { v: 1, kind: 'pet', instanceId, ...pet.selected, supported: Boolean(pet.capability) });
+        } else if (path === ROOT && req.method === 'GET') {
           req.resume();
           const screen = url.searchParams.get('kind') === 'screen';
           const target = screen ? await resolveScreen({ provider: url.searchParams.get('provider'), model: url.searchParams.get('model'),
@@ -466,11 +498,12 @@ export function createCompanionAuxiliaryRoutes({ ctx, send, readJson, instanceId
             ...(screen ? { kind: 'screen', ...target.selected.reasoningEffort === undefined ? {} : { reasoningEffort: target.selected.reasoningEffort } } : {}),
             ...(!screen && agentSupported(target.capability) ? { agent: target.capability.agent } : {}),
             supported: Boolean(target.capability), ...(target.capability ? { capability: target.capability } : { reason: 'adapter-call-unavailable' }) });
-        } else if ((path === ROOT || path === `${ROOT}/screen`) && req.method === 'POST') {
+        } else if ((path === ROOT || path === `${ROOT}/screen` || path === PET_PATH) && req.method === 'POST') {
           if (String(req.headers['content-type']).split(';', 1)[0].trim().toLowerCase() !== 'application/json') throw failure(415, 'content-type', 'Content-Type must be application/json');
           const screen = path === `${ROOT}/screen`;
           const value = await readJson(req, screen ? MAX_SCREEN_BYTES : MAX_BYTES, true);
-          const body = screen ? validateScreen(value) : value?.kind === 'agent' ? validateAgent(value) : validate(value);
+          const body = path === PET_PATH ? validatePet(value)
+            : screen ? validateScreen(value) : value?.kind === 'agent' ? validateAgent(value) : validate(value);
           await execute(req, res, body);
         } else if (path.startsWith(`${ROOT}/requests/`) && req.method === 'GET') {
           req.resume();

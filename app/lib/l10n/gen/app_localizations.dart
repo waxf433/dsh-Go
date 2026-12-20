@@ -30767,6 +30767,186 @@ abstract class L10n {
   /// **'Linux,终端,命令行,虚拟机,gh,GitHub CLI,python,pip,代理'**
   String get searchKwLinux;
 
+  /// No description provided for @litePetAppearance.
+  ///
+  /// In zh, this message translates to:
+  /// **'宠物外观'**
+  String get litePetAppearance;
+
+  /// No description provided for @litePetOverlay.
+  ///
+  /// In zh, this message translates to:
+  /// **'悬浮窗'**
+  String get litePetOverlay;
+
+  /// No description provided for @litePetVoice.
+  ///
+  /// In zh, this message translates to:
+  /// **'唤醒与语音'**
+  String get litePetVoice;
+
+  /// No description provided for @litePetPersonaMemory.
+  ///
+  /// In zh, this message translates to:
+  /// **'人格与记忆'**
+  String get litePetPersonaMemory;
+
+  /// No description provided for @litePetPersona.
+  ///
+  /// In zh, this message translates to:
+  /// **'宠物人格'**
+  String get litePetPersona;
+
+  /// No description provided for @litePetName.
+  ///
+  /// In zh, this message translates to:
+  /// **'名字'**
+  String get litePetName;
+
+  /// No description provided for @litePetPersonality.
+  ///
+  /// In zh, this message translates to:
+  /// **'性格'**
+  String get litePetPersonality;
+
+  /// No description provided for @litePetSpeechStyle.
+  ///
+  /// In zh, this message translates to:
+  /// **'说话风格'**
+  String get litePetSpeechStyle;
+
+  /// No description provided for @litePetUserAddress.
+  ///
+  /// In zh, this message translates to:
+  /// **'怎么称呼你'**
+  String get litePetUserAddress;
+
+  /// No description provided for @litePetBoundaries.
+  ///
+  /// In zh, this message translates to:
+  /// **'边界'**
+  String get litePetBoundaries;
+
+  /// No description provided for @litePetHistory.
+  ///
+  /// In zh, this message translates to:
+  /// **'宠物对话历史'**
+  String get litePetHistory;
+
+  /// No description provided for @litePetYou.
+  ///
+  /// In zh, this message translates to:
+  /// **'你'**
+  String get litePetYou;
+
+  /// No description provided for @litePetInteractions.
+  ///
+  /// In zh, this message translates to:
+  /// **'互动记录'**
+  String get litePetInteractions;
+
+  /// No description provided for @litePetInteractionLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'{kind, select, tap{轻戳} pet{抚摸} wake{语音唤醒} chat{对话} other{互动}}'**
+  String litePetInteractionLabel(String kind);
+
+  /// No description provided for @litePetMood.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前情绪'**
+  String get litePetMood;
+
+  /// No description provided for @litePetMoodLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'{mood, select, calm{平静} happy{开心} sleepy{困倦} other{平常}}'**
+  String litePetMoodLabel(String mood);
+
+  /// No description provided for @litePetFacts.
+  ///
+  /// In zh, this message translates to:
+  /// **'长期记忆'**
+  String get litePetFacts;
+
+  /// No description provided for @litePetAddFact.
+  ///
+  /// In zh, this message translates to:
+  /// **'添加记忆'**
+  String get litePetAddFact;
+
+  /// No description provided for @litePetMemoryEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有保存记录'**
+  String get litePetMemoryEmpty;
+
+  /// No description provided for @litePetMemoryFailure.
+  ///
+  /// In zh, this message translates to:
+  /// **'宠物记忆操作失败。'**
+  String get litePetMemoryFailure;
+
+  /// No description provided for @litePetExport.
+  ///
+  /// In zh, this message translates to:
+  /// **'导出宠物备份'**
+  String get litePetExport;
+
+  /// No description provided for @litePetExportDone.
+  ///
+  /// In zh, this message translates to:
+  /// **'已保存宠物备份。'**
+  String get litePetExportDone;
+
+  /// No description provided for @litePetExportDetail.
+  ///
+  /// In zh, this message translates to:
+  /// **'备份包含人格、宠物对话、记忆和互动记录，文件未加密，请保存在私密位置。'**
+  String get litePetExportDetail;
+
+  /// No description provided for @litePetRestore.
+  ///
+  /// In zh, this message translates to:
+  /// **'恢复宠物备份'**
+  String get litePetRestore;
+
+  /// No description provided for @litePetRestoreDone.
+  ///
+  /// In zh, this message translates to:
+  /// **'已恢复宠物备份。'**
+  String get litePetRestoreDone;
+
+  /// No description provided for @litePetRestoreDetail.
+  ///
+  /// In zh, this message translates to:
+  /// **'恢复将替换当前宠物的人格和记忆，不会影响普通对话和其他 App 数据。'**
+  String get litePetRestoreDetail;
+
+  /// No description provided for @litePetBackupEntry.
+  ///
+  /// In zh, this message translates to:
+  /// **'宠物记忆备份'**
+  String get litePetBackupEntry;
+
+  /// No description provided for @litePetBackupEntryDetail.
+  ///
+  /// In zh, this message translates to:
+  /// **'单独导出或恢复宠物记忆，不与 App 设置和普通对话混在一起。'**
+  String get litePetBackupEntryDetail;
+
+  /// No description provided for @litePetClear.
+  ///
+  /// In zh, this message translates to:
+  /// **'清除宠物记忆'**
+  String get litePetClear;
+
+  /// No description provided for @litePetClearDetail.
+  ///
+  /// In zh, this message translates to:
+  /// **'是否清除宠物对话、长期记忆和互动记录，并重置情绪？人格和普通对话将保留。'**
+  String get litePetClearDetail;
+
   /// No description provided for @liveThinking.
   ///
   /// In zh, this message translates to:

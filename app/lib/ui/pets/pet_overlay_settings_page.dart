@@ -1,6 +1,7 @@
 // 设置 › 外观 › 宠物 › 悬浮设置: the App 外显示 group on its own page.
 import 'package:flutter/material.dart';
 
+import '../../l10n/l10n.dart';
 import '../shell/page_frame.dart';
 import 'overlay_settings_tile.dart';
 
@@ -12,8 +13,6 @@ class PetOverlaySettingsPage extends StatelessWidget {
       Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const PetOverlaySettingsPage()));
 
   @override
-  Widget build(BuildContext context) => AppPage.list(
-    title: '悬浮设置',
-    children: const [PetOverlaySettingsSection()],
-  );
+  Widget build(BuildContext context) =>
+      AppPage.list(title: context.l10n.litePetOverlay, children: const [PetOverlaySettingsSection()]);
 }

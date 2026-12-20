@@ -7,7 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../l10n/l10n.dart';
 import '../common/app_dialog.dart';
+import '../pets/pet_persona_memory_page.dart';
 import '../share_code/profile_share_sheet.dart';
 import '../share_code/share_code_host.dart' show openShareFile;
 import '../shell/page_frame.dart';
@@ -97,8 +99,7 @@ class _BackupRestorePageState extends State<BackupRestorePage> {
     }
     final now = DateTime.now();
     String two(int n) => n.toString().padLeft(2, '0');
-    final stamp =
-        '${now.year}${two(now.month)}${two(now.day)}-${two(now.hour)}${two(now.minute)}${two(now.second)}';
+    final stamp = '${now.year}${two(now.month)}${two(now.day)}-${two(now.hour)}${two(now.minute)}${two(now.second)}';
     final file = File('$dir/shubu-app-settings-$stamp.json');
     await file.writeAsString(const JsonEncoder.withIndent('  ').convert(data), flush: true);
     if (!mounted) return;
@@ -156,11 +157,7 @@ class _BackupRestorePageState extends State<BackupRestorePage> {
               icon: AppIcons.folder,
               title: '备份目录',
               subtitle: '.dshgo 和 App 设置都会保存到这里',
-              value: Text(
-                dir == null || dir.isEmpty ? '未选择' : dir,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
+              value: Text(dir == null || dir.isEmpty ? '未选择' : dir, maxLines: 1, overflow: TextOverflow.ellipsis),
               onTap: () => unawaited(_pickDir()),
             ),
           ],
@@ -196,6 +193,16 @@ class _BackupRestorePageState extends State<BackupRestorePage> {
               title: '恢复 App 设置',
               subtitle: '选择之前保存的 App 设置 JSON，确认后恢复',
               onTap: () => unawaited(_restoreAppSettings()),
+            ),
+          ],
+        ),
+        SettingsSection(
+          children: [
+            SettingsTile(
+              icon: AppIcons.archive,
+              title: context.l10n.litePetBackupEntry,
+              subtitle: context.l10n.litePetBackupEntryDetail,
+              onTap: () => unawaited(PetPersonaMemoryPage.open(context)),
             ),
           ],
         ),

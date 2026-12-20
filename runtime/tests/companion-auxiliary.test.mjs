@@ -73,7 +73,10 @@ async function fixture(t, configure = {}) {
   agent.ctx = ctx;
   const route = createCompanionRoutes({ ctx,
     store: {}, send(res, status, body) { res.writeHead(status, { 'content-type': 'application/json' }); res.end(JSON.stringify(body)); } });
-  const server = createServer((req, res) => { void route.handle(req, res, new URL(req.url, 'http://local').pathname); });
+  const server = createServer((req, res) => {
+    if (state.simulateRemote) Object.defineProperty(req.socket, 'remoteAddress', { value: '192.0.2.10', configurable: true });
+    void route.handle(req, res, new URL(req.url, 'http://local').pathname);
+  });
   server.listen(0, '127.0.0.1'); await once(server, 'listening');
   const origin = `http://127.0.0.1:${server.address().port}`;
   t.after(async () => { route.dispose(); server.closeAllConnections(); await new Promise(r => server.close(r)); });
@@ -116,6 +119,39 @@ test('owner authentication and exact input validation run before model preparati
     assert.equal((await f.http({ path: `${PATH}/screen`, method: 'POST', body: f.screenBody(extra) })).status, 400);
   }
   assert.equal(f.state.prepares, 0); assert.equal(f.state.invocations, 0);
+});
+
+test('pet voice uses a loopback owner-only bounded text round without any session or preset', async t => {
+  const f = await fixture(t, { generic: true, output: '你好' });
+  f.state.wrongPreset = true;
+  const baseline = f.state.resolves;
+  const { provider, model } = f.state.selected;
+  const path = `${PATH}/pet`;
+  const discover = `${path}?provider=${provider}&model=${model}`;
+  assert.equal((await f.http({ path: discover, auth: 'reader' })).status, 403);
+  assert.equal((await f.http({ path: discover, auth: 'anonymous' })).status, 401);
+  const info = await f.http({ path: discover });
+  assert.deepEqual(info.body, { v: 1, kind: 'pet', instanceId: f.info.body.instanceId, provider, model, supported: true });
+  const body = { v: 1, kind: 'pet', instanceId: info.body.instanceId, requestId: 'pet-test', provider, model,
+    system: 'Pet persona', input: 'Pet archive and utterance', maxTokens: 320 };
+  for (const extra of [{ tools: [] }, { sessionId: 'session' }, { image: {} }, { maxTokens: 801 }]) {
+    assert.equal((await f.http({ path, method: 'POST', body: { ...body, ...extra } })).status, 400);
+  }
+  assert.equal((await f.http({ path, method: 'POST', body: { ...body, input: 'x'.repeat(65536) } })).status, 413);
+  assert.equal((await f.http({ path: discover })).status, 200);
+  assert.equal(f.state.prepares, 0);
+  const result = await f.http({ path, method: 'POST', body });
+  assert.equal(result.body.at(-1).terminal, 'complete');
+  assert.equal(result.body.find(frame => frame.type === 'text').text, '你好');
+  assert.deepEqual(f.state.payload, { system: body.system, input: body.input });
+  assert.equal(f.state.resolves, baseline);
+  f.state.tool = true;
+  const tool = await f.http({ path, method: 'POST', body: { ...body, requestId: 'pet-tool' } });
+  assert.equal(tool.body.at(-1).error.code, 'companion/auxiliary-tool-output');
+  f.state.simulateRemote = true;
+  assert.equal((await f.http({ path: discover })).status, 403);
+  assert.equal((await f.http({ path, method: 'POST', body: { ...body, requestId: 'pet-remote' } })).status, 403);
+  assert.equal(f.state.invocations, 2);
 });
 
 test('full mode follows the explicit current route and keeps provider raw usage separate from normalized usage', async t => {

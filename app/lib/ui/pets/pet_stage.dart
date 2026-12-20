@@ -21,6 +21,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../desktop/platform.dart';
 import '../../feel/feel.dart';
+import '../../pets/lite_pet_memory.dart';
 import '../../pets/pet_mood.dart';
 import '../../pets/pet_overlay_bridge.dart';
 import '../../pets/pet_pack.dart';
@@ -901,6 +902,7 @@ class PetLayerState extends ConsumerState<PetLayer> with TickerProviderStateMixi
     _taps
       ..removeWhere((t) => now.difference(t) > PetMetrics.tickleWithin)
       ..add(now);
+    if (_taps.length == 1) unawaited(_rememberTap());
     if (_taps.length >= PetMetrics.annoyedTaps && pack.reactions.containsKey('annoyed')) {
       // Tapped through a whole tickle and on: that is enough (felt; the knock is for deletes).
       _taps.clear();
@@ -922,6 +924,15 @@ class PetLayerState extends ConsumerState<PetLayer> with TickerProviderStateMixi
     Feel.tick();
     final left = details.localPosition.dx < pack.anchorX * _scale;
     _play(pack.reactionOutOf(left ? 'tapLeft' : 'tapRight', PetLayer.random));
+  }
+
+  Future<void> _rememberTap() async {
+    try {
+      final memory = await ref.read(litePetMemoryProvider.future);
+      await memory.recordInteraction(LitePetInteractionKind.tap, mood: LitePetMood.happy);
+    } on Object {
+      // Local storage failure must not interfere with the visual response.
+    }
   }
 
   void _onDragStart(DragStartDetails details) {

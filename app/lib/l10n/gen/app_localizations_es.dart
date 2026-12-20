@@ -17762,6 +17762,117 @@ class L10nEs extends L10n {
   String get searchKwLinux => 'Linux,terminal,línea de comandos,máquina virtual,gh,GitHub CLI,python,pip,proxy';
 
   @override
+  String get litePetAppearance => 'Aspecto de la mascota';
+
+  @override
+  String get litePetOverlay => 'Mascota flotante';
+
+  @override
+  String get litePetVoice => 'Activación y voz';
+
+  @override
+  String get litePetPersonaMemory => 'Personalidad y memoria';
+
+  @override
+  String get litePetPersona => 'Personalidad de la mascota';
+
+  @override
+  String get litePetName => 'Nombre';
+
+  @override
+  String get litePetPersonality => 'Carácter';
+
+  @override
+  String get litePetSpeechStyle => 'Forma de hablar';
+
+  @override
+  String get litePetUserAddress => 'Cómo te llama la mascota';
+
+  @override
+  String get litePetBoundaries => 'Límites';
+
+  @override
+  String get litePetHistory => 'Historial de conversaciones con la mascota';
+
+  @override
+  String get litePetYou => 'Tú';
+
+  @override
+  String get litePetInteractions => 'Interacciones';
+
+  @override
+  String litePetInteractionLabel(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'tap': 'Toque',
+      'pet': 'Caricia',
+      'wake': 'Activación por voz',
+      'chat': 'Conversación',
+      'other': 'Interacción',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get litePetMood => 'Estado de ánimo actual';
+
+  @override
+  String litePetMoodLabel(String mood) {
+    String _temp0 = intl.Intl.selectLogic(mood, {
+      'calm': 'Tranquila',
+      'happy': 'Contenta',
+      'sleepy': 'Soñolienta',
+      'other': 'Normal',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get litePetFacts => 'Recuerdos a largo plazo';
+
+  @override
+  String get litePetAddFact => 'Añadir un recuerdo';
+
+  @override
+  String get litePetMemoryEmpty => 'Aún no hay registros';
+
+  @override
+  String get litePetMemoryFailure => 'No se pudo completar la operación de memoria de la mascota.';
+
+  @override
+  String get litePetExport => 'Exportar copia de la mascota';
+
+  @override
+  String get litePetExportDone => 'Copia de la mascota guardada.';
+
+  @override
+  String get litePetExportDetail =>
+      'La copia incluye la personalidad, las conversaciones, los recuerdos y las interacciones. No está cifrada; guárdala en un lugar privado.';
+
+  @override
+  String get litePetRestore => 'Restaurar copia de la mascota';
+
+  @override
+  String get litePetRestoreDone => 'Copia de la mascota restaurada.';
+
+  @override
+  String get litePetRestoreDetail =>
+      'Se reemplazarán la personalidad y los recuerdos actuales de la mascota. Las conversaciones normales y los demás datos de la aplicación no cambiarán.';
+
+  @override
+  String get litePetBackupEntry => 'Copia de la memoria de la mascota';
+
+  @override
+  String get litePetBackupEntryDetail =>
+      'Exporta o restaura la memoria de la mascota por separado de los ajustes y las conversaciones normales.';
+
+  @override
+  String get litePetClear => 'Borrar la memoria de la mascota';
+
+  @override
+  String get litePetClearDetail =>
+      '¿Borrar las conversaciones, los recuerdos a largo plazo y las interacciones de la mascota, y restablecer su estado de ánimo? Se conservarán la personalidad y las conversaciones normales.';
+
+  @override
   String get liveThinking => 'Pensando';
 
   @override
