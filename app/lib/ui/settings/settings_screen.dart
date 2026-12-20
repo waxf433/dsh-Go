@@ -34,6 +34,7 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'about_page.dart';
 import 'backup_restore_page.dart';
+import 'index/spot_anchor.dart' show SpotFocus;
 import 'settings_widgets.dart';
 import 'system_access_page.dart';
 import 'voice_settings_page.dart';
@@ -47,7 +48,19 @@ abstract final class SettingsHues {
 }
 
 class SettingsScreen extends ConsumerWidget {
-  const SettingsScreen({super.key});
+  const SettingsScreen({super.key, this.initialSection});
+
+  /// A deep link can focus a section that still has a row in the lite hub.
+  final String? initialSection;
+
+  String? get _initialSpot => switch (initialSection) {
+    'ai' => SettingsIndex.entry(SettingsPageId.models).id,
+    'phone' || 'abilities' when !isDesktop => SettingsIndex.entry(SettingsPageId.systemAccess).id,
+    'appearance' => SettingsIndex.entry(SettingsPageId.pets).id,
+    'general' || 'system' || 'hosts' => SettingsIndex.entry(SettingsPageId.backupRestore).id,
+    'help' => SettingsIndex.entry(SettingsPageId.about).id,
+    _ => null,
+  };
 
   void _push(BuildContext context, Widget page) =>
       Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
@@ -212,13 +225,15 @@ class SettingsScreen extends ConsumerWidget {
         : page;
     // Reads which plugins sit where when the engine hasn't said yet; outside
     // the list, so it is built at once and never part of its layout.
-    return Stack(
+    final stack = Stack(
       fit: StackFit.expand,
       children: [
         themedPage,
         const Positioned(left: 0, top: 0, child: SeatProbe()),
       ],
     );
+    final target = _initialSpot;
+    return target == null ? stack : SpotFocus(target: target, child: stack);
   }
 
   /// 权限's value: the default for new conversations, and whether it is one

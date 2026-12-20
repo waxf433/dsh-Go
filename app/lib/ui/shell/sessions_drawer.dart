@@ -48,6 +48,7 @@ import '../engine/root_maintenance_banner.dart';
 import '../onboarding/local_install.dart';
 import '../pets/pet_settings_page.dart';
 import '../modes/mode_switch.dart';
+import '../plugins/native/native_drawer_seams.dart' show NativeDrawerShortcuts;
 import '../plugins/native/native_taps.dart' show nativeControlKey, nativeWorkOfProvider, runNativeAction;
 import '../safe_mode/engine_failure_card.dart';
 import '../safe_mode/safe_mode_banner.dart';
@@ -211,6 +212,7 @@ class SessionsDrawer extends ConsumerWidget {
             Future<void>.delayed(AppMotion.slow, onClose);
           },
         ),
+      if (!selecting) NativeDrawerShortcuts(onClose: onClose),
       // The workspace switcher (once the host's workspace list has
       // arrived) and the list's options, then the status filters. With no
       // switcher the options sit beside the search bar instead of alone on an
