@@ -19,6 +19,7 @@ import 'package:dsh_app/companion/companion_state.dart';
 import 'package:dsh_app/companion/companion_voice.dart';
 import 'package:dsh_app/companion/companion_voice_source.dart';
 import 'package:dsh_app/pets/overlay_channel.dart';
+import 'package:dsh_app/pets/pet_prefs.dart';
 import 'package:dsh_app/speech/deepseek_speech.dart';
 import 'package:dsh_app/speech/speech_settings.dart';
 import 'package:dsh_app/state/android_features.dart' show operatingSystemProvider;
@@ -1237,7 +1238,7 @@ void main() {
     }
   });
 
-  Future<void> checkFloatingReply(String mark) async {
+  Future<void> checkFloatingReply(String mark, {PetVoiceBubbleLifetime lifetime = PetVoiceBubbleLifetime.seconds10}) async {
     SharedPreferences.setMockInitialValues({});
     FlutterSecureStorage.setMockInitialValues({});
     final root = await Directory.systemTemp.createTemp('float-answer-once-');
@@ -1248,6 +1249,7 @@ void main() {
     );
     const answer = '我在呢，刚才那段我也看到了。';
     final bubbles = <({String id, String text})>[];
+    final bubbleArgs = <Map>[];
     final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     const overlayChannel = MethodChannel('dsh/pet_overlay');
     const voiceChannel = MethodChannel('dsh/companion_voice');
@@ -1258,6 +1260,7 @@ void main() {
     messenger.setMockMethodCallHandler(overlayChannel, (call) async {
       if (call.method == 'companionLine') {
         final args = call.arguments! as Map;
+        bubbleArgs.add(args);
         bubbles.add((id: args['id']! as String, text: args['text']! as String));
         return true;
       }
@@ -1327,6 +1330,7 @@ void main() {
 
     try {
       await container.read(companionResidencyProvider.notifier).refresh();
+      await container.read(petPrefsProvider.notifier).setVoiceBubbleLifetime(lifetime);
       await owner.submit(''); // Wait for the real resident to open.
       agent.addListener(onFinished);
       expect(await owner.submit('你在吗', fromFloat: true), isTrue);
@@ -1339,6 +1343,11 @@ void main() {
       final firstShown = completed.first;
       expect(completed.map((bubble) => bubble.text).toSet(), {answer});
       expect(completed.map((bubble) => bubble.id).toSet(), {firstShown.id});
+      final replyArgs = bubbleArgs.where((args) => args['id'] == firstShown.id).toList();
+      expect(replyArgs.any((args) => args['streaming'] == true), isTrue);
+      expect(replyArgs.last['streaming'], isFalse);
+      expect(replyArgs.every((args) => args['speaking'] == false), isTrue);
+      expect(replyArgs.map((args) => args['closeAfterSeconds']).toSet(), {lifetime.seconds});
       final before = bubbles.length;
 
       await owner.screen.refresh();
@@ -1401,6 +1410,8 @@ void main() {
   }
 
   test('her answer in the floating chat is not shown again while she looks at the screen', () => checkFloatingReply(''));
+  test('floating reply carries the never-close preference through streaming settlement',
+      () => checkFloatingReply('', lifetime: PetVoiceBubbleLifetime.noAutoClose));
   for (final (kind, mark) in [('emotion', '[表情:开心]'), ('action', '[动作:点头]')]) {
     test('the Android floating Light reply hides its $kind mark on first display and reopening',
         () => checkFloatingReply(mark));

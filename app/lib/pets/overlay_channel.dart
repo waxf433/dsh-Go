@@ -257,11 +257,15 @@ class PetOverlayChannel {
     }
   }
 
+  /// Streaming and speech hold independently; the lifetime starts once both
+  /// settle. Zero keeps the line until replacement or explicit dismissal.
   Future<bool> presentCompanion({
     required String id,
     required String text,
     String emotion = 'neutral',
     bool speaking = false,
+    bool streaming = false,
+    int closeAfterSeconds = 10,
     int? noticeEpoch,
   }) async {
     try {
@@ -270,6 +274,8 @@ class PetOverlayChannel {
             'text': text,
             'emotion': emotion,
             'speaking': speaking,
+            'streaming': streaming,
+            'closeAfterSeconds': closeAfterSeconds,
             'noticeEpoch': ?noticeEpoch,
           }) ??
           false;

@@ -263,11 +263,13 @@ app/assets/pets/<id>/<anim>.png     # 序列帧图，默认单行横条；帧多
     "wakeMs": 1500
   },
   "reactions": {"tapLeft": "react-left", "tapRight": "react-right",
-                "tickle": "react-double", "drag": "react-drag"},
+                 "tickle": "react-double", "drag": "react-drag"},
   "roam": {"anim": "roam-hop", "faces": "left"},
   "sleep": {"afterMs": 60000}
 }
 ```
+
+Schema 1 的 `reactions` 是开放映射，可选 `throw`（甩出）、`land`（落地）、`pet`（抚摸）、`angry`（生气）等名称不需要升级 schema。导入校验保留名称并检查动作引用；未提供的反应由调用方回退，不要求旧包补帧。名称可被保存不代表当前各端都已实现对应手势。
 
 字段说明（相对规格新增或改动的字段标 ★）：
 

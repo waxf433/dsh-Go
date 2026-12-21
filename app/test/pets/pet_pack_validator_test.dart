@@ -223,6 +223,21 @@ void main() {
     expect(back.json['reactions'], {'tickle': 'look', 'tickle2': 'idle'}, reason: 'a plain schema-1 import keeps them');
   });
 
+  test('extended behavior reactions survive local import and market normalization', () {
+    final pack = packJson()..addAll({
+      'source': 'original art',
+      'reactions': {'throw': 'idle', 'land': 'idle', 'pet': 'idle', 'angry': 'idle'},
+    });
+    for (final profile in PetValidationProfile.values) {
+      final checked = PetPackValidator.validateParts(pack, {'idle.png': png(32, 16)}, profile: profile);
+      for (final name in ['throw', 'land', 'pet', 'angry']) {
+        expect(checked.pack.reaction(name)?.name, 'idle');
+        expect(checked.json['reactions'], containsPair(name, 'idle'));
+      }
+      expect(() => PetPackValidator.validateParts(checked.json, checked.sheets), returnsNormally);
+    }
+  });
+
   test('market canonicalization and Float32 operands match Android', () {
     final pack = onePixelPack()..addAll({'author': 'A', 'license': 'CC0', 'source': 'original art', 'scale': 16777219});
     animation(pack).addAll({

@@ -408,7 +408,8 @@ internal object PetOverlay {
     }
 
     /** A real window acknowledgement, never an enqueue-as-shown receipt. */
-    fun companionLine(id: String?, text: String?, emotion: String?, speaking: Boolean): Boolean {
+    fun companionLine(id: String?, text: String?, emotion: String?, speaking: Boolean,
+                      streaming: Boolean = false, closeAfterSeconds: Int = 10): Boolean {
         if (!companionResident || machine.appForeground || capture.inFlight || petView?.isAttachedToWindow != true ||
             !systemShown || !interactive()) return false
         // One bubble per reply: a streaming reply's later words go into the bubble already out.
@@ -427,7 +428,6 @@ internal object PetOverlay {
         // Put away during this reply: its later words stay tucked with her; a new reply brings her out.
         if (tucking.keeps(key)) return false
         val previous = companionBubble
-        val readMs = companionReadMs(words, screen = id?.startsWith("screen:") == true)
         // The read and fade callbacks own this local line, including while the wall clock changes.
         companionBubble = PetBubble(key, "companion", words, companionName, null, null, untilMs = Long.MAX_VALUE)
         evaluate()
@@ -442,8 +442,9 @@ internal object PetOverlay {
         // Words arriving while her last line fades out keep it up.
         if (companionFading) bubbleView?.let { it.animate().cancel(); it.alpha = 1f }
         react(id, emotion, words.length, speaking)
-        stopCompanionExpiry()
-        main.postDelayed(companionExpiry, readMs)
+        if (previous?.id != key) companionLifetime.speech(false)
+        companionLifetime.line(key, streaming, speaking, closeAfterSeconds)
+        scheduleCompanionExpiry()
         return true
     }
 
@@ -455,12 +456,13 @@ internal object PetOverlay {
         }
     }
 
-    /**
-     * Long enough to read her line: about five characters a second over a 5 s glance, 40 s at most;
-     * at least 15 s for a reply, 8 s for a word about the screen, which the next one soon follows.
-     */
-    private fun companionReadMs(words: String, screen: Boolean) =
-        (5_000L + 200L * words.codePointCount(0, words.length)).coerceIn(if (screen) 8_000L else 15_000L, 40_000L)
+    private val companionLifetime = CompanionBubbleLifetime()
+
+    private fun scheduleCompanionExpiry() {
+        if (companionFading) bubbleView?.let { it.animate().cancel(); it.alpha = 1f }
+        stopCompanionExpiry()
+        companionLifetime.delayMs?.let { main.postDelayed(companionExpiry, it) }
+    }
 
     /** Her line fades out, then goes; she stays lit a while after, not dimmed the moment it ends. */
     private var companionFading = false
@@ -492,12 +494,18 @@ internal object PetOverlay {
     fun companionSpeech(id: String?, chars: Int, speaking: Boolean) {
         val inChat = askCompanion && askView?.hasLine("companion:${id.orEmpty()}") == true
         val inBubble = companionBubble?.id == bubbleId && bubbleView?.isAttachedToWindow == true
-        if (!companionResident || id != companionDisplayedId || !(inChat || inBubble) || !interactive() ||
-            machine.appForeground) return
+        if (!companionResident || id != companionDisplayedId || !(inChat || inBubble)) return
+        // A screen lock can stop speech too: release its hold even while body animation is paused.
+        if (inBubble && companionLifetime.speaking != speaking) {
+            companionLifetime.speech(speaking)
+            scheduleCompanionExpiry()
+        }
+        if (!interactive() || machine.appForeground) return
         companionView?.speech(chars.coerceAtLeast(0), speaking)
     }
 
     fun clearCompanion() {
+        stopCompanionExpiry()
         companionBubble = null
         companionDisplayedId = null
         companionView?.speech(0, false)

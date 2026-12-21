@@ -16,6 +16,36 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('PetOverlayChannel', () {
+    test('companion lifetime carries explicit stream hold and never-close independently of speech', () async {
+      final calls = <MethodCall>[];
+      const method = MethodChannel('dsh/pet_overlay');
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(method, (call) async {
+        calls.add(call);
+        return true;
+      });
+      addTearDown(
+        () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(method, null),
+      );
+      final channel = PetOverlayChannel();
+      expect(
+        await channel.presentCompanion(id: 'reply', text: 'partial', streaming: true, closeAfterSeconds: 0),
+        isTrue,
+      );
+      expect(calls.last.arguments, {
+        'id': 'reply',
+        'text': 'partial',
+        'emotion': 'neutral',
+        'speaking': false,
+        'streaming': true,
+        'closeAfterSeconds': 0,
+      });
+      await channel.presentCompanion(id: 'reply', text: 'settled');
+      expect((calls.last.arguments as Map)['streaming'], isFalse);
+      expect((calls.last.arguments as Map)['closeAfterSeconds'], 10);
+      await channel.companionSpeech(id: 'reply', chars: 0, speaking: false);
+      expect(calls.last.method, 'companionSpeech');
+    });
+
     test('push sends the PetState map as interface.md has it', () async {
       final native = FakeOverlayNative()..install();
       final state = PetState(

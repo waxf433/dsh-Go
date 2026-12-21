@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 
 import '../l10n/l10n.dart';
 import '../pets/overlay_channel.dart';
+import '../pets/pet_prefs.dart';
 import '../speech/speech_settings.dart' show companionEffectiveVoiceProvider;
 
 import '../state/android_features.dart' show operatingSystemProvider;
@@ -331,6 +332,7 @@ class CompanionAlwaysOnOwner {
       _spokenReplies.remove(_spokenReplies.first);
     }
     final generation = _voiceGeneration;
+    final streaming = agent.replyRunning;
     if (resident != null && line.isNotEmpty && (fresh || steps > 0)) {
       unawaited(
         resident.deliverReply(reply, raw, (noticeEpoch) async {
@@ -339,6 +341,7 @@ class CompanionAlwaysOnOwner {
             text: line,
             emotion: parsed?.marks.where((m) => m.kind == CompanionMarkKind.emotion).lastOrNull?.name ?? 'neutral',
             speak: speak,
+            streaming: streaming,
             noticeEpoch: noticeEpoch,
           );
           // Phone work mostly hides her floating self: her words are heard all the same.
@@ -475,6 +478,7 @@ class CompanionAlwaysOnOwner {
     required String text,
     required String emotion,
     required bool speak,
+    bool streaming = false,
     int? noticeEpoch,
     bool ambient = false,
   }) async {
@@ -484,6 +488,8 @@ class CompanionAlwaysOnOwner {
       text: text,
       emotion: emotion,
       speaking: false,
+      streaming: streaming,
+      closeAfterSeconds: ref.read(petPrefsProvider).voiceBubbleSeconds,
       noticeEpoch: noticeEpoch,
     );
     // Notice-derived words stay on the already-authorized text surface. A
@@ -563,7 +569,11 @@ class CompanionAlwaysOnOwner {
         );
       case CompanionVoiceEventType.done || CompanionVoiceEventType.stopped || CompanionVoiceEventType.error:
         _voices.remove(event.id);
-        unawaited(overlay.companionSpeech(id: line.bubble, chars: 0, speaking: false));
+        unawaited(overlay.companionSpeech(
+          id: line.bubble,
+          chars: 0,
+          speaking: _voices.values.any((other) => other.bubble == line.bubble),
+        ));
       case CompanionVoiceEventType.fallback:
         break;
     }
@@ -605,7 +615,6 @@ class _ResidentUi
   bool get presentationAvailable => owner.active && owner.ref.read(petOverlayProvider).showing;
   @override
   Future<bool> presentLine({required String id, required String text, required String emotion, required bool speak}) {
-    // Android gives screen bubbles a shorter minimum reading time than replies.
     final bubble = id.startsWith('screen-quip:') || id.startsWith('screen-aside:')
         ? id.replaceFirst('screen-', 'screen:')
         : id;

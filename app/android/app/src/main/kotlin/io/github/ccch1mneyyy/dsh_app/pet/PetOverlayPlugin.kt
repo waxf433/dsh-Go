@@ -131,7 +131,9 @@ class PetOverlayPlugin : FlutterPlugin, ActivityAware {
                 }
                 result.success(PetOverlay.companionLine(
                     call.argument<String>("id"), call.argument<String>("text"), call.argument<String>("emotion"),
-                    call.argument<Boolean>("speaking") == true))
+                    call.argument<Boolean>("speaking") == true,
+                    call.argument<Boolean>("streaming") == true,
+                    call.argument<Number>("closeAfterSeconds")?.toInt() ?: 10))
             }
             "companionSpeech" -> {
                 PetOverlay.companionSpeech(call.argument<String>("id"),
