@@ -37,6 +37,7 @@ void main() {
       pet.addMemory('  喜欢鲸鱼  '),
       pet.addMemory('喜欢鲸鱼'),
       pet.recordInteraction(LitePetInteractionKind.wake),
+      pet.recordInteraction(LitePetInteractionKind.proactive),
       pet.setMood(LitePetMood.happy),
     ]);
     expect(() => pet.history.clear(), throwsUnsupportedError);
@@ -55,8 +56,8 @@ void main() {
     expect(pet.history.map((item) => item.at), [now, now]);
     expect(pet.memories.single.text, '喜欢鲸鱼');
     expect(pet.memories.single.at, now);
-    expect(pet.interactions.single.kind, LitePetInteractionKind.wake);
-    expect(pet.interactions.single.at, now);
+    expect(pet.interactions.map((item) => item.kind), [LitePetInteractionKind.wake, LitePetInteractionKind.proactive]);
+    expect(pet.interactions.map((item) => item.at), [now, now]);
     expect(pet.mood, LitePetMood.happy);
 
     final removed = pet.memories.single.id;

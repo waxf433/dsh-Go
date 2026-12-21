@@ -31,13 +31,16 @@ final litePetReplyProvider = Provider<LitePetReply>((ref) {
     final apiKey = await ref.read(litePetApiSecretStoreProvider).read();
     if (!ref.mounted || isCancelled) return;
     final apiConfigured = LitePetToolRuntime.profileComplete(prefs, apiKey);
+    if (!apiConfigured && prompt.requiresApiProfile) throw const LitePetReplyUnavailable();
     if (apiConfigured) {
-      final executor = ref.read(litePetCapabilityExecutorProvider) ?? ref.read(litePetPhoneExecutorProvider);
+      final executor = prompt.toolsForbidden
+          ? null
+          : ref.read(litePetCapabilityExecutorProvider) ?? ref.read(litePetPhoneExecutorProvider);
       if (executor is LitePetCapabilityCatalogLoader) {
         await (executor as LitePetCapabilityCatalogLoader).loadCatalog();
       }
       if (!ref.mounted || isCancelled) return;
-      final allowTools = LitePetToolRuntime.availableTools(prefs, executor).isNotEmpty;
+      final allowTools = !prompt.toolsForbidden && LitePetToolRuntime.availableTools(prefs, executor).isNotEmpty;
       try {
         await LitePetToolRuntime().reply(
           readPrefs: () => ref.read(petPrefsProvider),
@@ -53,6 +56,7 @@ final litePetReplyProvider = Provider<LitePetReply>((ref) {
           onEvent: (event) {
             if (ref.mounted && !isCancelled) prompt.eventSink?.call(event);
           },
+          allowTools: !prompt.toolsForbidden,
           source: prompt.toolSource,
         );
         return;
@@ -111,7 +115,9 @@ class LitePetReplyUnavailable implements Exception {
 
 class LitePetPrompt {
   LitePetPrompt(LitePetMemory memory, LitePetMessage current, {bool allowTools = false, this.toolSource})
-    : _allowTools = allowTools {
+    : _allowTools = allowTools,
+      toolsForbidden = false,
+      requiresApiProfile = false {
     final persona = memory.persona;
     final facts = memory.memories;
     final messages = memory.history;
@@ -129,9 +135,19 @@ Saved pet memories (JSON): ${jsonEncode(facts.skip(max(0, facts.length - 8)).map
     ]);
   }
 
+  /// A spontaneous line is built from the caller's pet-only context and never
+  /// borrows a normal session or capability source.
+  LitePetPrompt.proactive({required this.system, required this.lines})
+    : _allowTools = false,
+      toolsForbidden = true,
+      requiresApiProfile = true,
+      toolSource = null;
+
   late final String system;
   late final List<CompanionLine> lines;
   final bool _allowTools;
+  final bool toolsForbidden;
+  final bool requiresApiProfile;
   final LitePetToolSource? toolSource;
   void Function(LitePetReplyEvent)? eventSink;
 

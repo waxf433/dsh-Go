@@ -49,7 +49,7 @@ class LitePetPersona {
 
 enum LitePetRole { user, pet }
 
-enum LitePetInteractionKind { tap, pet, wake, chat }
+enum LitePetInteractionKind { tap, pet, wake, chat, proactive }
 
 /// Relationship mood, not the existing sprite animation/activity state.
 enum LitePetMood { calm, happy, sleepy }

@@ -109,6 +109,44 @@ class PetBubbleView extends StatelessWidget {
   }
 }
 
+/// An unprompted pet line has no conversation target and never opens a chat.
+class PetSpeechBubbleView extends StatelessWidget {
+  const PetSpeechBubbleView({super.key, required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Semantics(
+      container: true,
+      liveRegion: true,
+      label: text,
+      excludeSemantics: true,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: PetBubbleMetrics.maxWidth),
+        child: GlassSurface(
+          tier: GlassTier.chrome,
+          stadium: true,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: PetBubbleMetrics.pad, vertical: 8),
+            child: Text(
+              text,
+              style: theme.textTheme.labelMedium!.copyWith(
+                color: theme.colorScheme.onSurface,
+                fontWeight: FontWeight.w600,
+                height: 1.3,
+              ),
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// The bubble coming and going: rises out of the pet's head (scale from its
 /// bottom centre + fade), fades when it goes. Instant without animations.
 class PetBubbleSwitcher extends StatelessWidget {

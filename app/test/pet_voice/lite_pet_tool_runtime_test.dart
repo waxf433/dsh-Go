@@ -170,6 +170,40 @@ void main() {
     expect(events, [LitePetReplyEventKind.toolStarted, LitePetReplyEventKind.toolFinished]);
   });
 
+  test('no-tools reply mode does not advertise or load capabilities', () async {
+    final executor = _Executor();
+    final requests = <Map<String, Object?>>[];
+    final runtime = LitePetToolRuntime(
+      clientFactory: () => _MockStreamClient((request) async {
+        requests.add(jsonDecode((request as http.Request).body) as Map<String, Object?>);
+        return _stream(_textReply('你好'));
+      }),
+    );
+    const prefs = PetPrefs(
+      apiKind: PetApiKind.anthropicCompatible,
+      apiBaseUrl: 'https://pet.example/v1',
+      apiModel: 'pet-model',
+      allowAppLaunch: true,
+    );
+
+    await runtime.reply(
+      readPrefs: () => prefs,
+      apiKey: 'pet-secret',
+      executor: executor,
+      system: 'Pet.',
+      lines: const [CompanionLine.user('hello')],
+      cancellation: Completer<void>().future,
+      cancelled: () => false,
+      onText: (_) {},
+      onEvent: (_) {},
+      allowTools: false,
+    );
+
+    expect(executor.askedFor, isNull);
+    expect(executor.calls, isEmpty);
+    expect(requests.single['tools'], isNull);
+  });
+
   test('incomplete pet profile cannot turn on tools', () {
     const prefs = PetPrefs(apiBaseUrl: 'https://pet.example/v1', apiModel: 'pet-model', allowAppLaunch: true);
     expect(LitePetToolRuntime.profileComplete(prefs, null), isFalse);

@@ -14,6 +14,7 @@ import 'state/phone_operator_state.dart' show phoneOperatorBridgeProvider;
 import 'pets/pet_overlay_bridge.dart' show petOverlayBridgeProvider;
 import 'pets/pet_sheets.dart';
 import 'pet_voice/pet_voice.dart' show petVoiceOwnerProvider;
+import 'pet_voice/lite_pet_proactive_owner.dart' show litePetProactiveOwnerProvider;
 import 'l10n/l10n.dart';
 import 'performance/performance_state.dart';
 import 'performance/refresh_rate.dart';
@@ -261,6 +262,7 @@ class _DshAppState extends ConsumerState<DshApp> with WidgetsBindingObserver {
       ref.watch(phoneOperatorBridgeProvider);
       ref.watch(localRootSyncProvider);
     }
+    ref.watch(litePetProactiveOwnerProvider);
     if (Platform.isAndroid || Platform.operatingSystem == 'ohos') {
       ref.listen(execHostBridgeStatusProvider, (_, _) {});
     }

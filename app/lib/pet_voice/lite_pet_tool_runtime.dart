@@ -110,6 +110,7 @@ class LitePetToolRuntime {
     required bool Function() cancelled,
     required void Function(String) onText,
     required void Function(LitePetReplyEvent) onEvent,
+    bool allowTools = true,
     LitePetToolSource? source,
   }) async {
     final prefs = readPrefs();
@@ -128,10 +129,10 @@ class LitePetToolRuntime {
       model: prefs.apiModel,
       apiKey: apiKey,
     );
-    if (executor is LitePetCapabilityCatalogLoader) {
+    if (allowTools && executor is LitePetCapabilityCatalogLoader) {
       await (executor as LitePetCapabilityCatalogLoader).loadCatalog();
     }
-    final tools = availableTools(readPrefs(), executor);
+    final tools = allowTools ? availableTools(readPrefs(), executor) : const <LitePetCapability>[];
     final runExecutor = executor is LitePetCapabilityRunBinder && source != null
         ? (executor as LitePetCapabilityRunBinder).bindRun(
             source,

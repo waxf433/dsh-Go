@@ -30,6 +30,7 @@ import '../../pets/pet_sheets.dart';
 import '../../pets/pet_signals.dart';
 import '../../pets/pet_state.dart';
 import '../../pet_voice/pet_voice_state.dart';
+import '../../pet_voice/lite_pet_proactive_owner.dart' show litePetProactiveBubbleProvider;
 import '../../state/chat_state.dart';
 import '../../state/hosts_state.dart';
 import '../../state/sessions_state.dart';
@@ -1183,6 +1184,7 @@ class PetLayerState extends ConsumerState<PetLayer> with TickerProviderStateMixi
     );
 
     final bubble = shown && !_dragging ? pet.bubble : null;
+    final proactive = bubble == null && shown && !_dragging ? ref.watch(litePetProactiveBubbleProvider) : null;
     const room = 160.0;
     // Over the head, and over what the state holds up (Deepy's 「!」, a
     // thought cloud): the higher of the body and the state's own art.
@@ -1205,9 +1207,8 @@ class PetLayerState extends ConsumerState<PetLayer> with TickerProviderStateMixi
         child: CustomSingleChildLayout(
           delegate: _BubbleLayout(centre),
           child: PetBubbleSwitcher(
-            child: bubble == null
-                ? null
-                : _Swipe(
+            child: bubble != null
+                ? _Swipe(
                     key: ValueKey(bubble.id),
                     onSwipeUp: () => ref.read(petMoodProvider(PetScope.global).notifier).dismissBubble(bubble.id),
                     child: PetBubbleView(
@@ -1216,7 +1217,10 @@ class PetLayerState extends ConsumerState<PetLayer> with TickerProviderStateMixi
                         ref.read(petMoodProvider(PetScope.global).notifier).dismissBubble(bubble.id);
                       },
                     ),
-                  ),
+                  )
+                : proactive == null
+                ? null
+                : PetSpeechBubbleView(key: ValueKey(proactive.id), text: proactive.text),
           ),
         ),
       ),
