@@ -763,7 +763,8 @@ class PhoneControl private constructor(private val app: Context) : PhoneEnv, Con
     /** Local Agent transport; the original managed admission/Core/Gate stay authoritative. */
     internal fun companionPhoneCall(caller: PhoneCaller, name: String, args: Map<String, Any?>,
                                     expectedEpoch: Long, domain: PhoneTaskSessions.CompanionDomain, isCurrent: () -> Boolean,
-                                    onStepReady: (String, () -> Unit) -> Unit): PhoneCallWork {
+                                    onStepReady: (String, () -> Unit) -> Unit,
+                                    petShellScope: PetShellRunScope? = null): PhoneCallWork {
         val admission = synchronized(companionRunLock) {
             if (companionRunEpoch != expectedEpoch) return PhoneCallWork({
                 McpServer.result(caller.callId, McpServer.toolResult(trace.call(null, caller, name, SystemClock.elapsedRealtime()) {
@@ -771,7 +772,7 @@ class PhoneControl private constructor(private val app: Context) : PhoneEnv, Con
                 }))
             })
             companionAdmission.set(true)
-            try { sessions.admitFrom(caller, companionDomain = domain) } finally { companionAdmission.remove() }
+            try { sessions.admitFrom(caller, companionDomain = domain, petShellScope = petShellScope) } finally { companionAdmission.remove() }
         }
         val commit = PhoneReplyCommit()
         return PhoneCallWork(
@@ -1514,8 +1515,8 @@ class PhoneControl private constructor(private val app: Context) : PhoneEnv, Con
 
     override fun system(): SystemApi = system
 
-    override fun androidShell(): PhoneShellExecutor = PhoneShellExecutor { ownerId, command, timeoutMs, live, confirm ->
-        shell.execute(ownerId, command, timeoutMs, live, confirm)
+    override fun androidShell(): PhoneShellExecutor = PhoneShellExecutor { ownerId, command, timeoutMs, live, onInvalidated, confirm ->
+        shell.execute(ownerId, command, timeoutMs, live, onInvalidated, confirm)
     }
 
     override fun zone(): ZoneId = ZoneId.systemDefault()

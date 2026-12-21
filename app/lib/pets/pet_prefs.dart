@@ -44,6 +44,8 @@ enum PetVoiceBubbleLifetime {
 
 enum PetProactiveFrequency { low, normal, high }
 
+enum PetApiKind { openAiCompatible, anthropicCompatible }
+
 /// 「取景」 for the companion in the overlay, as the stage reads `floatZoom`
 /// and `floatY` (app/assets/companion/stage.js): her model stands 2 tall
 /// around 0, the camera looks at `y` and magnifies by `zoom`.
@@ -85,6 +87,12 @@ class PetPrefs {
     this.proactiveFrequency = PetProactiveFrequency.normal,
     this.quietStartMinutes = 23 * 60,
     this.quietEndMinutes = 7 * 60,
+    this.apiKind = PetApiKind.openAiCompatible,
+    this.apiBaseUrl = '',
+    this.apiModel = '',
+    this.allowAppLaunch = false,
+    this.allowPhoneActions = false,
+    this.allowLocalTerminal = false,
     this.loaded = false,
   });
 
@@ -126,6 +134,12 @@ class PetPrefs {
   final PetProactiveFrequency proactiveFrequency;
   final int quietStartMinutes;
   final int quietEndMinutes;
+  final PetApiKind apiKind;
+  final String apiBaseUrl;
+  final String apiModel;
+  final bool allowAppLaunch;
+  final bool allowPhoneActions;
+  final bool allowLocalTerminal;
   final bool loaded;
 
   bool get enabled => packId != noPetId;
@@ -152,6 +166,12 @@ class PetPrefs {
     PetProactiveFrequency? proactiveFrequency,
     int? quietStartMinutes,
     int? quietEndMinutes,
+    PetApiKind? apiKind,
+    String? apiBaseUrl,
+    String? apiModel,
+    bool? allowAppLaunch,
+    bool? allowPhoneActions,
+    bool? allowLocalTerminal,
     bool? loaded,
   }) => PetPrefs(
     packId: packId ?? this.packId,
@@ -172,6 +192,12 @@ class PetPrefs {
     proactiveFrequency: proactiveFrequency ?? this.proactiveFrequency,
     quietStartMinutes: quietStartMinutes ?? this.quietStartMinutes,
     quietEndMinutes: quietEndMinutes ?? this.quietEndMinutes,
+    apiKind: apiKind ?? this.apiKind,
+    apiBaseUrl: apiBaseUrl ?? this.apiBaseUrl,
+    apiModel: apiModel ?? this.apiModel,
+    allowAppLaunch: allowAppLaunch ?? this.allowAppLaunch,
+    allowPhoneActions: allowPhoneActions ?? this.allowPhoneActions,
+    allowLocalTerminal: allowLocalTerminal ?? this.allowLocalTerminal,
     loaded: loaded ?? this.loaded,
   );
 
@@ -196,10 +222,16 @@ class PetPrefs {
       other.proactiveFrequency == proactiveFrequency &&
       other.quietStartMinutes == quietStartMinutes &&
       other.quietEndMinutes == quietEndMinutes &&
+      other.apiKind == apiKind &&
+      other.apiBaseUrl == apiBaseUrl &&
+      other.apiModel == apiModel &&
+      other.allowAppLaunch == allowAppLaunch &&
+      other.allowPhoneActions == allowPhoneActions &&
+      other.allowLocalTerminal == allowLocalTerminal &&
       other.loaded == loaded;
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     packId,
     packExplicit,
     size,
@@ -218,8 +250,14 @@ class PetPrefs {
     proactiveFrequency,
     quietStartMinutes,
     quietEndMinutes,
+    apiKind,
+    apiBaseUrl,
+    apiModel,
+    allowAppLaunch,
+    allowPhoneActions,
+    allowLocalTerminal,
     loaded,
-  );
+  ]);
 }
 
 class PetPrefsController extends Notifier<PetPrefs> {
@@ -240,6 +278,12 @@ class PetPrefsController extends Notifier<PetPrefs> {
     proactiveFrequency: 'pet.proactive_frequency',
     quietStart: 'pet.proactive_quiet_start',
     quietEnd: 'pet.proactive_quiet_end',
+    apiKind: 'pet.api_kind',
+    apiBaseUrl: 'pet.api_base_url',
+    apiModel: 'pet.api_model',
+    allowAppLaunch: 'pet.capability.app_launch',
+    allowPhoneActions: 'pet.capability.phone_actions',
+    allowLocalTerminal: 'pet.capability.local_terminal',
   );
 
   late Future<void> _loaded;
@@ -314,6 +358,12 @@ class PetPrefsController extends Notifier<PetPrefs> {
             PetProactiveFrequency.normal,
         quietStartMinutes: quietMinute(keys.quietStart, 23 * 60),
         quietEndMinutes: quietMinute(keys.quietEnd, 7 * 60),
+        apiKind: PetApiKind.values.asNameMap()[prefs.getString(keys.apiKind)] ?? PetApiKind.openAiCompatible,
+        apiBaseUrl: prefs.getString(keys.apiBaseUrl) ?? '',
+        apiModel: prefs.getString(keys.apiModel) ?? '',
+        allowAppLaunch: prefs.getBool(keys.allowAppLaunch) ?? false,
+        allowPhoneActions: prefs.getBool(keys.allowPhoneActions) ?? false,
+        allowLocalTerminal: prefs.getBool(keys.allowLocalTerminal) ?? false,
         loaded: true,
       );
     } catch (_) {
@@ -400,6 +450,27 @@ class PetPrefsController extends Notifier<PetPrefs> {
       await p.setInt(keys.quietEnd, end);
     });
   }
+
+  Future<void> setApiProfile({required PetApiKind kind, required String baseUrl, required String model}) => _save(
+    (s) => s.copyWith(apiKind: kind, apiBaseUrl: baseUrl, apiModel: model),
+    (p) async {
+      await p.setString(keys.apiKind, kind.name);
+      await p.setString(keys.apiBaseUrl, baseUrl);
+      await p.setString(keys.apiModel, model);
+    },
+  );
+
+  Future<void> setCapability({required String key, required bool enabled}) => _save((s) => switch (key) {
+    'appLaunch' => s.copyWith(allowAppLaunch: enabled),
+    'phoneActions' => s.copyWith(allowPhoneActions: enabled),
+    'localTerminal' => s.copyWith(allowLocalTerminal: enabled),
+    _ => s,
+  }, (p) => p.setBool(switch (key) {
+    'appLaunch' => keys.allowAppLaunch,
+    'phoneActions' => keys.allowPhoneActions,
+    'localTerminal' => keys.allowLocalTerminal,
+    _ => throw ArgumentError.value(key, 'key'),
+  }, enabled));
 
   Future<void> setOverlayRenderer(PetOverlayRenderer value) =>
       _save((s) => s.copyWith(overlayRenderer: value), (p) => p.setString(keys.renderer, value.name));

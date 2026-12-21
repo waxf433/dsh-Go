@@ -216,6 +216,8 @@ void main() {
     );
     await tester.tap(find.text('打开'));
     await tester.pumpAndSettle();
+    expect(find.text('藏起来 1 小时'), findsNothing);
+    expect(find.text('宠物设置'), findsOneWidget);
     await tester.tap(find.text('换宠物'));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull, reason: 'no overflow');

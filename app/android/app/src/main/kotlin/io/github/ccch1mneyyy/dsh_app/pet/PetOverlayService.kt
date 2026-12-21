@@ -25,10 +25,6 @@ class PetOverlayService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        if (intent?.action == ACTION_SNOOZE) {
-            PetOverlay.snoozeToday()
-            return START_NOT_STICKY
-        }
         ensureChannel(this)
         val n = notification(this)
         try {
@@ -52,7 +48,6 @@ class PetOverlayService : Service() {
     }
 
     companion object {
-        private const val ACTION_SNOOZE = "io.github.ccch1mneyyy.dsh_app.PET_SNOOZE"
         private const val CHANNEL_ID = "dsh-pet"
         private const val NOTIFICATION_ID = 3090
 
@@ -92,18 +87,12 @@ class PetOverlayService : Service() {
                 Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
             )
-            val snooze = PendingIntent.getService(
-                context, NOTIFICATION_ID + 1,
-                Intent(context, PetOverlayService::class.java).setAction(ACTION_SNOOZE),
-                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
-            )
             return Notification.Builder(context, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_stat_dsh)
                 .setContentTitle(AppStrings.APP_NAME)
                 .setContentText(AppStrings.get(context, R.string.pet_running))
                 .setOngoing(true)
                 .setContentIntent(open)
-                .addAction(Notification.Action.Builder(null, AppStrings.get(context, R.string.pet_snooze), snooze).build())
                 .build()
         }
     }

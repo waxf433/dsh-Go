@@ -23,6 +23,7 @@ internal class CompanionPhoneBridge(
     private data class Step(val reply: String, val publish: () -> Unit)
     private class Run(val key: Key, val epoch: Long) {
         @Volatile var retired = false
+        @Volatile var petShellScope: PetShellRunScope? = null
         var pending = 0
         var cleanupDone = false
         var cleanupFailed = false
@@ -33,7 +34,9 @@ internal class CompanionPhoneBridge(
     private val runs = LinkedHashMap<Key, Run>()
     private val ended = HashSet<Key>()
 
-    private fun current(run: Run) = attached() && !run.retired && run.epoch == control.companionPhoneEpoch()
+    private fun isLitePet(key: Key) = key.session.startsWith("companion:lite-pet:")
+    private fun current(run: Run) = attached() && !run.retired && run.epoch == control.companionPhoneEpoch() &&
+        (!isLitePet(run.key) || !control.isLocked())
 
     // The native diagnostics tool explicitly requires an engine caller. This
     // text-only model cannot consume the image required by coordinate actions.
@@ -79,12 +82,17 @@ internal class CompanionPhoneBridge(
         if (!attached() || key in ended || runs.containsKey(key)) {
             result.success(PhonePrompts.unavailable("stale")); return
         }
+        if (isLitePet(key) && control.isLocked()) {
+            result.success(PhonePrompts.unavailable("locked")); return
+        }
         runs.values.filter { !it.retired && it.epoch != control.companionPhoneEpoch() }.toList()
             .forEach { retire(it, true) }
         if (runs.values.any { !it.retired }) {
             result.success(PhonePrompts.unavailable("busy")); return
         }
-        runs[key] = Run(key, control.companionPhoneEpoch())
+        val run = Run(key, control.companionPhoneEpoch())
+        if (isLitePet(key)) run.petShellScope = PetShellRunScope(key.session, key.run) { current(run) }
+        runs[key] = run
         result.success(mapOf("decision" to "allowed-once"))
     }
 
@@ -100,7 +108,10 @@ internal class CompanionPhoneBridge(
             result.success(failure(callId, "手机工具参数不完整，没有执行。")); return // l10n:keep agent error
         }
         if (run == null || !current(run) || key in ended) {
-            result.success(failure(callId, "这一轮已经结束，没有执行手机操作。")); return // l10n:keep agent error
+            val words = if (run != null && isLitePet(key) && control.isLocked())
+                "设备已锁定或屏幕已关闭，没有执行手机操作。"
+            else "这一轮已经结束，没有执行手机操作。"
+            result.success(failure(callId, words)); return // l10n:keep agent error
         }
         if (!run.callIds.add(callId)) {
             result.success(failure(callId, "此调用已经提交过，不能自动重复操作。")); return // l10n:keep agent error
@@ -112,7 +123,8 @@ internal class CompanionPhoneBridge(
             val normalized = Json.parse(Json.write(input)) as Map<String, Any?>
             val arguments = if (name == PhoneToolCatalog.SCREEN) normalized + ("image" to false) else normalized
             control.companionPhoneCall(PhoneCaller(key.session, key.run, callId, 1), name!!, arguments, run.epoch, domain,
-                { current(run) }, { reply, publish -> step.set(Step(reply, publish)) })
+                { current(run) }, { reply, publish -> step.set(Step(reply, publish)) },
+                run.petShellScope.takeIf { name == PhoneToolCatalog.ANDROID_SHELL })
         } catch (_: Exception) {
             result.success(failure(callId, "手机暂时无法接纳这一条，没有重新排队。")); return // l10n:keep agent error
         }
@@ -120,13 +132,18 @@ internal class CompanionPhoneBridge(
         val answered = AtomicBoolean(false)
         fun deliver(reply: String) {
             if (answered.compareAndSet(false, true)) main.post {
+                val stillCurrent = current(run)
                 // Publish only the actual winning reply. A deadline can win
                 // before an abandoned body returns a different success result.
                 val ready = step.getAndSet(null)
-                if (ready != null && current(run) && ready.reply == reply) {
+                if (ready != null && stillCurrent && ready.reply == reply) {
                     try { ready.publish() } catch (_: Exception) { /* Presentation cannot change the tool receipt. */ }
                 }
-                if (attached()) result.success(reply)
+                if (attached()) result.success(
+                    if (isLitePet(run.key) && !stillCurrent)
+                        failure(callId, "设备已锁定或本轮已结束，没有返回手机结果。")
+                    else reply,
+                )
             }
         }
         work.schedule(deadlines, ::deliver)
@@ -156,6 +173,7 @@ internal class CompanionPhoneBridge(
     private fun retire(run: Run, stopped: Boolean) {
         if (run.retired) { finish(run); return }
         run.retired = true
+        run.petShellScope?.revoke()
         ended += run.key
         // Admission is sealed on the MethodChannel thread before any queued
         // call can run. A real stop also invokes the original synchronous stop.

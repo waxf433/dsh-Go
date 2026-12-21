@@ -19579,6 +19579,67 @@ class L10nKo extends L10n {
   String get petActionVoiceStart => '녹음 시작';
 
   @override
+  String get litePetAdvancedApiProfileTitle => '펫 API 설정';
+
+  @override
+  String get litePetAdvancedApiType => 'API 유형';
+
+  @override
+  String get litePetAdvancedApiBaseUrl => 'API 기본 URL';
+
+  @override
+  String get litePetAdvancedModel => '모델';
+
+  @override
+  String get litePetAdvancedApiKeyKeep => 'API 키 (비워 두면 저장된 키 유지)';
+
+  @override
+  String get litePetAdvancedCancel => '취소';
+
+  @override
+  String get litePetAdvancedSave => '저장';
+
+  @override
+  String get litePetAdvancedTitle => '고급 API 및 기능';
+
+  @override
+  String get litePetAdvancedSettingsFoundationHint => '펫은 일반 세션의 모델을 바꾸지 않고 별도의 API 설정과 키를 사용해요.';
+
+  @override
+  String get litePetAdvancedApiProfile => 'API 설정';
+
+  @override
+  String get litePetAdvancedNoModel => '모델을 입력하지 않음';
+
+  @override
+  String get litePetAdvancedApiKey => 'API 키';
+
+  @override
+  String get litePetAdvancedSaved => '저장됨';
+
+  @override
+  String get litePetAdvancedNotSet => '설정 안 됨';
+
+  @override
+  String get litePetAdvancedApiKeyStorageHint => '키는 기기의 보안 저장소에 보관되며 설정 백업에는 포함되지 않아요.';
+
+  @override
+  String get litePetAdvancedClearApiKey => 'API 키 삭제';
+
+  @override
+  String get litePetAdvancedCapabilitiesHint =>
+      '앱 실행과 휴대폰 작업은 Android에서만 제공되며 기존 안전 게이트가 적용돼요. 화면이 꺼지거나 잠기면 중지해요. 로컬 터미널은 기본적으로 꺼져 있고, 켜면 펫 음성 실행마다 시스템 확인을 받아요. Sui/Root 권한만으로 펫 명령이 허용되지는 않아요. 화면을 잠그면 명령이 중지되고, 셸 제공자나 UID가 바뀌면 새 실행을 시작해야 해요.';
+
+  @override
+  String get litePetAdvancedLaunchApps => '앱 실행';
+
+  @override
+  String get litePetAdvancedPhoneActions => '휴대폰 작업';
+
+  @override
+  String get litePetAdvancedLocalTerminal => '로컬 터미널';
+
+  @override
   String get phoneDiagnosticsCollecting => '수집하는 중…';
 
   @override

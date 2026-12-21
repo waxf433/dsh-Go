@@ -191,14 +191,4 @@ object EdgeSnap {
         return BubblePlacement(WindowPos(x, y), bw, tall, along(bw, body.centerX - x, tailInset), Tail.UP)
     }
 
-    /** Centre of the 「×」 target shown at the bottom middle while dragging. */
-    fun dismissCenter(area: SafeArea, size: Int, gap: Int): WindowPos =
-        WindowPos(area.left + (area.screenW - area.left - area.right) / 2, area.screenH - area.bottom - gap - size / 2)
-
-    /** Whether a window at [pos] (size [w]×[h]) is over the target: its centre within [radius] of the target's. */
-    fun overDismiss(pos: WindowPos, w: Int, h: Int, target: WindowPos, radius: Int): Boolean {
-        val dx = (pos.x + w / 2 - target.x).toLong()
-        val dy = (pos.y + h / 2 - target.y).toLong()
-        return dx * dx + dy * dy <= radius.toLong() * radius
-    }
 }

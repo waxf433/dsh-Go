@@ -21179,6 +21179,69 @@ class L10nRu extends L10n {
   String get petActionVoiceStart => 'Записать';
 
   @override
+  String get litePetAdvancedApiProfileTitle => 'Настройка API питомца';
+
+  @override
+  String get litePetAdvancedApiType => 'Тип API';
+
+  @override
+  String get litePetAdvancedApiBaseUrl => 'Базовый URL API';
+
+  @override
+  String get litePetAdvancedModel => 'Модель';
+
+  @override
+  String get litePetAdvancedApiKeyKeep => 'Ключ API (пустое поле сохранит прежний ключ)';
+
+  @override
+  String get litePetAdvancedCancel => 'Отмена';
+
+  @override
+  String get litePetAdvancedSave => 'Сохранить';
+
+  @override
+  String get litePetAdvancedTitle => 'Расширенные API и возможности';
+
+  @override
+  String get litePetAdvancedSettingsFoundationHint =>
+      'Питомец использует собственный профиль API и ключ, не меняя модель обычных сеансов.';
+
+  @override
+  String get litePetAdvancedApiProfile => 'Настройка API';
+
+  @override
+  String get litePetAdvancedNoModel => 'Модель не указана';
+
+  @override
+  String get litePetAdvancedApiKey => 'Ключ API';
+
+  @override
+  String get litePetAdvancedSaved => 'Сохранён';
+
+  @override
+  String get litePetAdvancedNotSet => 'Не задан';
+
+  @override
+  String get litePetAdvancedApiKeyStorageHint =>
+      'Ключ хранится в защищённом хранилище устройства и не входит в резервные копии настроек.';
+
+  @override
+  String get litePetAdvancedClearApiKey => 'Удалить ключ API';
+
+  @override
+  String get litePetAdvancedCapabilitiesHint =>
+      'Запуск приложений и управление телефоном доступны только на Android, защищены существующим шлюзом безопасности и прекращаются при выключенном экране или блокировке. Локальный терминал по умолчанию выключен; при включении системное подтверждение запрашивается для каждого голосового сеанса питомца. Доступ Sui/Root сам по себе не разрешает команды питомца. Блокировка экрана останавливает команды; смена shell-провайдера или UID требует нового сеанса.';
+
+  @override
+  String get litePetAdvancedLaunchApps => 'Запуск приложений';
+
+  @override
+  String get litePetAdvancedPhoneActions => 'Действия на телефоне';
+
+  @override
+  String get litePetAdvancedLocalTerminal => 'Локальный терминал';
+
+  @override
   String get phoneDiagnosticsCollecting => 'Сбор данных…';
 
   @override

@@ -35915,6 +35915,126 @@ abstract class L10n {
   /// **'开始录音'**
   String get petActionVoiceStart;
 
+  /// No description provided for @litePetAdvancedApiProfileTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'宠物 API 配置'**
+  String get litePetAdvancedApiProfileTitle;
+
+  /// No description provided for @litePetAdvancedApiType.
+  ///
+  /// In zh, this message translates to:
+  /// **'接口类型'**
+  String get litePetAdvancedApiType;
+
+  /// No description provided for @litePetAdvancedApiBaseUrl.
+  ///
+  /// In zh, this message translates to:
+  /// **'API 根地址'**
+  String get litePetAdvancedApiBaseUrl;
+
+  /// No description provided for @litePetAdvancedModel.
+  ///
+  /// In zh, this message translates to:
+  /// **'模型'**
+  String get litePetAdvancedModel;
+
+  /// No description provided for @litePetAdvancedApiKeyKeep.
+  ///
+  /// In zh, this message translates to:
+  /// **'API 密钥（留空保留已存密钥）'**
+  String get litePetAdvancedApiKeyKeep;
+
+  /// No description provided for @litePetAdvancedCancel.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消'**
+  String get litePetAdvancedCancel;
+
+  /// No description provided for @litePetAdvancedSave.
+  ///
+  /// In zh, this message translates to:
+  /// **'保存'**
+  String get litePetAdvancedSave;
+
+  /// No description provided for @litePetAdvancedTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'高级 API 与能力'**
+  String get litePetAdvancedTitle;
+
+  /// No description provided for @litePetAdvancedSettingsFoundationHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'桌宠使用独立 API 配置和密钥，不会切换普通会话的模型。'**
+  String get litePetAdvancedSettingsFoundationHint;
+
+  /// No description provided for @litePetAdvancedApiProfile.
+  ///
+  /// In zh, this message translates to:
+  /// **'API 配置'**
+  String get litePetAdvancedApiProfile;
+
+  /// No description provided for @litePetAdvancedNoModel.
+  ///
+  /// In zh, this message translates to:
+  /// **'未填写模型'**
+  String get litePetAdvancedNoModel;
+
+  /// No description provided for @litePetAdvancedApiKey.
+  ///
+  /// In zh, this message translates to:
+  /// **'API 密钥'**
+  String get litePetAdvancedApiKey;
+
+  /// No description provided for @litePetAdvancedSaved.
+  ///
+  /// In zh, this message translates to:
+  /// **'已保存'**
+  String get litePetAdvancedSaved;
+
+  /// No description provided for @litePetAdvancedNotSet.
+  ///
+  /// In zh, this message translates to:
+  /// **'未设置'**
+  String get litePetAdvancedNotSet;
+
+  /// No description provided for @litePetAdvancedApiKeyStorageHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'密钥保存在设备安全存储中，不会进入设置备份。'**
+  String get litePetAdvancedApiKeyStorageHint;
+
+  /// No description provided for @litePetAdvancedClearApiKey.
+  ///
+  /// In zh, this message translates to:
+  /// **'清除 API 密钥'**
+  String get litePetAdvancedClearApiKey;
+
+  /// No description provided for @litePetAdvancedCapabilitiesHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'启动应用和手机操作仅在 Android 提供，仍受原有手机安全门保护，息屏或锁屏时停止。本地终端默认关闭，开启后每轮宠物语音会单独进行原生确认；Sui/Root 的系统授权本身不等于桌宠终端授权。锁屏会停止命令，通道或 UID 变化后需发起新一轮。'**
+  String get litePetAdvancedCapabilitiesHint;
+
+  /// No description provided for @litePetAdvancedLaunchApps.
+  ///
+  /// In zh, this message translates to:
+  /// **'启动应用'**
+  String get litePetAdvancedLaunchApps;
+
+  /// No description provided for @litePetAdvancedPhoneActions.
+  ///
+  /// In zh, this message translates to:
+  /// **'手机操作'**
+  String get litePetAdvancedPhoneActions;
+
+  /// No description provided for @litePetAdvancedLocalTerminal.
+  ///
+  /// In zh, this message translates to:
+  /// **'本地终端'**
+  String get litePetAdvancedLocalTerminal;
+
   /// No description provided for @phoneDiagnosticsCollecting.
   ///
   /// In zh, this message translates to:

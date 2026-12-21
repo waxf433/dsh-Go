@@ -19547,6 +19547,67 @@ class L10nJa extends L10n {
   String get petActionVoiceStart => '録音を開始';
 
   @override
+  String get litePetAdvancedApiProfileTitle => 'ペット API 設定';
+
+  @override
+  String get litePetAdvancedApiType => 'API の種類';
+
+  @override
+  String get litePetAdvancedApiBaseUrl => 'API ベース URL';
+
+  @override
+  String get litePetAdvancedModel => 'モデル';
+
+  @override
+  String get litePetAdvancedApiKeyKeep => 'API キー（空欄の場合は保存済みのキーを使用）';
+
+  @override
+  String get litePetAdvancedCancel => 'キャンセル';
+
+  @override
+  String get litePetAdvancedSave => '保存';
+
+  @override
+  String get litePetAdvancedTitle => 'API と機能の詳細設定';
+
+  @override
+  String get litePetAdvancedSettingsFoundationHint => 'ペットは専用の API 設定とキーを使い、通常の会話モデルは切り替えません。';
+
+  @override
+  String get litePetAdvancedApiProfile => 'API 設定';
+
+  @override
+  String get litePetAdvancedNoModel => 'モデル未入力';
+
+  @override
+  String get litePetAdvancedApiKey => 'API キー';
+
+  @override
+  String get litePetAdvancedSaved => '保存済み';
+
+  @override
+  String get litePetAdvancedNotSet => '未設定';
+
+  @override
+  String get litePetAdvancedApiKeyStorageHint => 'キーは端末の安全なストレージに保存され、設定バックアップには含まれません。';
+
+  @override
+  String get litePetAdvancedClearApiKey => 'API キーを削除';
+
+  @override
+  String get litePetAdvancedCapabilitiesHint =>
+      'アプリ起動とスマートフォン操作は Android のみで利用でき、既存の安全ゲートが適用されます。画面オフまたは端末ロック中は停止します。ローカル端末は初期状態でオフです。有効にするとペットの音声セッションごとにシステム確認が必要です。Sui/Root の権限だけではペットのコマンドを許可しません。画面ロックでコマンドを停止し、シェル提供元または UID が変わった場合は新しいセッションが必要です。';
+
+  @override
+  String get litePetAdvancedLaunchApps => 'アプリを起動';
+
+  @override
+  String get litePetAdvancedPhoneActions => 'スマートフォン操作';
+
+  @override
+  String get litePetAdvancedLocalTerminal => 'ローカル端末';
+
+  @override
   String get phoneDiagnosticsCollecting => '収集中…';
 
   @override

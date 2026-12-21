@@ -93,13 +93,13 @@ data class PetHost(val ref: String, val label: String, val current: Boolean)
 
 /** The long-press menu's rows (docs/design/pets.md §2.7): shortcuts only where they apply. */
 enum class PetMenuItem {
-    SCREENSHOT, STOP, SWITCH_HOST, SNOOZE, SETTINGS, CHANGE_PET,
+    SCREENSHOT, STOP, SWITCH_HOST, SETTINGS, CHANGE_PET,
 
-    /** Hers in 「一直在」: her room, stop or start looking at the screen, tuck to the edge, away for an hour. */
-    ROOM, UNWATCH, WATCH, TUCK, HIDE_HOUR;
+    /** Hers in 「一直在」: her room, stop or start looking at the screen, tuck to the edge. */
+    ROOM, UNWATCH, WATCH, TUCK;
 
     companion object {
-        fun options(): List<PetMenuItem> = listOf(CHANGE_PET, HIDE_HOUR, SETTINGS)
+        fun options(): List<PetMenuItem> = listOf(CHANGE_PET, SETTINGS)
     }
 }
 

@@ -19495,6 +19495,67 @@ class L10nZh extends L10n {
   String get petActionVoiceStart => '开始录音';
 
   @override
+  String get litePetAdvancedApiProfileTitle => '宠物 API 配置';
+
+  @override
+  String get litePetAdvancedApiType => '接口类型';
+
+  @override
+  String get litePetAdvancedApiBaseUrl => 'API 根地址';
+
+  @override
+  String get litePetAdvancedModel => '模型';
+
+  @override
+  String get litePetAdvancedApiKeyKeep => 'API 密钥（留空保留已存密钥）';
+
+  @override
+  String get litePetAdvancedCancel => '取消';
+
+  @override
+  String get litePetAdvancedSave => '保存';
+
+  @override
+  String get litePetAdvancedTitle => '高级 API 与能力';
+
+  @override
+  String get litePetAdvancedSettingsFoundationHint => '桌宠使用独立 API 配置和密钥，不会切换普通会话的模型。';
+
+  @override
+  String get litePetAdvancedApiProfile => 'API 配置';
+
+  @override
+  String get litePetAdvancedNoModel => '未填写模型';
+
+  @override
+  String get litePetAdvancedApiKey => 'API 密钥';
+
+  @override
+  String get litePetAdvancedSaved => '已保存';
+
+  @override
+  String get litePetAdvancedNotSet => '未设置';
+
+  @override
+  String get litePetAdvancedApiKeyStorageHint => '密钥保存在设备安全存储中，不会进入设置备份。';
+
+  @override
+  String get litePetAdvancedClearApiKey => '清除 API 密钥';
+
+  @override
+  String get litePetAdvancedCapabilitiesHint =>
+      '启动应用和手机操作仅在 Android 提供，仍受原有手机安全门保护，息屏或锁屏时停止。本地终端默认关闭，开启后每轮宠物语音会单独进行原生确认；Sui/Root 的系统授权本身不等于桌宠终端授权。锁屏会停止命令，通道或 UID 变化后需发起新一轮。';
+
+  @override
+  String get litePetAdvancedLaunchApps => '启动应用';
+
+  @override
+  String get litePetAdvancedPhoneActions => '手机操作';
+
+  @override
+  String get litePetAdvancedLocalTerminal => '本地终端';
+
+  @override
   String get phoneDiagnosticsCollecting => '正在收集…';
 
   @override

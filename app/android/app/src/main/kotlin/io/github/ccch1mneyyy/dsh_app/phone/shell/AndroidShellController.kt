@@ -129,32 +129,52 @@ class AndroidShellController internal constructor(
         command: String,
         timeoutMs: Long,
         stillWanted: () -> Boolean,
-        confirm: (backend: String, uid: Int) -> Decision,
+        onInvalidated: () -> Unit = {},
+        confirm: (backend: String, uid: Int, providerInstance: String) -> Decision,
     ): Map<String, Any?> {
         ShellProtocol.commandError(command)?.let { return ShellProtocol.failure(it) }
         ShellProtocol.timeoutError(timeoutMs)?.let { return ShellProtocol.failure(it) }
         val lease = synchronized(guard) {
-            if (!enabled) return ShellProtocol.failure("disabled")
+            if (!enabled) { onInvalidated(); return ShellProtocol.failure("disabled") }
             if (setupBusy || active != null) return ShellProtocol.failure("busy")
             Lease(ownerId, generation, backend).also { active = it }
         }
-        fun wanted(): Boolean = runCatching { stillWanted() }.getOrDefault(false) && synchronized(guard) {
-            active === lease && !lease.cancelled && enabled && generation == lease.generation && backend == lease.backend
+        fun providerCurrent(): Boolean = when (lease.backend) {
+            "shizuku" -> runCatching { shizuku?.status()?.get("granted") == true }.getOrDefault(false)
+            "root" -> runCatching { rootUnlocked() }.getOrDefault(false)
+            "adb" -> runCatching { adb?.status()?.get("paired") == true }.getOrDefault(false)
+            else -> false
+        }
+        fun wanted(): Boolean {
+            val wanted = runCatching { stillWanted() }.getOrDefault(false) && providerCurrent() &&
+                (lease.link?.alive() != false) && synchronized(guard) {
+                active === lease && !lease.cancelled && enabled && generation == lease.generation && backend == lease.backend
+            }
+            if (!wanted) onInvalidated()
+            return wanted
         }
         var restoreInterrupt = false
         try {
             if (!wanted()) return result(lease, ShellProtocol.failure("cancelled"))
             if (lease.backend == "root" && !runCatching { refreshRootUnlocked() }.getOrDefault(false)) {
+                onInvalidated()
                 return result(lease, ShellProtocol.failure("rootPluginRequired"))
             }
             val connection = connection(lease.backend, null, ::wanted)
-            val link = connection.link ?: return result(lease, ShellProtocol.failure(connection.errorCode ?: "connectFailed"))
+            val link = connection.link ?: run {
+                onInvalidated()
+                return result(lease, ShellProtocol.failure(connection.errorCode ?: "connectFailed"))
+            }
             lease.link = link
             if (!wanted()) return result(lease, ShellProtocol.failure("cancelled"))
             // Read real UID on this very channel before every confirmation, not from provider status.
-            if (!link.probe()) { link.close(); return result(lease, ShellProtocol.failure("identityChanged")) }
+            if (!link.probe()) { onInvalidated(); link.close(); return result(lease, ShellProtocol.failure("identityChanged")) }
             readyLink = link
-            val decision = confirm(lease.backend, link.uid)
+            val instance = link.providerInstance ?: run {
+                onInvalidated()
+                return result(lease, ShellProtocol.failure("identityChanged"))
+            }
+            val decision = confirm(lease.backend, link.uid, instance)
             if (!wanted()) return result(lease, ShellProtocol.failure("cancelled"))
             PhoneAndroidShell.confirmationError(decision)?.let { return result(lease, ShellProtocol.failure(it)) }
             var response = link.call(mapOf("op" to "start", "jobId" to lease.id,
@@ -184,6 +204,7 @@ class AndroidShellController internal constructor(
             if (response["errorCode"] == "outputIncomplete") link.close()
             return result(lease, response)
         } catch (_: Exception) {
+            onInvalidated()
             val mayHaveStarted = synchronized(guard) { lease.cancelled = true; lease.sent }
             lease.link?.close()
             return result(lease, ShellProtocol.failure("transportLost", started = mayHaveStarted))

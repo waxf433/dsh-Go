@@ -22,6 +22,9 @@ import '../speech/voice_cloud.dart' show callRecognizerProvider;
 import '../state/voice_state.dart' show voiceBridgeProvider;
 import '../voice/voice_bridge.dart' show VoicePermission;
 import 'lite_pet_conversation.dart';
+import 'lite_pet_tool_runtime.dart';
+import 'pet_voice_caption.dart';
+import 'pet_voice_state.dart';
 
 const _soundKey = 'shubu_voice_sound';
 const _channelName = 'shubu/voice';
@@ -87,6 +90,7 @@ class PetVoiceOwner {
   final MethodChannel _channel = const MethodChannel(_channelName);
 
   VoiceCallController? _call;
+  StreamSubscription<LitePetReplyEvent>? _petEvents;
   LitePetMemory? _memory;
   Timer? _idle;
   CallPhase? _phase;
@@ -97,7 +101,8 @@ class PetVoiceOwner {
   int _generation = 0;
   String _user = '';
   String _assistant = '';
-  String? _captionKey;
+  String? _toolStatus;
+  Object? _captionKey;
 
   /// 20 s without speech while listening: hang up. Restarted only on entering
   /// listening; mic levels keep notifying and must not extend it.
@@ -136,8 +141,10 @@ class PetVoiceOwner {
     _finished = false;
     _started = false;
     _phase = null;
+    _setSpeaking(false);
     _user = '';
     _assistant = '';
+    _toolStatus = null;
     _captionKey = null;
     final generation = ++_generation;
     try {
@@ -179,9 +186,11 @@ class PetVoiceOwner {
     }
     if (_closed || generation != _generation) return;
 
+    final conversation = LitePetCallConversation(memory, _ref.read(litePetReplyProvider));
+    _petEvents = conversation.events.listen(_onPetEvent);
     final call = VoiceCallController(
       audio: audio,
-      conversation: LitePetCallConversation(memory, _ref.read(litePetReplyProvider)),
+      conversation: conversation,
       recognizer: recognizer,
       voice: () => playSound
           ? speechOutFor(chosen, deepseek: deepseek, audio: audio, speaker: speaker, call: true, levels: true, gap: gap)
@@ -212,6 +221,7 @@ class PetVoiceOwner {
     }
     if (phase != _phase) {
       _phase = phase;
+      _setSpeaking(phase == CallPhase.speaking);
       if (phase == CallPhase.listening) {
         if (!_started) {
           _started = true;
@@ -229,7 +239,23 @@ class PetVoiceOwner {
     final reply = call.caption.trim();
     if (reply.isNotEmpty) _assistant = reply;
     final conversation = call.conversation as LitePetCallConversation;
-    _publish(phase == CallPhase.listening && conversation.replyFailed ? '暂时无法回复，请检查模型连接' : _status(phase));
+    _publish(
+      _toolStatus ?? (phase == CallPhase.listening && conversation.replyFailed ? '暂时无法回复，请检查模型连接' : _status(phase)),
+    );
+  }
+
+  void _setSpeaking(bool speaking) {
+    if (!_ref.mounted) return;
+    _ref.read(petVoiceSpeakingProvider.notifier).set(speaking);
+  }
+
+  void _onPetEvent(LitePetReplyEvent event) {
+    _toolStatus = switch (event.kind) {
+      LitePetReplyEventKind.toolStarted => '正在操作手机…',
+      LitePetReplyEventKind.toolFinished => event.toolResult?.isError == true ? '这步没完成，正在整理回复…' : '操作完成，正在整理回复…',
+      LitePetReplyEventKind.text => null,
+    };
+    _publish(_toolStatus ?? _status(_phase ?? CallPhase.thinking));
   }
 
   void _armIdle() {
@@ -245,20 +271,18 @@ class PetVoiceOwner {
   void _publish(String status) {
     final user = _tail(_user, _userCaptionTail);
     final assistant = _tail(_assistant, _assistantCaptionTail);
-    final key = '$status\u0000$user\u0000$assistant';
-    if (key == _captionKey) return;
-    _captionKey = key;
     final lifetime = _ref.read(petPrefsProvider).voiceBubbleSeconds;
     final settled = _phase == CallPhase.listening && assistant.isNotEmpty;
-    unawaited(
-      _send('caption', {
-        'visible': true,
-        'status': status,
-        'user': user,
-        'assistant': assistant,
-        if (settled) 'closeAfterSeconds': lifetime,
-      }),
+    final caption = PetVoiceCaption(
+      status: status,
+      user: user,
+      assistant: assistant,
+      phase: _phase,
+      closeAfterSeconds: settled ? lifetime : null,
     );
+    if (caption.dedupKey == _captionKey) return;
+    _captionKey = caption.dedupKey;
+    unawaited(_send('caption', caption.arguments));
   }
 
   /// The native pet bubble shows a few lines; send a rolling tail, not the whole reply.
@@ -287,9 +311,13 @@ class PetVoiceOwner {
     _idle?.cancel();
     _idle = null;
     _phase = null;
+    _setSpeaking(false);
+    _toolStatus = null;
     final call = _call;
     _call = null;
     _memory = null;
+    await _petEvents?.cancel();
+    _petEvents = null;
     try {
       // A listener may be in the middle of a notification: tear down after it.
       await Future<void>.microtask(() {
@@ -300,12 +328,14 @@ class PetVoiceOwner {
         }
       });
       if (message != null) {
-        await _send('caption', {
-          'visible': true,
-          'status': status ?? '出了点问题',
-          'user': _tail(_user, _userCaptionTail),
-          'assistant': message,
-        });
+        await _send(
+          'caption',
+          PetVoiceCaption(
+            status: status ?? '出了点问题',
+            user: _tail(_user, _userCaptionTail),
+            assistant: message,
+          ).arguments,
+        );
         if (pause != null) await Future<void>.delayed(pause);
       }
     } finally {
@@ -319,7 +349,7 @@ class PetVoiceOwner {
 
   Future<void> _hideAndFinish() async {
     try {
-      await _send('caption', {'visible': false, 'status': '', 'user': '', 'assistant': ''});
+      await _send('caption', const PetVoiceCaption.hidden().arguments);
     } finally {
       await _send('finished');
     }
@@ -334,6 +364,10 @@ class PetVoiceOwner {
     final call = _call;
     _call = null;
     _memory = null;
+    _setSpeaking(false);
+    final petEvents = _petEvents;
+    _petEvents = null;
+    if (petEvents != null) unawaited(petEvents.cancel());
     if (call != null) {
       call
         ..removeListener(_onChanged)

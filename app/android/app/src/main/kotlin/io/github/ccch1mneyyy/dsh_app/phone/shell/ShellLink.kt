@@ -45,6 +45,7 @@ internal class ShellLink private constructor(
     @Volatile var uid: Int = -1
         private set
     @Volatile private var instance: String? = null
+    val providerInstance: String? get() = instance
 
     fun probe(): Boolean {
         val response = call(mapOf("op" to "probe"), timeoutMs = initialProbeTimeoutMs)

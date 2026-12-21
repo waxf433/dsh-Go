@@ -20,6 +20,8 @@ class PhoneCorePolicyRevocationTest {
     @Volatile private var policies = PhonePolicies()
     private var confirm: (ConfirmRequest) -> Decision = { Decision.ALLOW_ONCE }
     private var asked = 0
+    @Volatile private var locked = false
+    private var appListReads = 0
     private val main = Driver(PhoneScreen.MAIN)
     private val background = Driver(PhoneScreen.BACKGROUND)
     private val installedPackage = SafetyRules.OWN_PACKAGE + ".test"
@@ -27,7 +29,7 @@ class PhoneCorePolicyRevocationTest {
         override val installedPackage = this@PhoneCorePolicyRevocationTest.installedPackage
         override fun enabled() = true
         override fun policies() = policies
-        override fun isLocked() = false
+        override fun isLocked() = locked
         override fun gate() = object : UserGate {
             override fun confirm(request: ConfirmRequest): Decision { asked++; return this@PhoneCorePolicyRevocationTest.confirm(request) }
             override fun handoff(reason: String, timeoutMs: Long) = error("unexpected handoff")
@@ -41,7 +43,10 @@ class PhoneCorePolicyRevocationTest {
         override fun notifyFix(kind: String) {}
         override fun sleep(ms: Long) {}
         override fun system() = object : SystemApi {
-            override fun apps() = listOf(AppEntry("Example", PhoneAppIdentity("example.app", 10123)))
+            override fun apps(): List<AppEntry> {
+                appListReads++
+                return listOf(AppEntry("Example", PhoneAppIdentity("example.app", 10123)))
+            }
             override fun isInstalled(pkg: String) = true
             override fun prepareLaunch(app: AppEntry): Either<String, SystemLaunch> = Either.Right(object : SystemLaunch {
                 override val target = SystemTarget.Known(app)
@@ -121,6 +126,16 @@ class PhoneCorePolicyRevocationTest {
             assertEquals(1, asked)
             assertTrue(tasks.isCurrent(owner)); assertFalse(tasks.isStopped())
         } finally { release.countDown(); caller.shutdownNow() }
+    }
+
+    @Test fun appListIsNotReadWhileTheDeviceIsLocked() {
+        locked = true
+        assertTrue(core.call(PhoneToolCatalog.APPS, emptyMap()).isError)
+        assertEquals(0, appListReads)
+
+        locked = false
+        assertFalse(core.call(PhoneToolCatalog.APPS, emptyMap()).isError)
+        assertEquals(1, appListReads)
     }
 
     @Test fun readingAnOwnAppNeverOffersToWriteItOnEitherDisplay() {

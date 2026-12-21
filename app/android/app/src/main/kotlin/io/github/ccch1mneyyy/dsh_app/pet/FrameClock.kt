@@ -75,7 +75,7 @@ class IdleRhythm(private val random: Random = Random.Default) {
  *   [IdleRhythm] gap one action from [calmPool] for its time;
  * - other states: their animation at full speed; a [PetBonus] drawn on entering plays first for
  *   its one-off time (`PetPack.playMsOf`), then the state's own animation from its first frame;
- * - a reaction (drag, a tap) plays on top and then gives the state back;
+ * - independent reactions mask the state in speech, settle, drag, then poke priority;
  * - [still] (system animations off): first frame without per-frame scheduling; a one-shot
  *   reaction still schedules its return to the state when its time ends.
  *
@@ -85,6 +85,11 @@ class IdleRhythm(private val random: Random = Random.Default) {
 class PetPlayer(private val random: Random = Random.Default) {
     data class Frame(val anim: PetAnimation, val index: Int, val nextInMs: Long?)
 
+    /** Ordered by display priority; a held action survives being masked by a higher one. */
+    enum class ReactionKind { SPEAKING, SETTLE, DRAG, POKE }
+
+    private data class Reaction(val anim: PetAnimation, val start: Long, val loop: Boolean)
+
     private val rhythm = IdleRhythm(random)
     private var primary: PetAnimation? = null
     private var calm = false
@@ -93,9 +98,7 @@ class PetPlayer(private val random: Random = Random.Default) {
     private var playStart = 0L
     private var playUntil = Long.MAX_VALUE
     private var nextPlayAt = Long.MAX_VALUE
-    private var reaction: PetAnimation? = null
-    private var reactionStart = 0L
-    private var reactionLoops = false
+    private val reactions = mutableMapOf<ReactionKind, Reaction>()
 
     var still = false
 
@@ -122,28 +125,40 @@ class PetPlayer(private val random: Random = Random.Default) {
         }
     }
 
-    fun react(anim: PetAnimation, loop: Boolean, now: Long) {
-        reaction = anim
-        reactionStart = now
-        reactionLoops = loop
+    /** [now] shares the caller's monotonic clock with [frame] and [setState]. */
+    fun react(anim: PetAnimation, loop: Boolean, now: Long, kind: ReactionKind = ReactionKind.POKE) {
+        expireReactions(now)
+        if (kind == ReactionKind.POKE &&
+            (ReactionKind.DRAG in reactions || ReactionKind.SETTLE in reactions)) return
+        // A tap interrupted by a physical gesture must not reappear after that gesture.
+        if (kind == ReactionKind.DRAG || kind == ReactionKind.SETTLE) reactions.remove(ReactionKind.POKE)
+        reactions[kind] = Reaction(anim, now, loop)
     }
 
-    fun endReaction() {
-        reaction = null
+    fun endReaction(kind: ReactionKind = ReactionKind.POKE) {
+        reactions.remove(kind)
     }
 
-    val reacting: Boolean get() = reaction != null
+    /** Window teardown retires every intent, including currently masked ones. */
+    fun resetReactions() {
+        reactions.clear()
+    }
+
+    val reacting: Boolean get() = reactions.isNotEmpty()
+
+    private fun expireReactions(now: Long) {
+        // Hidden one-shots age on the same clock; revealing a slot never restarts it.
+        reactions.entries.removeAll { (_, r) -> !r.loop && now - r.start >= r.anim.totalMs }
+    }
 
     fun frame(now: Long): Frame? {
-        reaction?.let { r ->
-            val e = now - reactionStart
-            if (reactionLoops || e < r.totalMs) {
-                val end = if (reactionLoops) null else r.totalMs - e
-                if (still) return Frame(r, 0, end)
-                val next = FrameClock.nextChange(r, e)
-                return Frame(r, FrameClock.frameAt(r, e), listOfNotNull(next, end).minOrNull())
-            }
-            reaction = null
+        expireReactions(now)
+        ReactionKind.values().firstNotNullOfOrNull { reactions[it] }?.let { r ->
+            val e = now - r.start
+            val end = if (r.loop) null else r.anim.totalMs - e
+            if (still) return Frame(r.anim, 0, end)
+            val next = FrameClock.nextChange(r.anim, e)
+            return Frame(r.anim, FrameClock.frameAt(r.anim, e), listOfNotNull(next, end).minOrNull())
         }
         val p = primary ?: return null
         if (!calm) {

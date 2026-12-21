@@ -29,6 +29,7 @@ import '../../pets/pet_prefs.dart';
 import '../../pets/pet_sheets.dart';
 import '../../pets/pet_signals.dart';
 import '../../pets/pet_state.dart';
+import '../../pet_voice/pet_voice_state.dart';
 import '../../state/chat_state.dart';
 import '../../state/hosts_state.dart';
 import '../../state/sessions_state.dart';
@@ -735,8 +736,7 @@ class PetLayerState extends ConsumerState<PetLayer> with TickerProviderStateMixi
     if (bonus != null && PetLayer.random.nextDouble() < bonus.chance) {
       _startVariant(pack.animations[bonus.anims[PetLayer.random.nextInt(bonus.anims.length)]]);
     }
-    // Touching a sleeper only wakes it.
-    if (next == PetStateName.sleeping || next == PetStateName.waking) _clearReaction();
+    // Base changes do not cancel a higher-priority interaction already playing.
     if (next == PetStateName.idle) _armIdle();
     setState(() {});
   }
@@ -872,7 +872,7 @@ class PetLayerState extends ConsumerState<PetLayer> with TickerProviderStateMixi
 
   void _play(PetAnimation? anim) {
     final pack = _pack;
-    if (anim == null || pack == null) return;
+    if (anim == null || pack == null || _dragging || _drop.isAnimating) return;
     _reactionTimer?.cancel();
     setState(() {
       _reaction = anim;
@@ -1042,6 +1042,7 @@ class PetLayerState extends ConsumerState<PetLayer> with TickerProviderStateMixi
     }
 
     final pet = ref.watch(petScopedStateProvider(_scope));
+    final speaking = ref.watch(petVoiceSpeakingProvider);
     // A new state (or the pack just arrived): arm what goes with it.
     if (pet.state != _lastState || !identical(pack, _statePack)) {
       _lastState = pet.state;
@@ -1075,9 +1076,15 @@ class PetLayerState extends ConsumerState<PetLayer> with TickerProviderStateMixi
     var origin = Offset(footX - pack.anchorX * s, -pack.baseline * s) + hop + Offset(0, lift);
     if (!_dragging && !_hop.isAnimating && !_walking && !_drop.isAnimating) origin = _snap(spot, origin);
 
-    final anim = _dragging
+    final anim = speaking
+        ? (pack.reaction('speaking') ?? pack.animFor(PetStateName.idle))
+        : _dragging
         ? (pack.reaction('drag') ?? pack.animFor(pet.state, tier: pet.tier))
-        : _reaction ?? (_walking ? pack.roam : null) ?? _variant ?? pack.animFor(pet.state, tier: pet.tier);
+        : (_drop.isAnimating ? pack.reaction('land') : null) ??
+              _reaction ??
+              (_walking ? pack.roam : null) ??
+              _variant ??
+              pack.animFor(pet.state, tier: pet.tier);
     _anim = anim;
     final flip = _walking && pack.mirrorWalking(right: _walkRight);
 

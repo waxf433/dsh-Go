@@ -15,6 +15,7 @@ import 'package:dsh_app/pets/pet_prefs.dart';
 import 'package:dsh_app/pets/pet_sheets.dart';
 import 'package:dsh_app/pets/pet_signals.dart';
 import 'package:dsh_app/pets/pet_state.dart';
+import 'package:dsh_app/pet_voice/pet_voice_state.dart';
 import 'package:dsh_app/state/hosts_state.dart';
 import 'package:dsh_app/state/sessions_state.dart';
 import 'package:dsh_app/ui/chat/composer.dart';
@@ -223,6 +224,57 @@ void main() {
   });
 
   group('drag and keep-out', () {
+    testWidgets('voice speaking pose preempts drag, landing, and poke then restores the current base', (tester) async {
+      final pack = deepyWith({
+        'reactions': {'drag': 'react-drag', 'land': 'react-double', 'tapLeft': 'react-left', 'speaking': 'react-right'},
+      });
+      await pumpPet(tester, pack: pack, warm: ['react-drag', 'react-double', 'react-left', 'react-right']);
+      final body = hitBox(tester, pack).center;
+      final gesture = await tester.startGesture(body);
+      await gesture.moveBy(const Offset(30, -20));
+      await tester.pump();
+      expect(petLayer(tester).playing!.name, 'react-drag');
+
+      container.read(petVoiceSpeakingProvider.notifier).set(true);
+      await tester.pump();
+      expect(petLayer(tester).playing!.name, 'react-right');
+      await tester.tapAt(body + const Offset(-5, 0));
+      await tester.pump();
+      expect(petLayer(tester).playing!.name, 'react-right');
+
+      container.read(petVoiceSpeakingProvider.notifier).set(false);
+      await tester.pump();
+      expect(petLayer(tester).playing!.name, 'react-drag');
+      await gesture.up();
+      await tester.pump();
+      expect(petLayer(tester).playing!.name, 'react-double');
+      container.read(petVoiceSpeakingProvider.notifier).set(true);
+      await tester.pump();
+      expect(petLayer(tester).playing!.name, 'react-right');
+      container.read(petVoiceSpeakingProvider.notifier).set(false);
+      await tester.pump();
+      expect(petLayer(tester).playing!.name, 'react-double');
+    });
+
+    testWidgets('optional landing reaction masks taps only while settling', (tester) async {
+      final pack = deepyWith({
+        'reactions': {'drag': 'react-drag', 'land': 'react-double', 'tapLeft': 'react-left'},
+      });
+      await pumpPet(tester, pack: pack, warm: ['react-drag', 'react-double', 'react-left']);
+      final gesture = await tester.startGesture(hitBox(tester, pack).center);
+      await gesture.moveBy(const Offset(30, -20));
+      await tester.pump();
+      expect(petLayer(tester).playing!.name, 'react-drag');
+      await gesture.up();
+      await tester.pump();
+      expect(petLayer(tester).playing!.name, 'react-double');
+      await tester.tapAt(hitBox(tester, pack).centerLeft + const Offset(2, 0));
+      await tester.pump();
+      expect(petLayer(tester).playing!.name, 'react-double');
+      await tester.pump(const Duration(seconds: 1));
+      expect(petLayer(tester).playing!.name, isNot('react-double'));
+    });
+
     testWidgets('dragged along: snaps onto the perch, the share is kept', (tester) async {
       await pumpPet(tester, warm: ['react-drag']);
       final start = footX(tester, deepy);
@@ -430,19 +482,19 @@ void main() {
       expect(container.read(petInteractionProvider), before);
     });
 
-    testWidgets('enabled long press: 换宠物 · 藏起来 1 小时 · 宠物设置; hiding it hides it', (tester) async {
+    testWidgets('enabled long press offers appearance and settings without hiding the pet', (tester) async {
       await pumpPet(tester);
       await container.read(petPrefsProvider.notifier).setLongPressMenu(true);
       await tester.pump();
       await tester.longPressAt(hitBox(tester, deepy).center);
       await tester.pumpAndSettle();
       expect(find.text('换宠物'), findsOneWidget);
-      expect(find.text('藏起来 1 小时'), findsOneWidget);
+      expect(find.text('藏起来 1 小时'), findsNothing);
       expect(find.text('宠物设置'), findsOneWidget);
-      await tester.tap(find.text('藏起来 1 小时'));
+      Navigator.of(tester.element(find.text('宠物设置'))).pop();
       await tester.pumpAndSettle();
-      expect(container.read(petPrefsProvider).hiddenUntil, clock.now.add(const Duration(hours: 1)));
-      expect(container.read(petLayerShownProvider), isFalse);
+      expect(container.read(petPrefsProvider).hiddenUntil, isNull);
+      expect(container.read(petLayerShownProvider), isTrue);
     });
   });
 

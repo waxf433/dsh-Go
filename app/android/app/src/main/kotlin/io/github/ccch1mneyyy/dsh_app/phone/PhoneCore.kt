@@ -197,6 +197,7 @@ class PhoneCore(
         internal var operatorWriteRetry: OperatorWriteRetry? = null
         internal var operatorObservationOnly = false
         @Volatile internal var backgroundOpenConfirmed = false
+        internal var petShellScope: PetShellRunScope? = null
         // The new plan approval exited before any interpreter step could dispatch.
         @Volatile internal var planPreflightRejected = false
         val knownApp: PhoneAppIdentity? get() = (launch?.target as? SystemTarget.Known)?.app?.identity ?: replayApp
@@ -373,9 +374,12 @@ class PhoneCore(
 
     /** Null means no admission cancellation has been recorded. */
     internal fun call(prepared: PreparedCall, executionWorker: SerialWorker, remainingMs: () -> Long = { MAX_TOTAL_MS },
-                      deadlineReached: () -> Boolean? = { null }, deadlineElapsedMs: Long? = null): ToolOutput =
-        runCall(prepared.name, prepared.args, AtomicReference<PhoneTasks.Owner?>(prepared.owner), prepared, executionWorker,
+                      deadlineReached: () -> Boolean? = { null }, deadlineElapsedMs: Long? = null,
+                      petShellScope: PetShellRunScope? = null): ToolOutput {
+        prepared.petShellScope = petShellScope
+        return runCall(prepared.name, prepared.args, AtomicReference<PhoneTasks.Owner?>(prepared.owner), prepared, executionWorker,
             remainingMs, deadlineReached, deadlineElapsedMs)
+    }
 
     fun call(name: String, args: Map<String, Any?>, admittedOwner: PhoneTasks.Owner? = null): ToolOutput {
         // In flight from here until the result goes back: no turn ends while a call runs (PhoneTasks.finish).
@@ -470,7 +474,8 @@ class PhoneCore(
             }
             execute(name, args, scope, callOwner, prepared, progress = progress::set,
                 systemReceipt = systemReceipt::set, completion = completion,
-                deadline = DispatchDeadline(remainingMs, deadlineReached), deadlineElapsedMs = deadlineElapsedMs)
+                deadline = DispatchDeadline(remainingMs, deadlineReached), deadlineElapsedMs = deadlineElapsedMs,
+                petShellScope = prepared?.petShellScope)
         }
         // Worker interruption causes are already captured; only the local guard needs decoding.
         val deadlineBeforeDispatch = workerOutcome is SerialWorker.Outcome.Failed && workerOutcome.error is DeadlineBeforeDispatch
@@ -663,7 +668,8 @@ class PhoneCore(
     private fun execute(name: String, a: Args, scope: SerialWorker.Scope, callOwner: AtomicReference<PhoneTasks.Owner?>,
                         prepared: PreparedCall?, progress: ((WorkerCheckpoint) -> Unit)? = null,
                         systemReceipt: ((Out) -> Unit)? = null,
-                        completion: PlanCallCompletion? = null, deadline: DispatchDeadline, deadlineElapsedMs: Long?): Out {
+                        completion: PlanCallCompletion? = null, deadline: DispatchDeadline, deadlineElapsedMs: Long?,
+                        petShellScope: PetShellRunScope? = null): Out {
         val admitted = callOwner.get()
         val owner = admitted ?: when (val b = tasks.begin()) {
             is PhoneTasks.Begin.Refused -> return Out(b.message + "。", error = true, summary = name, decision = "stopped")
@@ -700,7 +706,7 @@ class PhoneCore(
             if (!current(owner)) return stoppedOut(name)
             if (call.replay != null) return replay(call, scope, owner)
             return when (name) {
-                PhoneToolCatalog.ANDROID_SHELL -> androidShell(a, scope, owner)
+                PhoneToolCatalog.ANDROID_SHELL -> androidShell(a, scope, owner, petShellScope)
                 PhoneToolCatalog.APPS -> apps(a, owner)
                 PhoneToolCatalog.OPEN -> if (call.runtimePlan != null)
                     runPlan(call, scope, owner, deadline, deadlineElapsedMs, legacy = true, progress = progress, systemReceipt = systemReceipt)
@@ -1696,13 +1702,14 @@ class PhoneCore(
             summary = "本地计划（${result.steps.size} 步）", decision = result.outcome.wire, planResult = result) // l10n:keep
     }
 
-    private fun androidShell(a: Args, scope: SerialWorker.Scope, owner: PhoneTasks.Owner): Out {
+    private fun androidShell(a: Args, scope: SerialWorker.Scope, owner: PhoneTasks.Owner,
+                             petShellScope: PetShellRunScope?): Out {
         val request = PhoneAndroidShell.parse(a) ?: return Out(
             Json.write(PhoneAndroidShell.failure("invalidArguments")), error = true)
         // Arbitrary system effects cannot become an implicitly verified UI replay route.
         skillTrace.markIncomplete(owner, PhoneTaskTrace.Gap.UNCERTAIN_RESULT)
         val result = PhoneAndroidShell.run(request, owner, tasks, scope, env.androidShell(),
-            env::enabled, env::isLocked, env::gate, ui)
+            env::enabled, env::isLocked, env::gate, ui, petShellScope)
         val successfulExit = when (val code = result["exitCode"]) {
             is Int -> code == 0
             is Long -> code == 0L
@@ -1717,9 +1724,11 @@ class PhoneCore(
     // ── System actions ──────────────────────────────────────────────────────────────
 
     private fun apps(a: Args, owner: PhoneTasks.Owner): Out {
+        if (env.isLocked()) return locked("apps")
         if (!current(owner)) return stoppedOut("apps")
         val q = a.str("query")
         val listed = env.system().apps()
+        if (env.isLocked()) return locked("apps")
         if (!current(owner)) return stoppedOut("apps")
         val all = listed.filter { it.packageName != SafetyRules.OWN_PACKAGE }.sortedBy { it.label }
         val hits = AppMatch.filter(all, q)

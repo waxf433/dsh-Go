@@ -199,15 +199,4 @@ class EdgeSnapTest {
         }
     }
 
-    @Test fun dismissTargetSitsBottomCentreAndCatchesTheCentre() {
-        val c = EdgeSnap.dismissCenter(portrait, 120, 60)
-        assertEquals(540, c.x)
-        assertEquals(2400 - 63 - 60 - 60, c.y)
-        // Landscape with a left cutout: centred in the safe width.
-        assertEquals(96 + (2400 - 96) / 2, EdgeSnap.dismissCenter(landscape, 120, 60).x)
-        assertTrue(EdgeSnap.overDismiss(WindowPos(c.x - 100, c.y - 75), 200, 150, c, 50))
-        assertTrue(EdgeSnap.overDismiss(WindowPos(c.x - 100 + 40, c.y - 75 + 30), 200, 150, c, 50))
-        assertFalse(EdgeSnap.overDismiss(WindowPos(c.x - 100 + 40, c.y - 75 + 31), 200, 150, c, 50))
-    }
 }
-

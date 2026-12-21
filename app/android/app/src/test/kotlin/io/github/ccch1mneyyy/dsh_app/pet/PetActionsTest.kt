@@ -43,8 +43,8 @@ class PetActionsTest {
         assertFalse(AskBarView.canSend("hello", false, false, true))
     }
 
-    @Test fun menuOnlyOffersPetPreferencesAndTemporaryHide() {
-        assertEquals(listOf(PetMenuItem.CHANGE_PET, PetMenuItem.HIDE_HOUR, PetMenuItem.SETTINGS), PetMenuItem.options())
+    @Test fun menuOnlyOffersPetPreferences() {
+        assertEquals(listOf(PetMenuItem.CHANGE_PET, PetMenuItem.SETTINGS), PetMenuItem.options())
     }
 
     @Test fun openBarKeepsPetVisibleAndUndimmedButDoesNotOverrideLockOrForeground() {

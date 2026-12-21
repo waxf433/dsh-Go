@@ -16,6 +16,7 @@ class PhoneAndroidShellTest {
         var backendAvailable = true
         var backend = "shizuku"
         var uid = 2000
+        var providerInstance = "channel-instance"
         var policies = PhonePolicies()
         var decision = Decision.ALLOW_ONCE
         var beforeConfirm: () -> Unit = {}
@@ -30,14 +31,14 @@ class PhoneAndroidShellTest {
         var capturedLive: (() -> Boolean)? = null
         val asks = mutableListOf<ConfirmRequest>()
         val statuses = mutableListOf<String?>()
-        val executor = PhoneShellExecutor { ownerId, command, timeoutMs, stillWanted, confirm ->
+        val executor = PhoneShellExecutor { ownerId, command, timeoutMs, stillWanted, onInvalidated, confirm ->
             executorCalls++
             capturedOwner = ownerId
             capturedCommand = command
             capturedTimeout = timeoutMs
             capturedLive = stillWanted
             beforeConfirm()
-            val decision = confirm(backend, uid)
+            val decision = confirm(backend, uid, providerInstance)
             afterConfirm()
             val error = PhoneAndroidShell.confirmationError(decision)
             if (!stillWanted()) PhoneAndroidShell.failure("cancelled")
@@ -68,9 +69,9 @@ class PhoneAndroidShellTest {
         val core = PhoneCore(env, tasks, log)
         fun call(command: String = "printf test", extra: Map<String, Any?> = emptyMap()) =
             core.call(PhoneToolCatalog.ANDROID_SHELL, mapOf("command" to command) + extra)
-        fun direct(owner: PhoneTasks.Owner) = PhoneAndroidShell.run(
+        fun direct(owner: PhoneTasks.Owner, petScope: PetShellRunScope? = null) = PhoneAndroidShell.run(
             PhoneAndroidShell.Request("printf test", 100), owner, tasks, SerialWorker.Scope(),
-            env.androidShell(), env::enabled, env::isLocked, env::gate, PhoneUiText.DEFAULT)
+            env.androidShell(), env::enabled, env::isLocked, env::gate, PhoneUiText.DEFAULT, petScope)
         override fun close() { core.worker.shutdown() }
     }
 
@@ -298,6 +299,59 @@ class PhoneAndroidShellTest {
             f.decision = Decision.ALLOW_ONCE
             assertFalse(f.call().isError)
             assertEquals(2, f.asks.size)
+        }
+    }
+
+    @Test fun petScopeAsksOnceForExactRunBackendUidAndProbedProvider() {
+        Fixture().use { f ->
+            val owner = (f.tasks.begin() as PhoneTasks.Begin.Go).owner
+            var current = true
+            val pet = PetShellRunScope("companion:lite-pet:message:run", "run") { current && !f.locked }
+            assertEquals("companion:lite-pet:message:run", pet.sessionId)
+            f.decision = Decision.ALLOW_ONCE
+            assertNull(f.direct(owner, pet)["errorCode"])
+            assertNull(f.direct(owner, pet)["errorCode"])
+            assertEquals(1, f.asks.size)
+            assertTrue(f.asks.single().sentence.contains("桌宠"))
+            assertTrue(f.asks.single().sentence.contains("本轮语音会话"))
+            assertEquals(2, f.dispatches)
+
+            // Changing actual UID cannot inherit this consent.
+            f.uid = 0
+            assertEquals("confirmationDenied", f.direct(owner, pet)["errorCode"])
+            assertEquals(1, f.asks.size)
+            assertEquals(2, f.dispatches)
+
+            // Changing backend or the probed provider instance cannot inherit it either.
+            f.uid = 2000; f.backend = "root"
+            assertEquals("confirmationDenied", f.direct(owner, pet)["errorCode"])
+            f.backend = "shizuku"; f.providerInstance = "reconnected-instance"
+            assertEquals("confirmationDenied", f.direct(owner, pet)["errorCode"])
+            assertEquals(1, f.asks.size)
+            assertEquals(2, f.dispatches)
+
+            current = false
+            assertEquals("stopped", f.direct(owner, pet)["errorCode"])
+            assertEquals(1, f.asks.size)
+        }
+    }
+
+    @Test fun lockBeforeTheNextCommandPermanentlyRevokesPetScope() {
+        Fixture().use { f ->
+            val owner = (f.tasks.begin() as PhoneTasks.Begin.Go).owner
+            var prompts = 0
+            val pet = PetShellRunScope("companion:lite-pet:message:run", "run") { !f.locked }
+            f.decision = Decision.ALLOW_ONCE
+            assertNull(f.direct(owner, pet)["errorCode"])
+            f.locked = true
+            assertEquals("locked", f.direct(owner, pet)["errorCode"])
+            f.locked = false
+            assertEquals(Decision.STOP, pet.authorize("shizuku", 2000, "provider-a") {
+                prompts++
+                Decision.ALLOW_ONCE
+            })
+            assertEquals(1, f.asks.size)
+            assertEquals(0, prompts)
         }
     }
 

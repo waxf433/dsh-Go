@@ -14,6 +14,7 @@ import '../settings/voice_settings_page.dart';
 import '../theme/app_icons.dart';
 import '../shell/page_frame.dart';
 import 'pet_customize_page.dart';
+import 'pet_advanced_settings_page.dart';
 import 'pet_overlay_settings_page.dart';
 import 'pet_persona_memory_page.dart';
 import 'pet_proactive_settings_page.dart';
@@ -89,6 +90,10 @@ class PetSettingsPage extends ConsumerWidget {
             ),
             SettingsTile(title: l10n.litePetPersonaMemory, onTap: () => unawaited(PetPersonaMemoryPage.open(context))),
             SettingsTile(title: l10n.litePetProactive, onTap: () => unawaited(PetProactiveSettingsPage.open(context))),
+            SettingsTile(
+              title: AppLocale.isChinese ? '高级 API 与能力' : 'Advanced API and capabilities',
+              onTap: () => unawaited(PetAdvancedSettingsPage.open(context)),
+            ),
           ],
         ),
       ],

@@ -58,7 +58,6 @@ import io.github.ccch1mneyyy.dsh_app.runtime.DshService
 import io.github.ccch1mneyyy.dsh_app.runtime.RuntimeController
 import io.github.ccch1mneyyy.dsh_app.shortcuts.EntryActivity
 import io.github.ccch1mneyyy.dsh_app.voice.WavRecorder
-import java.util.Calendar
 import java.util.IdentityHashMap
 import java.util.concurrent.Executors
 import kotlin.math.abs
@@ -69,8 +68,8 @@ import kotlin.random.Random
  * The out-of-app pet (docs/design/pets.md): a window the size of the pack's wide hit
  * box (grown around the lifted pose while held, and around an animation that reaches past it while
  * that shows, [PetFrames]), a separate bubble window (with a
- * request's answers on it), a long-press menu, 问一句's input bar, and a 「×」 target while
- * dragging. Dart pushes the reduced state ([push]) and does what the bar and the bubble ask
+ * request's answers on it), a long-press menu, and 问一句's input bar.
+ * Dart pushes the reduced state ([push]) and does what the bar and the bubble ask
  * ([Listener.call]); when it shows is [OverlayMachine]'s call, the permission branches
  * [OverlayAccess]'s, the dock [EdgeSnap]'s, what plays [PetPlayer]'s.
  *
@@ -108,14 +107,10 @@ internal object PetOverlay {
     private const val LEAN_DEG = 8f
     /** A conversation's result notification rang this recently: her bubble for it, a moment later, doesn't. */
     private const val NOTICE_RANG_MS = 5_000L
-    /** Her menu's 「隐藏一小时」. */
-    private const val HIDE_MS = 60 * 60_000L
     private const val POLL_MS = 2_000L
     private const val OPEN_CHECK_MS = 1_500L
     private const val MENU_MS = 8_000L
     private const val BUBBLE_FADE_MS = 150L
-    private const val TARGET_DP = 56f
-    private const val TARGET_GAP_DP = 28f
     private const val CHANNEL_OPEN = "dsh-pet-open"
     private const val NOTICE_ID = 3091
     /** An answer key takes touches this long after its bubble shows (as phone control's prompt). */
@@ -217,8 +212,6 @@ internal object PetOverlay {
     private var menuView: PetMenuView? = null
     private var closingMenu: PetMenuView? = null
     private val capture = PetCaptureState()
-    private var target: DismissTargetView? = null
-    private var targetCenter: WindowPos? = null
     private var dock = Dock.DEFAULT
     private var dimmed = false
     private var dragStart: WindowPos? = null
@@ -607,27 +600,6 @@ internal object PetOverlay {
         )
     }
 
-
-    /** 「今天不再显示」: hidden until local midnight. */
-    fun snoozeToday() {
-        val c = Calendar.getInstance().apply {
-            add(Calendar.DAY_OF_YEAR, 1)
-            set(Calendar.HOUR_OF_DAY, 0)
-            set(Calendar.MINUTE, 0)
-            set(Calendar.SECOND, 0)
-            set(Calendar.MILLISECOND, 0)
-        }
-        snoozeUntil(c.timeInMillis)
-    }
-
-    /** Hidden until [at]; she comes back on her own then (the machine wakes for it). */
-    private fun snoozeUntil(at: Long) {
-        capture.invalidate()
-        machine.snoozedUntil = at
-        prefs.edit().putLong(K_SNOOZE, at).apply()
-        evaluate()
-    }
-
     // ---- the rules, applied ---------------------------------------------------------------------
 
     private fun now() = System.currentTimeMillis()
@@ -793,7 +765,6 @@ internal object PetOverlay {
                     p.flags = if (box == null) p.flags or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
                         else p.flags and WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE.inv()
                     update(v, p)
-                    if (dragging) updateTargetArmed(v)
                     followBubble(force = true)
                     menuView?.let { menu -> menuParams?.let { params ->
                         if (placeMenu(menu, params)) update(menu, params) else dismissMenu()
@@ -1063,6 +1034,27 @@ internal object PetOverlay {
 
     // ---- animation ------------------------------------------------------------------------------
 
+    private val speechOwners = mutableSetOf<String>()
+
+    /** Independent producers release only their own speech hold. */
+    fun spriteSpeech(owner: String, speaking: Boolean) {
+        val wasSpeaking = speechOwners.isNotEmpty()
+        if (speaking) speechOwners.add(owner) else speechOwners.remove(owner)
+        if (wasSpeaking == speechOwners.isNotEmpty()) return
+        updateSpriteSpeech()
+        if (petView != null) restartLoop()
+    }
+
+    private fun updateSpriteSpeech() {
+        if (speechOwners.isEmpty()) {
+            player.endReaction(PetPlayer.ReactionKind.SPEAKING)
+            return
+        }
+        val pack = loaded?.pack ?: return
+        val pose = pack.reaction("speaking") ?: pack.primary(PetPack.IDLE, 0)
+        player.react(pose, true, SystemClock.uptimeMillis(), PetPlayer.ReactionKind.SPEAKING)
+    }
+
     /** Starts the pushed state's animation; restarts only when the state, tier or pack changes. */
     private fun retarget() {
         val l = loaded ?: return
@@ -1082,6 +1074,7 @@ internal object PetOverlay {
             else -> null
         }
         player.setState(pack.primary(state, p.tier), calmPool, pack.bonusOf(state, p.tier), SystemClock.uptimeMillis(), pack::playMsOf)
+        updateSpriteSpeech()
         if (looping) restartLoop() else petView?.let { drawStill() }
     }
 
@@ -1093,7 +1086,13 @@ internal object PetOverlay {
         if (petView?.companionGeometry != null) return
         val pack = loaded?.pack ?: return
         val a = (if (random) pack.reaction(kind, Random.Default) else pack.reaction(kind)) ?: return
-        player.react(a, loop, SystemClock.uptimeMillis())
+        val priority = when (kind) {
+            "drag" -> PetPlayer.ReactionKind.DRAG
+            "throw", "land" -> PetPlayer.ReactionKind.SETTLE
+            "speaking" -> PetPlayer.ReactionKind.SPEAKING
+            else -> PetPlayer.ReactionKind.POKE
+        }
+        player.react(a, loop, SystemClock.uptimeMillis(), priority)
         restartLoop()
     }
 
@@ -1285,8 +1284,6 @@ internal object PetOverlay {
             val params = baseParams(view.pixelWidth, view.pixelHeight, hardware).apply { x = pos.x; y = pos.y }
             petView = view
             petParams = params
-            // The 「×」 goes in first, hidden, so the dragged pet stays above it.
-            addTarget(ctx, w)
             if (!installWindow(ticket, view, w, params)) {
                 removeWindows()
                 return false
@@ -1323,7 +1320,6 @@ internal object PetOverlay {
         dismissMenu()
         removeAsk()
         removeBubble()
-        removeTarget()
         petView?.let { remove(it) }
         petView = null
         petTicket = null
@@ -1335,7 +1331,9 @@ internal object PetOverlay {
         leanAnim?.cancel()
         leanAnim = null
         if (initialized) alert.cancel()
-        player.endReaction()
+        player.resetReactions()
+        // Recreated windows must reapply any still-active producer's speech pose.
+        stateKey = null
         speaksForResults = false
         host = OverlayHost.NONE
         hostContext = null
@@ -1517,7 +1515,6 @@ internal object PetOverlay {
             touched()
             dismissMenu()
             removeBubble()
-            showTarget()
             react("drag", loop = true, random = false)
             startLoop()
         }
@@ -1533,11 +1530,10 @@ internal object PetOverlay {
             p.x = pos.x
             p.y = pos.y
             update(v, p)
-            // Release and 「×」 read the rest frame where the finger puts it, kept on screen as it
+            // Release reads the rest frame where the finger puts it, kept on screen as it
             // always was: docking doesn't change, though at the top the held window stops earlier.
             val drop = EdgeSnap.clampDrag(s.x + dx, s.y + dy, v.pixelWidth, v.pixelHeight, area)
             dropAt = drop
-            updateTargetArmed(v)
         }
 
         override fun onDragEnd(velocityX: Float) {
@@ -1545,15 +1541,8 @@ internal object PetOverlay {
             val v = petView ?: return
             val p = petParams ?: return
             dragging = false
-            player.endReaction()
-            val dismiss = target?.armed == true
-            hideTarget()
+            player.endReaction(PetPlayer.ReactionKind.DRAG)
             machine.onTouch(now())
-            if (dismiss) {
-                // Dropped on 「×」: today it stays away.
-                snoozeToday()
-                return
-            }
             // Put down: the state's picture now, and the window back to rest around the same
             // origin (later, if that picture's sheet has to be decoded again first).
             redraw()
@@ -1569,6 +1558,7 @@ internal object PetOverlay {
                 tucking.tucked = true
                 edgePose()
             }
+            react(if (flung) "throw" else "land", loop = false, random = false)
             prefs.edit().putString(K_SIDE, if (dock.side == Side.LEFT) "left" else "right").putFloat(K_Y, dock.yFraction).apply()
             slide(v, p, dockedRest(v, area)) {
                 if (flung && tucking.tucked) peeking.schedule()
@@ -1579,8 +1569,7 @@ internal object PetOverlay {
         override fun onDragCancel() {
             if (!alive(ticket)) return
             dragging = false
-            player.endReaction()
-            hideTarget()
+            player.endReaction(PetPlayer.ReactionKind.DRAG)
             redraw()
             val v = petView ?: return
             val p = petParams ?: return
@@ -1685,53 +1674,6 @@ internal object PetOverlay {
             })
             start()
         }
-    }
-
-    // ---- 「×」 target ----------------------------------------------------------------------------
-
-    private fun addTarget(ctx: Context, w: WindowManager) {
-        removeTarget()
-        val ticket = windows.claim(OverlayWindowOwner.Role.TARGET) ?: return
-        val size = (ctx.dp(TARGET_DP) * 1.2f).roundToInt()
-        val c = EdgeSnap.dismissCenter(safeArea(), size, ctx.dp(TARGET_GAP_DP))
-        val view = DismissTargetView(ctx).apply { visibility = View.GONE }
-        val params = baseParams(size, size, WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE).apply {
-            x = c.x - size / 2
-            y = c.y - size / 2
-        }
-        target = view
-        targetCenter = c
-        installWindow(ticket, view, w, params)
-    }
-
-    private fun updateTargetArmed(v: PetView) {
-        val drop = dropAt
-        val center = targetCenter
-        target?.setArmed(drop != null && center != null &&
-            EdgeSnap.overDismiss(drop, v.pixelWidth, v.pixelHeight, center, v.context.dp(TARGET_DP)))
-    }
-
-    private fun showTarget() {
-        val view = target ?: return
-        view.setArmed(false)
-        view.visibility = View.VISIBLE
-        if (animationsOn()) {
-            view.alpha = 0f
-            view.animate().alpha(1f).setDuration(150).start()
-        }
-    }
-
-    private fun hideTarget() {
-        target?.let {
-            it.animate().cancel()
-            it.visibility = View.GONE
-        }
-    }
-
-    private fun removeTarget() {
-        target?.let { remove(it) }
-        target = null
-        targetCenter = null
     }
 
     // ---- bubble ---------------------------------------------------------------------------------
@@ -2037,13 +1979,11 @@ internal object PetOverlay {
         PetMenuItem.SCREENSHOT -> R.string.pet_screenshot
         PetMenuItem.STOP -> R.string.pet_stop
         PetMenuItem.SWITCH_HOST -> R.string.pet_switch_host
-        PetMenuItem.SNOOZE -> R.string.pet_snooze
         PetMenuItem.SETTINGS -> R.string.pet_settings
         PetMenuItem.ROOM -> R.string.pet_companion_room
         PetMenuItem.UNWATCH -> R.string.pet_companion_unwatch
         PetMenuItem.WATCH -> R.string.pet_companion_watch
         PetMenuItem.TUCK -> R.string.pet_companion_tuck
-        PetMenuItem.HIDE_HOUR -> R.string.pet_companion_hide
     })
 
     private fun wheelLabel(item: PetMenuItem): String = AppStrings.get(app, when (item) {
@@ -2051,13 +1991,11 @@ internal object PetOverlay {
         PetMenuItem.SCREENSHOT -> R.string.pet_wheel_screenshot
         PetMenuItem.STOP -> R.string.pet_wheel_stop
         PetMenuItem.SWITCH_HOST -> R.string.pet_wheel_hosts
-        PetMenuItem.SNOOZE -> R.string.pet_wheel_snooze
         PetMenuItem.SETTINGS -> R.string.pet_wheel_settings
         PetMenuItem.ROOM -> R.string.pet_wheel_room
         PetMenuItem.UNWATCH -> R.string.pet_wheel_unwatch
         PetMenuItem.WATCH -> R.string.pet_wheel_watch
         PetMenuItem.TUCK -> R.string.pet_wheel_tuck
-        PetMenuItem.HIDE_HOUR -> R.string.pet_wheel_hide
     })
 
     private fun onMenu(item: PetMenuItem, ticket: OverlayWindowOwner.Ticket, target: PetPush?) {
@@ -2075,10 +2013,6 @@ internal object PetOverlay {
                 callDart("stop", mapOf("host" to target?.host, "sessionId" to target?.sessionId)) { evaluate() }
             }
             PetMenuItem.SWITCH_HOST -> showHosts(ticket)
-            PetMenuItem.SNOOZE -> {
-                dismissMenu()
-                snoozeToday()
-            }
             PetMenuItem.SETTINGS -> {
                 dismissMenu()
                 pendingSettings = true
@@ -2103,11 +2037,6 @@ internal object PetOverlay {
                 dismissMenu(animated = true)
                 putAway()
                 evaluate()
-            }
-            PetMenuItem.HIDE_HOUR -> {
-                dismissMenu()
-                snoozeUntil(now() + HIDE_MS)
-                Toast.makeText(app, AppStrings.get(app, R.string.pet_companion_hidden), Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -2165,7 +2094,6 @@ internal object PetOverlay {
         dismissMenu()
         removeBubble()
         removeAsk()
-        hideTarget()
         stopLoop()
         stopCompanion()
         petView?.animate()?.cancel()

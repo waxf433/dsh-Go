@@ -93,7 +93,8 @@ class PhoneTaskSessions(
     }
     class Admission internal constructor(internal val task: Task?, internal val epoch: Long, internal val refusal: String? = null,
         internal val scopeEpoch: Long? = task?.tasks?.admissionEpoch(), internal val startedAt: Long,
-        internal val caller: PhoneCaller? = null, internal val parentDeadlineMs: Long? = null) {
+        internal val caller: PhoneCaller? = null, internal val parentDeadlineMs: Long? = null,
+        internal val petShellScope: PetShellRunScope? = null) {
         internal var takeoverGeneration = task?.takeoverGeneration
         internal var takeoverOwner: PhoneTasks.Owner? = null
         internal var moveForUser: (() -> String)? = null
@@ -256,7 +257,8 @@ class PhoneTaskSessions(
     /** Called while PhoneBridge still holds its launch lock, before dispatch enters its pool. */
     fun admit(attribution: PhoneCaller?, parentDeadlineMs: Long? = null) = admitFrom(attribution, parentDeadlineMs, null)
 
-    internal fun admitFrom(attribution: PhoneCaller?, parentDeadlineMs: Long? = null, companionDomain: CompanionDomain?): Admission {
+    internal fun admitFrom(attribution: PhoneCaller?, parentDeadlineMs: Long? = null, companionDomain: CompanionDomain?,
+                           petShellScope: PetShellRunScope? = null): Admission {
         val startedAt = clock()
         // Only ambient recovery needs platform state. Bind the out-of-lock read to its stop epoch.
         val readinessEpoch = synchronized(lock) {
@@ -273,6 +275,9 @@ class PhoneTaskSessions(
             // B1 attribution alone does not prove the client can deliver an exact run end.
             val caller = attribution?.takeIf { it.runLifecycle == 1 }
             val key = Key(caller?.sessionId, caller?.runId)
+            if (petShellScope != null && !petShellScope.matches(caller?.sessionId, caller?.runId))
+                return Admission(null, epoch, PhoneTasks.RUN_ENDED_MESSAGE, startedAt = startedAt, caller = attribution,
+                    parentDeadlineMs = parentDeadlineMs)
             if (caller != null) {
                 if (companionDomain?.closed == true || companionDomain == null && caller.sessionId in removedHostSessions)
                     return Admission(null, epoch, PhoneTasks.RUN_ENDED_MESSAGE, startedAt = startedAt, caller = attribution, parentDeadlineMs = parentDeadlineMs)
@@ -300,7 +305,8 @@ class PhoneTaskSessions(
                 }
             }
             task.pending++
-            Admission(task, epoch, startedAt = startedAt, caller = attribution, parentDeadlineMs = parentDeadlineMs)
+            Admission(task, epoch, startedAt = startedAt, caller = attribution, parentDeadlineMs = parentDeadlineMs,
+                petShellScope = petShellScope)
         }
     }
 
@@ -581,7 +587,7 @@ class PhoneTaskSessions(
             }
             return task.core.call(call, selected, { remainingMs(admission) },
                 deadlineReached = { admission.expiredAt?.let { it >= deadlineMs(admission) } },
-                deadlineElapsedMs = deadlineMs(admission))
+                deadlineElapsedMs = deadlineMs(admission), petShellScope = admission.petShellScope)
                 .also { result ->
                     directRetry?.let {
                         val action = call.runtimePlan?.steps?.singleOrNull()?.action?.name

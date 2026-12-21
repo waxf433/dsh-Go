@@ -138,4 +138,40 @@ void main() {
     expect(prefs.quietStartMinutes, 23 * 60);
     expect(prefs.quietEndMinutes, 7 * 60);
   });
+
+  test('advanced pet profile and capability flags default off and persist without a key', () async {
+    SharedPreferences.setMockInitialValues({});
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    container.listen(petPrefsProvider, (_, _) {});
+    await pumpEventQueue();
+    final defaults = container.read(petPrefsProvider);
+    expect(defaults.allowAppLaunch, isFalse);
+    expect(defaults.allowPhoneActions, isFalse);
+    expect(defaults.allowLocalTerminal, isFalse);
+
+    final controller = container.read(petPrefsProvider.notifier);
+    await controller.setApiProfile(
+      kind: PetApiKind.anthropicCompatible,
+      baseUrl: 'https://api.example/v1',
+      model: 'pet-model',
+    );
+    await controller.setCapability(key: 'phoneActions', enabled: true);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString(PetPrefsController.keys.apiKind), 'anthropicCompatible');
+    expect(prefs.getString(PetPrefsController.keys.apiBaseUrl), 'https://api.example/v1');
+    expect(prefs.getString(PetPrefsController.keys.apiModel), 'pet-model');
+    expect(prefs.getBool(PetPrefsController.keys.allowPhoneActions), isTrue);
+    expect(prefs.getKeys().where((key) => key.toLowerCase().contains('key')), isEmpty);
+
+    final again = ProviderContainer();
+    addTearDown(again.dispose);
+    again.listen(petPrefsProvider, (_, _) {});
+    await pumpEventQueue();
+    final saved = again.read(petPrefsProvider);
+    expect(saved.apiKind, PetApiKind.anthropicCompatible);
+    expect(saved.apiBaseUrl, 'https://api.example/v1');
+    expect(saved.apiModel, 'pet-model');
+    expect(saved.allowPhoneActions, isTrue);
+  });
 }

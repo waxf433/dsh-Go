@@ -176,6 +176,131 @@ class FrameClockTest {
         assertEquals("idle", p.frame(10_001)!!.anim.name)
     }
 
+    @Test fun independentSlotsResumeInPriorityOrderRegardlessOfArrivalOrder() {
+        val p = PetPlayer(Random(2))
+        p.setState(anim(100, name = "base"), emptyList(), null, now = 0)
+        p.react(anim(100, name = "speech"), true, 0, PetPlayer.ReactionKind.SPEAKING)
+        p.react(anim(100, name = "drag"), true, 10, PetPlayer.ReactionKind.DRAG)
+        p.react(anim(100, name = "settle"), true, 20, PetPlayer.ReactionKind.SETTLE)
+        assertEquals("speech", p.frame(30)!!.anim.name)
+        p.endReaction(PetPlayer.ReactionKind.SPEAKING)
+        assertEquals("settle", p.frame(40)!!.anim.name)
+        p.endReaction(PetPlayer.ReactionKind.SETTLE)
+        assertEquals("drag", p.frame(50)!!.anim.name)
+        p.endReaction(PetPlayer.ReactionKind.DRAG)
+        assertEquals("base", p.frame(60)!!.anim.name)
+    }
+
+    @Test fun speechMasksAHeldDragWithoutRestartingItsAnimation() {
+        val p = PetPlayer()
+        p.react(anim(100, 100, name = "drag"), true, 0, PetPlayer.ReactionKind.DRAG)
+        p.react(anim(100, name = "speech"), true, 50, PetPlayer.ReactionKind.SPEAKING)
+        assertEquals("speech", p.frame(100)!!.anim.name)
+        p.endReaction(PetPlayer.ReactionKind.SPEAKING)
+        val resumed = p.frame(150)!!
+        assertEquals("drag", resumed.anim.name)
+        assertEquals(1, resumed.index)
+        assertEquals(50L, resumed.nextInMs)
+    }
+
+    @Test fun clearingOneSlotDoesNotClearSpeechOrAnotherHeldIntent() {
+        val p = PetPlayer()
+        p.setState(anim(100, name = "base"), emptyList(), null, now = 0)
+        p.react(anim(100, name = "poke"), true, 0)
+        p.react(anim(100, name = "speech"), true, 10, PetPlayer.ReactionKind.SPEAKING)
+        p.endReaction()
+        assertEquals("speech", p.frame(20)!!.anim.name)
+        p.react(anim(100, name = "drag"), true, 30, PetPlayer.ReactionKind.DRAG)
+        p.endReaction(PetPlayer.ReactionKind.DRAG)
+        assertEquals("speech", p.frame(40)!!.anim.name)
+        p.endReaction(PetPlayer.ReactionKind.SPEAKING)
+        assertEquals("base", p.frame(50)!!.anim.name)
+        assertTrue(!p.reacting)
+    }
+
+    @Test fun resetClearsEverySlotIncludingMaskedHeldActions() {
+        val p = PetPlayer()
+        p.setState(anim(100, name = "base"), emptyList(), null, now = 0)
+        p.react(anim(100, name = "drag"), true, 0, PetPlayer.ReactionKind.DRAG)
+        p.react(anim(100, name = "speech"), true, 10, PetPlayer.ReactionKind.SPEAKING)
+        p.resetReactions()
+        assertTrue(!p.reacting)
+        assertEquals("base", p.frame(20)!!.anim.name)
+    }
+
+    @Test fun pokeDuringDragOrSettleIsDiscardedEvenWhenSpeechMasksThem() {
+        for (kind in listOf(PetPlayer.ReactionKind.DRAG, PetPlayer.ReactionKind.SETTLE)) {
+            val p = PetPlayer()
+            p.setState(anim(100, name = "base"), emptyList(), null, now = 0)
+            p.react(anim(100, name = "old-poke"), true, 0)
+            p.react(anim(100, name = "gesture"), true, 10, kind)
+            p.react(anim(100, name = "speech"), true, 20, PetPlayer.ReactionKind.SPEAKING)
+            p.react(anim(100, name = "new-poke"), true, 30)
+            p.endReaction(PetPlayer.ReactionKind.SPEAKING)
+            assertEquals("gesture", p.frame(40)!!.anim.name)
+            p.endReaction(kind)
+            assertEquals("base", p.frame(50)!!.anim.name)
+        }
+    }
+
+    @Test fun maskedOneShotsExpireWithoutAFrameWhileSpeechIsVisible() {
+        for (kind in listOf(PetPlayer.ReactionKind.POKE, PetPlayer.ReactionKind.SETTLE)) {
+            val p = PetPlayer()
+            p.setState(anim(100, name = "base"), emptyList(), null, now = 0)
+            p.react(anim(100, 100, loop = false, name = "timed"), false, 10, kind)
+            p.react(anim(100, name = "speech"), true, 20, PetPlayer.ReactionKind.SPEAKING)
+            p.endReaction(PetPlayer.ReactionKind.SPEAKING)
+            assertEquals("base", p.frame(210)!!.anim.name)
+            assertTrue(!p.reacting)
+        }
+    }
+
+    @Test fun maskedOneShotResumesOnlyItsRemainingTime() {
+        val p = PetPlayer()
+        p.setState(anim(100, name = "base"), emptyList(), null, now = 0)
+        p.react(anim(100, 100, loop = false, name = "settle"), false, 10, PetPlayer.ReactionKind.SETTLE)
+        p.react(anim(100, name = "speech"), true, 20, PetPlayer.ReactionKind.SPEAKING)
+        p.endReaction(PetPlayer.ReactionKind.SPEAKING)
+        val resumed = p.frame(160)!!
+        assertEquals("settle", resumed.anim.name)
+        assertEquals(1, resumed.index)
+        assertEquals(50L, resumed.nextInMs)
+        assertEquals("base", p.frame(210)!!.anim.name)
+    }
+
+    @Test fun endingSpeechRevealsTheLatestBaseState() {
+        val p = PetPlayer()
+        p.setState(anim(100, name = "old"), emptyList(), null, now = 0)
+        p.react(anim(100, name = "speech"), true, 10, PetPlayer.ReactionKind.SPEAKING)
+        p.setState(anim(100, name = "middle"), emptyList(), null, now = 20)
+        p.setState(anim(100, name = "latest"), emptyList(), null, now = 30)
+        assertEquals("speech", p.frame(40)!!.anim.name)
+        p.endReaction(PetPlayer.ReactionKind.SPEAKING)
+        assertEquals("latest", p.frame(50)!!.anim.name)
+    }
+
+    @Test fun reducedMotionStillExpiresTimedSpeechAndMaskedSettle() {
+        val p = PetPlayer().apply { still = true }
+        p.setState(anim(100, name = "base"), emptyList(), null, now = 0)
+        p.react(anim(100, loop = false, name = "settle"), false, 0, PetPlayer.ReactionKind.SETTLE)
+        p.react(anim(100, 100, loop = false, name = "speech"), false, 10, PetPlayer.ReactionKind.SPEAKING)
+        val speech = p.frame(110)!!
+        assertEquals("speech", speech.anim.name)
+        assertEquals(0, speech.index)
+        assertEquals(100L, speech.nextInMs)
+        assertEquals("base", p.frame(210)!!.anim.name)
+        assertTrue(!p.reacting)
+        assertNull(p.frame(210)!!.nextInMs)
+    }
+
+    @Test fun expiredSettleDoesNotSuppressANewPoke() {
+        val p = PetPlayer()
+        p.react(anim(100, loop = false, name = "settle"), false, 0, PetPlayer.ReactionKind.SETTLE)
+        p.react(anim(100, loop = false, name = "poke"), false, 100)
+        assertEquals("poke", p.frame(100)!!.anim.name)
+        assertNull(p.frame(200))
+    }
+
     @Test fun reducedMotionShowsTheFirstFrameAndSchedulesNothing() {
         val typing = anim(150, 170, name = "typing")
         val p = PetPlayer(Random(1))

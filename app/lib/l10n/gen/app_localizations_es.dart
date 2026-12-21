@@ -20623,6 +20623,69 @@ class L10nEs extends L10n {
   String get petActionVoiceStart => 'Grabar';
 
   @override
+  String get litePetAdvancedApiProfileTitle => 'Configuración de API de la mascota';
+
+  @override
+  String get litePetAdvancedApiType => 'Tipo de API';
+
+  @override
+  String get litePetAdvancedApiBaseUrl => 'URL base de API';
+
+  @override
+  String get litePetAdvancedModel => 'Modelo';
+
+  @override
+  String get litePetAdvancedApiKeyKeep => 'Clave de API (en blanco conserva la guardada)';
+
+  @override
+  String get litePetAdvancedCancel => 'Cancelar';
+
+  @override
+  String get litePetAdvancedSave => 'Guardar';
+
+  @override
+  String get litePetAdvancedTitle => 'API y capacidades avanzadas';
+
+  @override
+  String get litePetAdvancedSettingsFoundationHint =>
+      'La mascota usa su propio perfil y clave de API sin cambiar el modelo de las sesiones normales.';
+
+  @override
+  String get litePetAdvancedApiProfile => 'Configuración de API';
+
+  @override
+  String get litePetAdvancedNoModel => 'Sin modelo configurado';
+
+  @override
+  String get litePetAdvancedApiKey => 'Clave de API';
+
+  @override
+  String get litePetAdvancedSaved => 'Guardada';
+
+  @override
+  String get litePetAdvancedNotSet => 'Sin configurar';
+
+  @override
+  String get litePetAdvancedApiKeyStorageHint =>
+      'Se guarda en el almacenamiento seguro del dispositivo y no se incluye en las copias de ajustes.';
+
+  @override
+  String get litePetAdvancedClearApiKey => 'Borrar clave de API';
+
+  @override
+  String get litePetAdvancedCapabilitiesHint =>
+      'Abrir aplicaciones y controlar el teléfono solo está disponible en Android, conserva la protección actual y se detiene con la pantalla apagada o bloqueada. La terminal local está desactivada de forma predeterminada y pide confirmación nativa en cada sesión de voz de la mascota; el acceso Sui/Root por sí solo no autoriza sus comandos. Bloquear la pantalla detiene los comandos; cambiar el proveedor de shell o el UID requiere una sesión nueva.';
+
+  @override
+  String get litePetAdvancedLaunchApps => 'Abrir aplicaciones';
+
+  @override
+  String get litePetAdvancedPhoneActions => 'Acciones del teléfono';
+
+  @override
+  String get litePetAdvancedLocalTerminal => 'Terminal local';
+
+  @override
   String get phoneDiagnosticsCollecting => 'Recopilando…';
 
   @override

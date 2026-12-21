@@ -591,12 +591,6 @@ private class PetWheelIcons {
                 addRoundRect(RectF(4f, 4.5f, 20f, 10.5f), 2f, 2f, Path.Direction.CW)
                 addRoundRect(RectF(4f, 13.5f, 20f, 19.5f), 2f, 2f, Path.Direction.CW)
             }
-            PetMenuItem.SNOOZE -> {
-                // A crescent: most of a circle, closed by the half circle that bites into it.
-                arcTo(RectF(3.74f, 4.26f, 19.74f, 20.26f), 14f, 242f, true)
-                arcTo(RectF(7.79f, 2.49f, 21.51f, 16.21f), 225f, -180f)
-                close()
-            }
             PetMenuItem.SETTINGS -> {
                 // Two sliders.
                 moveTo(4f, 8f); lineTo(11.4f, 8f); moveTo(16.6f, 8f); lineTo(20f, 8f)
@@ -626,11 +620,6 @@ private class PetWheelIcons {
                 moveTo(19.5f, 5f); lineTo(19.5f, 19f)
                 moveTo(4.5f, 12f); lineTo(15f, 12f)
                 moveTo(11f, 8f); lineTo(15f, 12f); lineTo(11f, 16f)
-            }
-            PetMenuItem.HIDE_HOUR -> {
-                // A clock face.
-                addCircle(12f, 12f, 8f, Path.Direction.CW)
-                moveTo(12f, 7.5f); lineTo(12f, 12f); lineTo(15.2f, 14f)
             }
         }
     }

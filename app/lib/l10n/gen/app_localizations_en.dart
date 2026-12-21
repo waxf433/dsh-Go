@@ -20387,6 +20387,68 @@ class L10nEn extends L10n {
   String get petActionVoiceStart => 'Record';
 
   @override
+  String get litePetAdvancedApiProfileTitle => 'Pet API profile';
+
+  @override
+  String get litePetAdvancedApiType => 'API type';
+
+  @override
+  String get litePetAdvancedApiBaseUrl => 'API base URL';
+
+  @override
+  String get litePetAdvancedModel => 'Model';
+
+  @override
+  String get litePetAdvancedApiKeyKeep => 'API key (blank keeps saved key)';
+
+  @override
+  String get litePetAdvancedCancel => 'Cancel';
+
+  @override
+  String get litePetAdvancedSave => 'Save';
+
+  @override
+  String get litePetAdvancedTitle => 'Advanced API and capabilities';
+
+  @override
+  String get litePetAdvancedSettingsFoundationHint =>
+      'The pet uses its own API profile and key without changing the model for ordinary sessions.';
+
+  @override
+  String get litePetAdvancedApiProfile => 'API profile';
+
+  @override
+  String get litePetAdvancedNoModel => 'No model set';
+
+  @override
+  String get litePetAdvancedApiKey => 'API key';
+
+  @override
+  String get litePetAdvancedSaved => 'Saved';
+
+  @override
+  String get litePetAdvancedNotSet => 'Not set';
+
+  @override
+  String get litePetAdvancedApiKeyStorageHint => 'Stored in device secure storage; excluded from settings backups.';
+
+  @override
+  String get litePetAdvancedClearApiKey => 'Clear API key';
+
+  @override
+  String get litePetAdvancedCapabilitiesHint =>
+      'App launch and phone actions are available only on Android, retain the existing phone safety gate, and stop when the screen is off or locked. Local terminal is off by default and asks for native confirmation for each pet voice run; Sui/Root access alone does not authorize pet commands. Locking the screen stops commands; changing the shell provider or UID requires a new run.';
+
+  @override
+  String get litePetAdvancedLaunchApps => 'Launch apps';
+
+  @override
+  String get litePetAdvancedPhoneActions => 'Phone actions';
+
+  @override
+  String get litePetAdvancedLocalTerminal => 'Local terminal';
+
+  @override
   String get phoneDiagnosticsCollecting => 'Collecting…';
 
   @override

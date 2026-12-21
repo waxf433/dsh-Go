@@ -420,33 +420,3 @@ internal class GuardedButton(context: Context, private val armedAt: Long) : Text
         return super.performAccessibilityAction(action, arguments)
     }
 }
-
-/** The 「×」 at the bottom middle while dragging; [setArmed] grows it when the pet is over it. */
-internal class DismissTargetView(context: Context) : View(context) {
-    private val palette = OverlayPalette.of(context)
-    private val disc = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = palette.fill; style = Paint.Style.FILL }
-    private val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = palette.stroke; style = Paint.Style.STROKE; strokeWidth = context.dp(1f).coerceAtLeast(1).toFloat()
-    }
-    private val cross = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = palette.ink; style = Paint.Style.STROKE; strokeWidth = context.dp(2f).toFloat(); strokeCap = Paint.Cap.ROUND
-    }
-    var armed = false
-        private set
-
-    fun setArmed(on: Boolean) {
-        if (on == armed) return
-        armed = on
-        animate().scaleX(if (on) 1.2f else 1f).scaleY(if (on) 1.2f else 1f).setDuration(120).start()
-    }
-
-    override fun onDraw(canvas: Canvas) {
-        val c = width / 2f
-        val r = c / 1.2f - ring.strokeWidth
-        canvas.drawCircle(c, c, r, disc)
-        canvas.drawCircle(c, c, r, ring)
-        val a = r * 0.36f
-        canvas.drawLine(c - a, c - a, c + a, c + a, cross)
-        canvas.drawLine(c - a, c + a, c + a, c - a, cross)
-    }
-}

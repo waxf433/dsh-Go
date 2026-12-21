@@ -9,6 +9,7 @@ import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 import io.github.ccch1mneyyy.dsh_app.DshFlutterEngine
 import io.github.ccch1mneyyy.dsh_app.wake.WakeWordService
+import io.github.ccch1mneyyy.dsh_app.pet.PetOverlay
 
 /**
  * Headless bridge between [WakeWordService] and Dart for the wake-word voice assistant.
@@ -29,6 +30,7 @@ class VoiceWakePlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
     override fun onDetachedFromEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         channel.setMethodCallHandler(null)
         if (plugin === this) {
+            PetOverlay.spriteSpeech("wake", false)
             plugin = null
             ready = false
         }
@@ -46,6 +48,8 @@ class VoiceWakePlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
                 result.success(null)
             }
             "caption" -> {
+                PetOverlay.spriteSpeech("wake", call.argument<Boolean>("visible") == true &&
+                    call.argument<Boolean>("speaking") == true)
                 VoiceCaptionOverlay.update(
                     appContext,
                     call.argument<Boolean>("visible") == true,
@@ -57,6 +61,7 @@ class VoiceWakePlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
                 result.success(null)
             }
             "finished" -> {
+                PetOverlay.spriteSpeech("wake", false)
                 VoiceCaptionOverlay.hide(appContext)
                 markFinished()
                 WakeWordService.resumeAfterVoice()
