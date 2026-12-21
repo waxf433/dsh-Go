@@ -16747,6 +16747,12 @@ class L10nZh extends L10n {
   String get litePetAppearance => '宠物外观';
 
   @override
+  String get litePetLongPressMenu => '长按菜单';
+
+  @override
+  String get litePetLongPressMenuHint => '长按可换宠物、藏起来 1 小时或打开设置';
+
+  @override
   String get litePetVoiceBubbleLifetime => '气泡停留时间';
 
   @override

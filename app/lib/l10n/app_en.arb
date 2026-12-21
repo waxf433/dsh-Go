@@ -5108,6 +5108,8 @@
   "linuxProxyUrlInvalid": "Enter an address starting with http:// or https://, such as http://127.0.0.1:7890",
   "searchKwLinux": "Linux,terminal,command line,virtual machine,gh,GitHub CLI,python,pip,proxy",
   "litePetAppearance": "Pet appearance",
+  "litePetLongPressMenu": "Long-press menu",
+  "litePetLongPressMenuHint": "Hold to change the pet, hide for one hour, or open settings",
   "litePetVoiceBubbleLifetime": "Bubble lifetime",
   "litePetVoiceBubbleHint": "Stays visible while streaming or speaking",
   "litePetVoiceBubbleNoAutoClose": "Do not close automatically",

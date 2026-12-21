@@ -94,8 +94,6 @@ internal object PetOverlay {
     private const val K_ENABLED = "enabled"
     private const val K_ALWAYS = "alwaysShow"
     private const val K_SNOOZE = "snoozedUntil"
-    private const val K_TAP_HINTS = "tapHints"
-    private const val TAP_HINTS = 3
     private const val K_SIDE = "dockSide"
     private const val K_Y = "dockY"
     private const val EDGE_DP = 8f
@@ -239,6 +237,7 @@ internal object PetOverlay {
     // ---- app state ----
     private var started = 0
     private var pendingSettings = false
+    private var pendingChangePet = false
     private var lastStatus: Map<String, Any?>? = null
     private var lastConfig: Configuration? = null
     private var openPendingIntent: PendingIntent? = null
@@ -316,8 +315,8 @@ internal object PetOverlay {
         loadRequest++
         loadingKey = null
         pendingSettings = false
+        pendingChangePet = false
         pendingVoice = false
-        returnAsk = false
         voiceHandoff++
         answerState.reset()
         askDraftState.resetProducer()
@@ -347,6 +346,8 @@ internal object PetOverlay {
         if (!initialized) return
         val p = PetPush.fromMap(args, now())
         machine.onPush(p, now())
+        petView?.longPressMenu = p.longPressMenu
+        if (!p.longPressMenu) dismissMenu()
         p.packId?.let { ensurePack(it, p.size) }
         retarget()
         evaluate()
@@ -644,7 +645,7 @@ internal object PetOverlay {
         machine.phoneTask = PhoneControl.peek()?.foregroundLine() != null
         machine.dshService = DshService.isRunning
         machine.interactive = interactive()
-        machine.holding = askView != null || menuView != null || answerState.bubbleId != null || returnAsk ||
+        machine.holding = askView != null || menuView != null || answerState.bubbleId != null ||
             companionBubble != null
         val t = now()
         val d = machine.decide(t)
@@ -695,10 +696,6 @@ internal object PetOverlay {
                     val rungByNotice = ResultSilence.rangFor(d.bubble?.sessionId, SystemClock.uptimeMillis(), NOTICE_RANG_MS)
                     if (ring != null && push != null && systemShown && petView?.isAttachedToWindow == true && !rungByNotice) {
                         alert.ring(ring, push.alertSound, push.alertHaptics)
-                    }
-                    if (returnAsk) {
-                        returnAsk = false
-                        main.post { if (!machine.appForeground && alive(petTicket)) showAsk(askFresh, askCompanion) }
                     }
                 }
             }
@@ -1263,7 +1260,10 @@ internal object PetOverlay {
             wm = w
             val ticket = windows.claim(OverlayWindowOwner.Role.PET) ?: return false
             petTicket = ticket
-            val view = PetView(ctx, petListener(ticket)).apply { setSprites(loaded) }
+            val view = PetView(ctx, petListener(ticket)).apply {
+                setSprites(loaded)
+                longPressMenu = machine.last?.longPressMenu == true
+            }
             if (view.pixelWidth <= 0) {
                 removeWindows()
                 return false
@@ -1590,14 +1590,7 @@ internal object PetOverlay {
             }
             if (dimmed) evaluate()
             dismissMenu()
-            if (companionResident) { showAsk(false); return }
             companionView?.tap(x, y) ?: react(if (leftHalf) "tapLeft" else "tapRight", loop = false)
-            // One tap used to open the conversation: say where that went, a few times.
-            val told = prefs.getInt(K_TAP_HINTS, 0)
-            if (told < TAP_HINTS) {
-                prefs.edit().putInt(K_TAP_HINTS, told + 1).apply()
-                Toast.makeText(app, AppStrings.get(app, R.string.pet_tap_hint), Toast.LENGTH_SHORT).show()
-            }
         }
 
         override fun onTap(leftHalf: Boolean) {
@@ -1605,14 +1598,17 @@ internal object PetOverlay {
             touched()
             if (dimmed) evaluate()
             dismissMenu()
-            prefs.edit().putInt(K_TAP_HINTS, TAP_HINTS).apply()
-            if (companionResident) { openCompanion(); return }
-            val push = machine.last
-            open(push?.sessionId, push?.host, null)
+            companionView?.tap(0.5f, 0.5f) ?: react(
+                if (loaded?.pack?.reaction("tickle") != null) "tickle"
+                else if (leftHalf) "tapLeft" else "tapRight",
+                loop = false,
+            )
         }
 
         override fun onLongPress(rawX: Float?, rawY: Float?) {
             if (!alive(ticket)) return
+            // Keep stale accessibility/touch callbacks behind the current policy too.
+            if (machine.last?.longPressMenu != true) return
             touched()
             // The fan blooms around where she is: out from the edge first.
             petView?.let { v -> petParams?.let { untuckNow(v, it) } }
@@ -1766,9 +1762,8 @@ internal object PetOverlay {
         val view = BubbleView(ctx) {
             if (alive(ticket)) {
                 when (b.kind) {
-                    "companion" -> showAsk(false)
-                    "voice" -> Unit
-                    else -> onBubbleTap(b)
+                    "companion", "voice" -> Unit
+                    else -> onBubbleTap()
                 }
             }
         }
@@ -1906,12 +1901,10 @@ internal object PetOverlay {
         bubbleFor = null
     }
 
-    private fun onBubbleTap(b: PetBubble) {
+    private fun onBubbleTap() {
         machine.onTouch(now())
         machine.bubbles.dismiss()
         removeBubble()
-        val push = machine.last
-        if (b.sessionId != null) open(b.sessionId, b.host, b.title) else open(push?.sessionId, push?.host, b.title)
     }
 
     /** The bubble whose answer is on its way to Dart. */
@@ -1924,7 +1917,7 @@ internal object PetOverlay {
     private fun onBubbleAction(b: PetBubble, a: BubbleAction) {
         machine.onTouch(now())
         val ask = b.ask ?: return
-        if (a.kind == BubbleAction.Kind.OPEN) return onBubbleTap(b)
+        if (a.kind == BubbleAction.Kind.OPEN) return onBubbleTap()
         val view = bubbleView ?: return
         val answer = answerState.begin(b.id) ?: return
         view.setBusy(a)
@@ -1947,7 +1940,7 @@ internal object PetOverlay {
                     removeBubble()
                 } else {
                     bubbleView?.let { v ->
-                        v.showFailed(AppStrings.get(app, R.string.pet_answer_failed), ask.kind) { onBubbleTap(b) }
+                        v.showFailed(AppStrings.get(app, R.string.pet_answer_failed), ask.kind) { onBubbleTap() }
                         refitBubble(v)
                     }
                 }
@@ -1977,7 +1970,7 @@ internal object PetOverlay {
     private var menuParams: WindowManager.LayoutParams? = null
 
     private fun showMenu(rawX: Float? = null, rawY: Float? = null) {
-        if (capture.inFlight || !interactive()) return
+        if (machine.last?.longPressMenu != true || capture.inFlight || !interactive()) return
         val currentTicket = menuView?.let { windowTickets[it] }
         if (currentTicket != null && alive(currentTicket)) {
             // Reuse the live menu: removing it would reserve MENU until the
@@ -1992,7 +1985,7 @@ internal object PetOverlay {
         slideAnim?.cancel()
         removeBubble()
         val menuTarget = machine.last
-        val rows = menuItems(menuTarget).map { item ->
+        val rows = PetMenuItem.options().map { item ->
             PetMenuView.Row(menuLabel(item), item = item, shortLabel = wheelLabel(item)) { if (alive(ticket)) onMenu(item, ticket, menuTarget) }
         }
         val view = PetMenuView(ctx, rows, onOutside = { if (alive(ticket)) dismissMenu(animated = true) }, motion = ::animationsOn)
@@ -2032,8 +2025,7 @@ internal object PetOverlay {
     }
 
     private fun menuLabel(item: PetMenuItem): String = AppStrings.get(app, when (item) {
-        PetMenuItem.ASK -> if (companionResident) R.string.pet_companion_talk else R.string.pet_ask
-        PetMenuItem.NEW_CHAT -> R.string.pet_new_chat
+        PetMenuItem.CHANGE_PET -> R.string.pet_change_pet
         PetMenuItem.SCREENSHOT -> R.string.pet_screenshot
         PetMenuItem.STOP -> R.string.pet_stop
         PetMenuItem.SWITCH_HOST -> R.string.pet_switch_host
@@ -2047,8 +2039,7 @@ internal object PetOverlay {
     })
 
     private fun wheelLabel(item: PetMenuItem): String = AppStrings.get(app, when (item) {
-        PetMenuItem.ASK -> if (companionResident) R.string.pet_wheel_talk else R.string.pet_ask
-        PetMenuItem.NEW_CHAT -> R.string.pet_new_chat
+        PetMenuItem.CHANGE_PET -> R.string.pet_change_pet
         PetMenuItem.SCREENSHOT -> R.string.pet_wheel_screenshot
         PetMenuItem.STOP -> R.string.pet_wheel_stop
         PetMenuItem.SWITCH_HOST -> R.string.pet_wheel_hosts
@@ -2064,9 +2055,11 @@ internal object PetOverlay {
     private fun onMenu(item: PetMenuItem, ticket: OverlayWindowOwner.Ticket, target: PetPush?) {
         machine.onTouch(now())
         when (item) {
-            PetMenuItem.ASK, PetMenuItem.NEW_CHAT -> {
-                dismissMenu(animated = true)
-                showAsk(fresh = item == PetMenuItem.NEW_CHAT)
+            PetMenuItem.CHANGE_PET -> {
+                dismissMenu()
+                pendingChangePet = true
+                open(null, null, null)
+                if (started > 0) deliverSettings()
             }
             PetMenuItem.SCREENSHOT -> captureScreenshot()
             PetMenuItem.STOP -> {
@@ -2110,12 +2103,6 @@ internal object PetOverlay {
             }
         }
     }
-
-    /** 切换主机: the menu's rows become the hosts, the one in use muted. */
-    /** The rows this phone can offer: the accessibility screenshot exists from Android 11. */
-    private fun menuItems(push: PetPush?) = if (companionResident) PetMenuItem.companion(
-        push, watching = CompanionScreenBridge.isEnabled(app), tuck = petView?.companionGeometry != null,
-    ) else PetMenuItem.of(push, screenshots = Build.VERSION.SDK_INT >= 30)
 
     private fun showHosts(ticket: OverlayWindowOwner.Ticket) {
         val view = menuView ?: return
@@ -2201,6 +2188,10 @@ internal object PetOverlay {
     }
 
     private fun deliverSettings() {
+        if (pendingChangePet) {
+            pendingChangePet = false
+            callDart("changePet", null) { }
+        }
         if (!pendingSettings) return
         pendingSettings = false
         listener?.onOpenSettings()
@@ -2242,7 +2233,6 @@ internal object PetOverlay {
         set(value) { askDraftState.edit(value) }
     private var voiceHandoff = 0L
     private var pendingVoice = false
-    private var returnAsk = false
     private var askRequest = 0L
 
     /**
@@ -2741,7 +2731,6 @@ internal object PetOverlay {
             started = (started - 1).coerceAtLeast(0)
             if (started == 0) {
                 machine.onForeground(false, now())
-                if (returnAsk) machine.onTouch(now())
                 evaluate()
             }
         }
@@ -2759,18 +2748,12 @@ internal object PetOverlay {
                 val cut = if (text.length > limit && text[limit - 1].isHighSurrogate() && text[limit].isLowSurrogate()) limit - 1 else limit
                 askDraft = text.take(cut)
                 prefs.edit().putString("ask_draft", askDraft).apply()
-                returnAsk = true
                 activity.moveTaskToBack(true)
             }
         }
         override fun onActivityPaused(activity: Activity) = Unit
         override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) = Unit
         override fun onActivityDestroyed(activity: Activity) = Unit
-    }
-
-    /** For the debug probe: 问一句's bar, as the menu opens it. */
-    fun probeAsk(fresh: Boolean) {
-        if (alive(petTicket)) showAsk(fresh)
     }
 
     /** For the debug probe: what the window is doing now. */

@@ -231,6 +231,7 @@ class PetOverlayChannel {
   final MethodChannel channel;
   final _statusEvents = StreamController<PetOverlayStatus>.broadcast();
   final _settings = StreamController<void>.broadcast();
+  final _appearance = StreamController<void>.broadcast();
   bool _listening = false;
   Future<Object?> Function(MethodCall)? _actions;
   Future<Object?> Function(MethodCall)? _companionActions;
@@ -382,6 +383,11 @@ class PetOverlayChannel {
     return _settings.stream;
   }
 
+  Stream<void> get appearanceRequests {
+    _listen();
+    return _appearance.stream;
+  }
+
   void _listen() {
     if (_listening) return;
     _listening = true;
@@ -392,8 +398,8 @@ class PetOverlayChannel {
           if (target is! Map) return target;
           // Reuse the actual existing local speech capability check only.
           // No ordinary Host ask/submit is called for companion text.
-          final legacy = await _actions?.call(const MethodCall('askTarget', {'fresh': false}));
-          return {...target, 'voice': legacy is Map ? legacy['voice'] : 'off'};
+          final speech = await _actions?.call(const MethodCall('voiceStatus'));
+          return {...target, 'voice': speech is Map ? speech['voice'] : 'off'};
         case 'companionAsk':
           return _companionActions?.call(call);
         case 'status':
@@ -405,6 +411,8 @@ class PetOverlayChannel {
           return {'text': await voiceFallback!(args['text'] as String)};
         case 'openSettings':
           _settings.add(null);
+        case 'changePet':
+          _appearance.add(null);
         default:
           return _actions?.call(call);
       }

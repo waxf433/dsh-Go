@@ -39,6 +39,7 @@ import '../notify/chat_alert_host.dart';
 import '../notify/voice_model_host.dart';
 import '../plugins/plugins_screen.dart';
 import '../pets/pet_settings_page.dart';
+import '../pets/pet_customize_page.dart';
 import '../phone/phone_stop_watcher.dart';
 import '../phone/system_actions_host.dart';
 import '../safe_mode/safe_mode_notice_listener.dart';
@@ -115,6 +116,7 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
 
   /// 「宠物设置」 from the floating pet's menu (every tap, not deduplicated).
   StreamSubscription<void>? _petSettings;
+  StreamSubscription<void>? _petAppearance;
 
   @override
   void initState() {
@@ -124,11 +126,15 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
     _petSettings = ref.read(petOverlayChannelProvider).settingsRequests.listen((_) {
       if (mounted) unawaited(PetSettingsPage.open(context));
     });
+    _petAppearance = ref.read(petOverlayChannelProvider).appearanceRequests.listen((_) {
+      if (mounted) unawaited(PetCustomizePage.open(context));
+    });
   }
 
   @override
   void dispose() {
     unawaited(_petSettings?.cancel());
+    unawaited(_petAppearance?.cancel());
     _drawer.dispose();
     _quickPanel.dispose();
     _drawerOpen.dispose();

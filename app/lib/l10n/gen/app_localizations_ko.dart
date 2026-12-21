@@ -16823,6 +16823,12 @@ class L10nKo extends L10n {
   String get litePetAppearance => '펫 외형';
 
   @override
+  String get litePetLongPressMenu => '길게 누르기 메뉴';
+
+  @override
+  String get litePetLongPressMenuHint => '길게 눌러 펫 변경, 1시간 숨기기 또는 설정 열기';
+
+  @override
   String get litePetVoiceBubbleLifetime => '말풍선 표시 시간';
 
   @override

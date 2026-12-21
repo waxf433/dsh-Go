@@ -279,6 +279,8 @@ internal class PetView(context: Context, private val listener: Listener) : Frame
     private var downY = 0f
     private var dragging = false
     private var longPressed = false
+    var longPressMenu = false
+    private var menuGesture = false
     private var touching = false
     private var lastX = 0f
     private var lastY = 0f
@@ -291,8 +293,11 @@ internal class PetView(context: Context, private val listener: Listener) : Frame
         if (touching && !dragging) {
             longPressed = true
             taps.clear()
-            performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
-            listener.onLongPress(lastX, lastY)
+            if (longPressMenu) {
+                menuGesture = true
+                performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+                listener.onLongPress(lastX, lastY)
+            }
         }
     }
 
@@ -327,7 +332,7 @@ internal class PetView(context: Context, private val listener: Listener) : Frame
                     removeCallbacks(longPress)
                     listener.onDragStart()
                 }
-                if (longPressed) listener.onMenuMove(event.rawX, event.rawY)
+                if (menuGesture) listener.onMenuMove(event.rawX, event.rawY)
                 else if (dragging) listener.onDrag(dx.roundToInt(), dy.roundToInt())
             }
             MotionEvent.ACTION_UP -> {
@@ -335,7 +340,7 @@ internal class PetView(context: Context, private val listener: Listener) : Frame
                 removeCallbacks(longPress)
                 tracker?.addMovement(event)
                 when {
-                    longPressed -> listener.onMenuEnd(event.rawX, event.rawY, false)
+                    longPressed -> if (menuGesture) listener.onMenuEnd(event.rawX, event.rawY, false)
                     dragging -> listener.onDragEnd(velocity())
                     else -> {
                         val size = companionGeometry
@@ -374,7 +379,7 @@ internal class PetView(context: Context, private val listener: Listener) : Frame
 
     private fun cancelGesture() {
         taps.clear()
-        val held = touching && longPressed
+        val held = touching && menuGesture
         val dragged = touching && dragging
         reset()
         if (held) listener.onMenuEnd(lastX, lastY, true)
@@ -385,6 +390,7 @@ internal class PetView(context: Context, private val listener: Listener) : Frame
         removeCallbacks(longPress)
         touching = false
         longPressed = false
+        menuGesture = false
         dragging = false
         tracker?.recycle()
         tracker = null
@@ -396,20 +402,20 @@ internal class PetView(context: Context, private val listener: Listener) : Frame
         super.onDetachedFromWindow()
     }
 
-    // ---- accessibility: a button that opens the conversation, long-press for the menu ----------
+    // ---- accessibility -------------------------------------------------------------------------
 
     override fun onInitializeAccessibilityNodeInfo(info: AccessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(info)
         info.className = "android.widget.Button"
         info.isClickable = true
-        info.isLongClickable = true
-        info.addAction(AccessibilityNodeInfo.AccessibilityAction(AccessibilityNodeInfo.ACTION_CLICK, AppStrings.get(context, R.string.pet_open_chat)))
-        info.addAction(AccessibilityNodeInfo.AccessibilityAction(AccessibilityNodeInfo.ACTION_LONG_CLICK, AppStrings.get(context, R.string.pet_more)))
+        info.isLongClickable = longPressMenu
+        info.addAction(AccessibilityNodeInfo.AccessibilityAction(AccessibilityNodeInfo.ACTION_CLICK, AppStrings.get(context, R.string.pet_play)))
+        if (longPressMenu) info.addAction(AccessibilityNodeInfo.AccessibilityAction(AccessibilityNodeInfo.ACTION_LONG_CLICK, AppStrings.get(context, R.string.pet_more)))
     }
 
     override fun performAccessibilityAction(action: Int, arguments: Bundle?): Boolean = when (action) {
         AccessibilityNodeInfo.ACTION_CLICK -> { listener.onTap(false); true }
-        AccessibilityNodeInfo.ACTION_LONG_CLICK -> { listener.onLongPress(null, null); true }
+        AccessibilityNodeInfo.ACTION_LONG_CLICK -> if (longPressMenu) { listener.onLongPress(null, null); true } else false
         else -> super.performAccessibilityAction(action, arguments)
     }
 

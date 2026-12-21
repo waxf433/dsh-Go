@@ -1,5 +1,7 @@
 {
   "litePetAppearance": "펫 외형",
+  "litePetLongPressMenu": "길게 누르기 메뉴",
+  "litePetLongPressMenuHint": "길게 눌러 펫 변경, 1시간 숨기기 또는 설정 열기",
   "litePetVoiceBubbleLifetime": "말풍선 표시 시간",
   "litePetVoiceBubbleHint": "스트리밍 또는 읽어주는 동안 계속 표시됩니다",
   "litePetVoiceBubbleNoAutoClose": "자동으로 닫지 않음",

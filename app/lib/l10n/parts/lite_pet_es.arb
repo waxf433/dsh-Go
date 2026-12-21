@@ -1,5 +1,7 @@
 {
   "litePetAppearance": "Aspecto de la mascota",
+  "litePetLongPressMenu": "Menú al mantener pulsado",
+  "litePetLongPressMenuHint": "Mantén pulsado para cambiar la mascota, ocultarla una hora o abrir ajustes",
   "litePetVoiceBubbleLifetime": "Duración de la burbuja",
   "litePetVoiceBubbleHint": "Visible mientras se transmite o habla",
   "litePetVoiceBubbleNoAutoClose": "No cerrar automáticamente",

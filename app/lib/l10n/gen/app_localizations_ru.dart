@@ -18309,6 +18309,12 @@ class L10nRu extends L10n {
   String get litePetAppearance => 'Внешность питомца';
 
   @override
+  String get litePetLongPressMenu => 'Меню долгого нажатия';
+
+  @override
+  String get litePetLongPressMenuHint => 'Удерживайте, чтобы сменить питомца, скрыть на час или открыть настройки';
+
+  @override
   String get litePetVoiceBubbleLifetime => 'Время показа пузыря';
 
   @override

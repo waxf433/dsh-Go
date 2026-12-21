@@ -5108,6 +5108,8 @@
   "linuxProxyUrlInvalid": "http:// または https:// で始まるアドレスを入力してください（例：http://127.0.0.1:7890）",
   "searchKwLinux": "Linux,ターミナル,コマンドライン,仮想マシン,gh,GitHub CLI,python,pip,プロキシ",
   "litePetAppearance": "ペットの外見",
+  "litePetLongPressMenu": "長押しメニュー",
+  "litePetLongPressMenuHint": "長押しでペットの変更、1時間非表示、設定を開けます",
   "litePetVoiceBubbleLifetime": "吹き出しの表示時間",
   "litePetVoiceBubbleHint": "ストリーミング中や読み上げ中は閉じません",
   "litePetVoiceBubbleNoAutoClose": "自動で閉じない",

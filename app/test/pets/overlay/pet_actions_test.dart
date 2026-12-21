@@ -121,91 +121,36 @@ void main() {
     await client.close();
   });
 
-  Future<Map> offer() async => await actions.handle(const MethodCall('askTarget')) as Map;
-  Future<Map> send(Map target, {bool fresh = false, String? host, int? offerId}) async => await actions.handle(
-    MethodCall('ask', {
-      'offer': offerId ?? target['offer'],
-      'host': host ?? HostRef.local.encode(),
-      'sessionId': fresh ? null : 'existing',
-      'fresh': fresh,
-      'text': 'hello from pet',
-    }),
-  ) as Map;
-
-  test('idle target sends through real ChatController with a request receipt', () async {
-    final target = await offer();
-    expect((target['current'] as Map)['sessionId'], 'existing');
-    expect((await send(target))['sent'], true);
-    expect(client.prompts.single.$1, 'existing');
-    expect(client.prompts.single.$2, 'hello from pet');
-    expect(client.prompts.single.$3, isNotEmpty);
-    expect(container.read(petAskedProvider), contains(const PetTarget(HostRef.local, 'existing')));
+  test('legacy keyboard calls cannot offer, create, or prompt ordinary sessions', () async {
+    for (final fresh in [false, true]) {
+      expect(await actions.handle(const MethodCall('askTarget')), {'error': 'pet_voice_only'});
+      expect(
+        await actions.handle(
+          MethodCall('ask', {
+            'offer': 1,
+            'host': HostRef.local.encode(),
+            'sessionId': 'existing',
+            'fresh': fresh,
+            'text': 'hello from pet',
+          }),
+        ),
+        {'error': 'pet_voice_only'},
+      );
+    }
     expect(sessions.creates, 0);
-  });
-
-  test('fresh send creates once and uses the new session', () async {
-    final target = await offer();
-    expect((await send(target, fresh: true))['sent'], true);
-    expect(sessions.creates, 1);
-    expect(client.prompts.single.$1, 'new-chat');
-  });
-
-  test('failed new send preserves the same created session for retry', () async {
-    final target = await offer();
-    client.fail = true;
-    expect((await send(target, fresh: true))['problem'], isNotEmpty);
-    client.fail = false;
-    expect((await send(target, fresh: true))['sent'], true);
-    expect(sessions.creates, 1);
-    expect(client.prompts.map((p) => p.$1), ['new-chat', 'new-chat']);
-  });
-
-  test('changed host, generation, malformed host and old offer cannot send', () async {
-    var target = await offer();
-    expect((await send(target, host: '{}'))['problem'], isNotEmpty);
-    expect((await send(target, offerId: -1))['problem'], isNotEmpty);
-    client.testMux.current = const MuxGeneration(2, 'another', '/tmp');
-    expect((await send(target))['problem'], isNotEmpty);
-    target = await offer();
-    container.read(activeHostProvider.notifier).select(const HostRef.ssh('other'));
-    expect((await send(target))['problem'], isNotEmpty);
     expect(client.prompts, isEmpty);
-  });
-
-  test('host switch during create never sends into another host', () async {
-    sessions.creation = Completer<String>();
-    final target = await offer();
-    final pending = send(target, fresh: true);
-    await Future<void>.delayed(Duration.zero);
-    container.read(activeHostProvider.notifier).select(const HostRef.ssh('other'));
-    sessions.creation!.complete('created');
-    expect((await pending)['problem'], isNotEmpty);
-    expect(client.prompts, isEmpty);
-  });
-
-  test('concurrent sends do not create or send twice', () async {
-    sessions.creation = Completer<String>();
-    final target = await offer();
-    final first = send(target, fresh: true);
-    expect((await send(target, fresh: true))['problem'], isNotEmpty);
-    sessions.creation!.complete('created');
-    expect((await first)['sent'], true);
-    expect(sessions.creates, 1);
-    expect(client.prompts, hasLength(1));
-  });
-
-  test('missing engine is explicit and never creates a chat', () async {
-    client.testMux.current = null;
-    final target = await offer();
-    expect(target['problem'], isNotEmpty);
-    expect((await send(target, fresh: true))['problem'], isNotEmpty);
-    expect(sessions.creates, 0);
   });
 
   test('malformed action host never silently becomes local', () {
     for (final input in [null, '', '{}', '{"kind":"other","id":"x"}', '{"kind":"local","id":"x"}']) {
       expect(petActionHost(input), isNull);
     }
+  });
+
+  test('voice capability query exposes no ordinary session targets', () async {
+    expect(await actions.handle(const MethodCall('voiceStatus')), {'voice': 'off'});
+    expect(sessions.creates, 0);
+    expect(client.prompts, isEmpty);
   });
 
   test('foreground fallback retains typed text without sending it', () {

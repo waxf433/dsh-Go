@@ -10354,6 +10354,8 @@
   "linuxProxyUrlInvalid": "请填 http:// 或 https:// 开头的地址，例如 http://127.0.0.1:7890",
   "searchKwLinux": "Linux,终端,命令行,虚拟机,gh,GitHub CLI,python,pip,代理",
   "litePetAppearance": "宠物外观",
+  "litePetLongPressMenu": "长按菜单",
+  "litePetLongPressMenuHint": "长按可换宠物、藏起来 1 小时或打开设置",
   "litePetVoiceBubbleLifetime": "气泡停留时间",
   "litePetVoiceBubbleHint": "流式输出或朗读时不会关闭",
   "litePetVoiceBubbleNoAutoClose": "不自动关闭",

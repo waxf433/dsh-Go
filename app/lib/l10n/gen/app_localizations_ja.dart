@@ -16793,6 +16793,12 @@ class L10nJa extends L10n {
   String get litePetAppearance => 'ペットの外見';
 
   @override
+  String get litePetLongPressMenu => '長押しメニュー';
+
+  @override
+  String get litePetLongPressMenuHint => '長押しでペットの変更、1時間非表示、設定を開けます';
+
+  @override
   String get litePetVoiceBubbleLifetime => '吹き出しの表示時間';
 
   @override

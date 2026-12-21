@@ -390,7 +390,9 @@ void main() {
 
     testWidgets('a bare pack (idle only, no reactions): taps and states fall back quietly', (tester) async {
       final bare = deepyWith({
-        'states': {'idle': ['idle']},
+        'states': {
+          'idle': ['idle'],
+        },
         'reactions': <String, Object?>{},
         'bonus': <String, Object?>{},
         'tiers': <String, Object?>{},
@@ -417,8 +419,20 @@ void main() {
       expect(petLayer(tester).playing!.name, 'idle', reason: 'no thinking state: idle is the fallback');
     });
 
-    testWidgets('long press: 换宠物 · 藏起来 1 小时 · 宠物设置; hiding it hides it', (tester) async {
+    testWidgets('long press is inert by default', (tester) async {
       await pumpPet(tester);
+      final before = container.read(petInteractionProvider);
+      await tester.longPressAt(hitBox(tester, deepy).center);
+      await tester.pumpAndSettle();
+      expect(find.text('换宠物'), findsNothing);
+      expect(find.text('藏起来 1 小时'), findsNothing);
+      expect(container.read(petInteractionProvider), before);
+    });
+
+    testWidgets('enabled long press: 换宠物 · 藏起来 1 小时 · 宠物设置; hiding it hides it', (tester) async {
+      await pumpPet(tester);
+      await container.read(petPrefsProvider.notifier).setLongPressMenu(true);
+      await tester.pump();
       await tester.longPressAt(hitBox(tester, deepy).center);
       await tester.pumpAndSettle();
       expect(find.text('换宠物'), findsOneWidget);
@@ -468,7 +482,10 @@ void main() {
     testWidgets('bonus also plays on a state that is not attention', (tester) async {
       final pack = deepyWith({
         'bonus': {
-          'thinking': {'anims': ['error'], 'chance': 0.5},
+          'thinking': {
+            'anims': ['error'],
+            'chance': 0.5,
+          },
         },
       });
       // A die that always draws zero: the chance is hit, the lone extra picked.
@@ -491,8 +508,8 @@ void main() {
   });
 
   group('ringing and reduced motion', () {
-    testWidgets('while something waits, a tap goes to look (another conversation opens)', (tester) async {
-      await pumpPet(tester, warm: ['notification']);
+    testWidgets('while something waits, a double tap plays without opening its conversation', (tester) async {
+      await pumpPet(tester, warm: ['notification', 'react-left', 'react-right', 'react-double']);
       container
           .read(testSignalsProvider.notifier)
           .set(
@@ -503,10 +520,13 @@ void main() {
           );
       await tester.pump();
       expect(petLayer(tester).playing!.name, 'notification');
+      final before = container.read(currentSessionProvider);
       await tester.tapAt(hitBox(tester, deepy, 'notification').center);
       await tester.pump();
-      expect(container.read(currentSessionProvider), 'waits');
-      expect(petLayer(tester).playing!.name, 'notification', reason: 'no poke on a tap that goes to look');
+      await tester.tapAt(hitBox(tester, deepy).center);
+      await tester.pump();
+      expect(container.read(currentSessionProvider), before);
+      expect(petLayer(tester).playing!.name, 'react-double');
     });
 
     testWidgets('animations off: no hop (it is simply there), the first frame only, no walks', (tester) async {
@@ -559,9 +579,7 @@ void main() {
   });
 
   group('bubble', () {
-    testWidgets('another conversation finished: a bubble over its head, inside the page; a tap opens it', (
-      tester,
-    ) async {
+    testWidgets('another conversation finished: tapping its bubble dismisses without navigation', (tester) async {
       await pumpPet(tester, position: 0, warm: ['error']);
       container
           .read(petEventBusProvider)
@@ -589,9 +607,10 @@ void main() {
       expect((r.bottom - (head - PetBubbleMetrics.lift)).abs(), lessThanOrEqualTo(0.5));
       expect(r.left, greaterThanOrEqualTo(PetMetrics.bubbleMargin - 0.01));
       expect(r.height, PetBubbleMetrics.height);
+      final before = container.read(currentSessionProvider);
       await tester.tap(bubble);
       await tester.pump();
-      expect(container.read(currentSessionProvider), 'other');
+      expect(container.read(currentSessionProvider), before);
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.byType(PetBubbleView), findsNothing);
     });

@@ -1,6 +1,5 @@
-// User actions from the floating pet. Offers pin the host, connection and
-// generation; sending still goes through ChatController, including sync,
-// history, prompt receipts and retries. No background host is selected here.
+// Pet overlay interactions and local speech support. Ordinary conversation
+// prompts are never accepted through this channel.
 import 'dart:async';
 import 'dart:convert';
 
@@ -14,7 +13,6 @@ import '../state/compose_inbox.dart';
 import '../state/connection_state.dart';
 import '../state/hosts_state.dart';
 import '../state/notify_state.dart';
-import '../state/sessions_state.dart';
 import '../voice/voice_model_assets.dart';
 import 'overlay_channel.dart';
 import 'pet_signals.dart';
@@ -50,28 +48,9 @@ final petHostChoicesProvider = Provider<List<PetHostChoice>>((ref) {
   return [for (final (host, label) in hosts) PetHostChoice(host, snippet(label, max: 40)!, current: host == current)];
 });
 
-class _AskOffer {
-  _AskOffer(this.id, this.host, this.connection, this.generation, this.sessionId);
-  final int id;
-  final HostRef host;
-  final HostConnection? connection;
-  final MuxGeneration? generation;
-  final String? sessionId;
-  String? created;
-}
-
 class PetOverlayActions {
   PetOverlayActions(this.ref);
   final Ref ref;
-  _AskOffer? _offer;
-  int _next = 0;
-  bool _sending = false;
-
-  bool _current(_AskOffer offer) =>
-      ref.mounted &&
-      ref.read(activeHostProvider) == offer.host &&
-      identical(ref.read(activeConnectionProvider).value, offer.connection) &&
-      identical(offer.connection?.client.mux.generation, offer.generation);
 
   Future<Object?> handle(MethodCall call) async {
     final args = call.arguments is Map ? call.arguments as Map : const {};
@@ -81,9 +60,10 @@ class PetOverlayActions {
         ref.read(petInteractionProvider.notifier).touch();
         return null;
       case 'askTarget':
-        return _target();
       case 'ask':
-        return _send(args);
+        return {'error': 'pet_voice_only'};
+      case 'voiceStatus':
+        return _voiceStatus();
       case 'answer':
         final host = petActionHost(args['host']);
         final event = args['eventId'];
@@ -121,7 +101,6 @@ class PetOverlayActions {
         final host = petActionHost(args['host']);
         if (host == null || !ref.read(petHostChoicesProvider).any((h) => h.host == host)) return false;
         ref.read(activeHostProvider.notifier).select(host);
-        _offer = null;
         return true;
       case 'stop':
         final host = petActionHost(args['host']);
@@ -145,83 +124,15 @@ class PetOverlayActions {
     }
   }
 
-  Future<Map<String, Object?>> _target() async {
-    final host = ref.read(activeHostProvider);
-    final connection = ref.read(activeConnectionProvider).value;
-    final generation = connection?.client.mux.generation;
-    final pet = ref.read(petStateProvider).target;
-    final sessions = ref.read(sessionsProvider).value ?? const <SessionSummary>[];
-    final session = pet?.host == host
-        ? sessions.where((s) => s.sessionId == pet!.sessionId && !s.running && s.agentAvailable).firstOrNull
-        : null;
-    final offer = _AskOffer(++_next, host, connection, generation, session?.sessionId);
-    _offer = offer;
+  Future<Map<String, Object?>> _voiceStatus() async {
     final voice = await _voice();
-    final label = snippet(connection?.label ?? hostLabel(host.kind, host.name), max: 40)!;
     return {
-      'offer': offer.id,
-      'fresh': {'host': host.encode(), 'line': '${appL10n.commonNewChat} · $label'},
-      if (session != null)
-        'current': {
-          'host': host.encode(),
-          'sessionId': session.sessionId,
-          'line': '${snippet(session.title, max: 20) ?? appL10n.commonUntitledChat} · $label',
-        },
-      if (connection == null || generation == null) 'problem': appL10n.commonEngineUnreachable,
       'voice': ref.read(localConnectionProvider).value?.client.mux.generation == null
           ? 'off'
           : voice == null
           ? 'missing'
           : 'ready',
     };
-  }
-
-  Future<Map<String, Object?>> _send(Map args) async {
-    Map<String, Object?> problem(String text) => {'problem': text};
-    final offer = _offer;
-    final text = args['text'];
-    final fresh = args['fresh'] == true;
-    if (_sending) return problem(appL10n.petActionSending);
-    if (offer == null ||
-        args['offer'] != offer.id ||
-        !_current(offer) ||
-        petActionHost(args['host']) != offer.host ||
-        (!fresh && args['sessionId'] != offer.sessionId) ||
-        (!fresh && offer.sessionId == null)) {
-      return problem(appL10n.petActionTargetChanged);
-    }
-    if (offer.connection == null || offer.generation == null) return problem(appL10n.commonEngineUnreachable);
-    if (text is! String || text.trim().isEmpty || text.length > 4000) return problem(appL10n.petActionSendFailed);
-    _sending = true;
-    try {
-      final id = fresh ? offer.created ??= await ref.read(sessionsProvider.notifier).create() : offer.sessionId!;
-      if (!_current(offer)) return problem(appL10n.petActionTargetChanged);
-      final chat = ref.read(chatProvider(id).notifier);
-      if (!await chat.waitForSync(isCurrent: () => _current(offer)) || !_current(offer)) {
-        return problem(appL10n.commonEngineUnreachable);
-      }
-      final state = ref.read(chatProvider(id));
-      if (state.running || state.openApproval != null || state.questions.isNotEmpty) {
-        return problem(appL10n.petActionBusy);
-      }
-      final target = PetTarget(offer.host, id);
-      ref.read(petAskedProvider.notifier).add(target);
-      final sent = await chat.send(text);
-      if (!ref.mounted) return problem(appL10n.petActionSendFailed);
-      if (!sent) {
-        ref.read(petAskedProvider.notifier).take(target);
-        return problem(
-          _current(offer)
-              ? ref.read(chatProvider(id)).error ?? appL10n.petActionSendFailed
-              : appL10n.petActionTargetChanged,
-        );
-      }
-      return {'sent': true, 'sessionId': id, 'host': offer.host.encode()};
-    } catch (_) {
-      return problem(appL10n.petActionSendFailed);
-    } finally {
-      _sending = false;
-    }
   }
 
   /// Only the phone's installed SenseVoice model. A remote or cloud selection

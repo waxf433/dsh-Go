@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pet_change_pet">更换宠物</string>
+    <string name="pet_play">逗宠物玩</string>
+</resources>

@@ -317,6 +317,7 @@ class PetState {
     this.canStop = false,
     this.hosts = const [],
     this.fade = true,
+    this.longPressMenu = false,
     this.alertSound = true,
     this.alertHaptics = true,
   });
@@ -360,6 +361,9 @@ class PetState {
   /// 「闲着时变淡」 (the overlay's dimming).
   final bool fade;
 
+  /// 「长按菜单」: off, the floating pet ignores a long press entirely.
+  final bool longPressMenu;
+
   /// The app's 声音 / 触感: whether the floating pet's result bubble, standing
   /// in for its quieted notification, may ring and buzz.
   final bool alertSound;
@@ -379,6 +383,7 @@ class PetState {
     'canStop': canStop,
     'hosts': [for (final h in hosts) h.toMap()],
     'fade': fade,
+    'longPressMenu': longPressMenu,
     'alertSound': alertSound,
     'alertHaptics': alertHaptics,
   };
@@ -399,6 +404,7 @@ class PetState {
       other.canStop == canStop &&
       listEquals(other.hosts, hosts) &&
       other.fade == fade &&
+      other.longPressMenu == longPressMenu &&
       other.alertSound == alertSound &&
       other.alertHaptics == alertHaptics;
 
@@ -417,6 +423,7 @@ class PetState {
     canStop,
     Object.hashAll(hosts),
     fade,
+    longPressMenu,
     alertSound,
     alertHaptics,
   );

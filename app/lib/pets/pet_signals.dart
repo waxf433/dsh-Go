@@ -963,6 +963,7 @@ final petScopedStateProvider = Provider.family<PetState, PetScope>((ref, scope) 
     canStop: signals.runs.any((r) => PetTarget(r.host, r.root) == petTarget(global, signals) && r.host == activeHost),
     hosts: ref.watch(petHostChoicesProvider),
     fade: prefs.fade,
+    longPressMenu: prefs.longPressMenu,
     alertSound: ref.watch(petFeelProvider.select((f) => f.sounds)),
     alertHaptics: ref.watch(petFeelProvider.select((f) => f.haptics)),
   );

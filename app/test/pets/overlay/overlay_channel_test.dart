@@ -34,6 +34,7 @@ void main() {
         packId: 'deepy-whale',
         size: PetSize.large,
         reduceMotion: true,
+        longPressMenu: true,
       );
       await PetOverlayChannel().push(state);
       expect(native.methods, ['push']);
@@ -44,11 +45,51 @@ void main() {
       expect(args['size'], 'large');
       expect(args['active'], isTrue);
       expect(args['reduceMotion'], isTrue);
+      expect(args['longPressMenu'], isTrue);
       expect((args['target'] as Map)['sessionId'], 's1');
       final bubble = args['bubble'] as Map;
       expect(bubble['text'], '修复登录 · 做完了');
       expect(bubble['untilMs'], 1729850000000);
       expect(bubble['host'], HostRef.local.encode());
+    });
+
+    test('change pet and settings callbacks use separate navigation streams', () async {
+      final channel = PetOverlayChannel();
+      var appearance = 0, settings = 0;
+      final a = channel.appearanceRequests.listen((_) => appearance++);
+      final s = channel.settingsRequests.listen((_) => settings++);
+      for (final method in ['changePet', 'openSettings']) {
+        await TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.handlePlatformMessage(
+          channel.channel.name,
+          channel.channel.codec.encodeMethodCall(MethodCall(method)),
+          (_) {},
+        );
+      }
+      await pumpEventQueue();
+      expect(appearance, 1);
+      expect(settings, 1);
+      await a.cancel();
+      await s.cancel();
+    });
+
+    test('companion target asks only for voice readiness, not ordinary targets', () async {
+      final channel = PetOverlayChannel();
+      final methods = <String>[];
+      channel.setActionHandler((call) async {
+        methods.add(call.method);
+        return {'voice': 'ready'};
+      });
+      channel.setCompanionActionHandler((_) async => {'recent': <Object>[]});
+      final response = Completer<Object?>();
+      await TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.handlePlatformMessage(
+        channel.channel.name,
+        channel.channel.codec.encodeMethodCall(const MethodCall('companionAskTarget')),
+        (data) => response.complete(channel.channel.codec.decodeEnvelope(data!)),
+      );
+      expect(await response.future, {'recent': <Object>[], 'voice': 'ready'});
+      expect(methods, ['voiceStatus']);
+      channel.setActionHandler(null);
+      channel.setCompanionActionHandler(null);
     });
 
     test('native action calls share the status channel and receive their result', () async {
@@ -97,8 +138,10 @@ void main() {
       await channel.configureCompanion();
       expect(native.calls.last.arguments, {'url': null, 'notice': null});
       removeOverlayNative();
-      await expectLater(channel.configureCompanion(page: page, notice: '她没能出来'),
-          throwsA(isA<MissingPluginException>()));
+      await expectLater(
+        channel.configureCompanion(page: page, notice: '她没能出来'),
+        throwsA(isA<MissingPluginException>()),
+      );
     });
 
     test('old status defaults to pixel and renderer problems survive controller copies', () {
@@ -106,8 +149,11 @@ void main() {
       expect(old.companionRendering, isFalse);
       expect(old.companionFallback, isFalse);
       expect(old.companionProblem, isNull);
-      final fallback = PetOverlayStatus.fromMap({'companionFallback': true,
-        'companionRendering': false, 'companionProblem': 'companion_context_lost'});
+      final fallback = PetOverlayStatus.fromMap({
+        'companionFallback': true,
+        'companionRendering': false,
+        'companionProblem': 'companion_context_lost',
+      });
       final copied = fallback.copyWith(refused: true);
       expect(copied.companionFallback, isTrue);
       expect(copied.companionProblem, 'companion_context_lost');

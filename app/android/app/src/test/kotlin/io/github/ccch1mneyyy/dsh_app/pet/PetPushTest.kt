@@ -9,6 +9,13 @@ import org.junit.Test
 class PetPushTest {
     private val now = 1_729_850_000_000L
 
+    @Test fun longPressMenuRequiresExplicitOptIn() {
+        assertFalse(PetPush.fromMap(emptyMap<String, Any>(), now).longPressMenu)
+        assertFalse(PetPush.fromMap(mapOf("longPressMenu" to "true"), now).longPressMenu)
+        assertFalse(PetPush.fromMap(mapOf("longPressMenu" to false), now).longPressMenu)
+        assertTrue(PetPush.fromMap(mapOf("longPressMenu" to true), now).longPressMenu)
+    }
+
     @Test fun readsInterfaceMdPayload() {
         val p = PetPush.fromMap(
             mapOf(

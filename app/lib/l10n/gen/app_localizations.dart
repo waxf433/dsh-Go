@@ -30773,6 +30773,18 @@ abstract class L10n {
   /// **'宠物外观'**
   String get litePetAppearance;
 
+  /// No description provided for @litePetLongPressMenu.
+  ///
+  /// In zh, this message translates to:
+  /// **'长按菜单'**
+  String get litePetLongPressMenu;
+
+  /// No description provided for @litePetLongPressMenuHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'长按可换宠物、藏起来 1 小时或打开设置'**
+  String get litePetLongPressMenuHint;
+
   /// No description provided for @litePetVoiceBubbleLifetime.
   ///
   /// In zh, this message translates to:

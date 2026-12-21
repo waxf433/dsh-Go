@@ -35,7 +35,7 @@ enum PetVoiceBubbleLifetime {
   custom(null);
 
   const PetVoiceBubbleLifetime(this.seconds);
-  static const defaultValue = seconds20;
+  static const defaultValue = seconds10;
   static const customMin = 3, customMax = 60, customDefault = 20;
   final int? seconds;
   static bool validCustom(int value) => value >= customMin && value <= customMax;
@@ -79,6 +79,7 @@ class PetPrefs {
     this.fade = true,
     this.voiceBubbleLifetime = PetVoiceBubbleLifetime.defaultValue,
     this.voiceBubbleCustomSeconds = PetVoiceBubbleLifetime.customDefault,
+    this.longPressMenu = false,
     this.proactiveEnabled = false,
     this.proactiveFrequency = PetProactiveFrequency.normal,
     this.quietStartMinutes = 23 * 60,
@@ -116,6 +117,9 @@ class PetPrefs {
   final PetVoiceBubbleLifetime voiceBubbleLifetime;
   final int voiceBubbleCustomSeconds;
   int get voiceBubbleSeconds => voiceBubbleLifetime.seconds ?? voiceBubbleCustomSeconds;
+
+  /// 长按菜单: off by default, so a long press does nothing at all.
+  final bool longPressMenu;
   final bool proactiveEnabled;
   final PetProactiveFrequency proactiveFrequency;
   final int quietStartMinutes;
@@ -140,6 +144,7 @@ class PetPrefs {
     bool? fade,
     PetVoiceBubbleLifetime? voiceBubbleLifetime,
     int? voiceBubbleCustomSeconds,
+    bool? longPressMenu,
     bool? proactiveEnabled,
     PetProactiveFrequency? proactiveFrequency,
     int? quietStartMinutes,
@@ -158,6 +163,7 @@ class PetPrefs {
     fade: fade ?? this.fade,
     voiceBubbleLifetime: voiceBubbleLifetime ?? this.voiceBubbleLifetime,
     voiceBubbleCustomSeconds: voiceBubbleCustomSeconds ?? this.voiceBubbleCustomSeconds,
+    longPressMenu: longPressMenu ?? this.longPressMenu,
     proactiveEnabled: proactiveEnabled ?? this.proactiveEnabled,
     proactiveFrequency: proactiveFrequency ?? this.proactiveFrequency,
     quietStartMinutes: quietStartMinutes ?? this.quietStartMinutes,
@@ -180,6 +186,7 @@ class PetPrefs {
       other.fade == fade &&
       other.voiceBubbleLifetime == voiceBubbleLifetime &&
       other.voiceBubbleCustomSeconds == voiceBubbleCustomSeconds &&
+      other.longPressMenu == longPressMenu &&
       other.proactiveEnabled == proactiveEnabled &&
       other.proactiveFrequency == proactiveFrequency &&
       other.quietStartMinutes == quietStartMinutes &&
@@ -200,6 +207,7 @@ class PetPrefs {
     fade,
     voiceBubbleLifetime,
     voiceBubbleCustomSeconds,
+    longPressMenu,
     proactiveEnabled,
     proactiveFrequency,
     quietStartMinutes,
@@ -220,6 +228,7 @@ class PetPrefsController extends Notifier<PetPrefs> {
     fade: 'pet.overlay_fade',
     voiceBubbleLifetime: 'pet.voice_bubble_lifetime',
     voiceBubbleCustomSeconds: 'pet.voice_bubble_custom_seconds',
+    longPressMenu: 'pet.long_press_menu',
     proactiveEnabled: 'pet.proactive_enabled',
     proactiveFrequency: 'pet.proactive_frequency',
     quietStart: 'pet.proactive_quiet_start',
@@ -290,6 +299,7 @@ class PetPrefsController extends Notifier<PetPrefs> {
         voiceBubbleCustomSeconds: customSeconds != null && PetVoiceBubbleLifetime.validCustom(customSeconds)
             ? customSeconds
             : PetVoiceBubbleLifetime.customDefault,
+        longPressMenu: prefs.getBool(keys.longPressMenu) ?? false,
         proactiveEnabled: prefs.getBool(keys.proactiveEnabled) ?? false,
         proactiveFrequency:
             PetProactiveFrequency.values.asNameMap()[prefs.getString(keys.proactiveFrequency)] ??
@@ -358,6 +368,9 @@ class PetPrefsController extends Notifier<PetPrefs> {
       await p.setString(keys.voiceBubbleLifetime, value.name);
     });
   }
+
+  Future<void> setLongPressMenu(bool enabled) =>
+      _save((s) => s.copyWith(longPressMenu: enabled), (p) => p.setBool(keys.longPressMenu, enabled));
 
   Future<void> setProactiveEnabled(bool enabled) =>
       _save((s) => s.copyWith(proactiveEnabled: enabled), (p) => p.setBool(keys.proactiveEnabled, enabled));

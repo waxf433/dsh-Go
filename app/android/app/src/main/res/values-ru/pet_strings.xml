@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pet_change_pet">Сменить питомца</string>
+    <string name="pet_play">Поиграть с питомцем</string>
+</resources>

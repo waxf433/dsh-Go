@@ -17547,6 +17547,12 @@ class L10nEn extends L10n {
   String get litePetAppearance => 'Pet appearance';
 
   @override
+  String get litePetLongPressMenu => 'Long-press menu';
+
+  @override
+  String get litePetLongPressMenuHint => 'Hold to change the pet, hide for one hour, or open settings';
+
+  @override
   String get litePetVoiceBubbleLifetime => 'Bubble lifetime';
 
   @override

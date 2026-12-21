@@ -563,7 +563,6 @@ private class PetWheelIcons {
         if (mirror) canvas.scale(-1f, 1f, 12f, 12f)
         canvas.drawPath(paths.getOrPut(item) { outline(item) }, stroke)
         when (item) {
-            PetMenuItem.ASK -> for (dx in floatArrayOf(8.6f, 12f, 15.4f)) canvas.drawCircle(dx, 10.5f, 1.05f, dot)
             PetMenuItem.SWITCH_HOST -> {
                 canvas.drawCircle(7.6f, 7.5f, 1.05f, dot)
                 canvas.drawCircle(7.6f, 16.5f, 1.05f, dot)
@@ -575,11 +574,9 @@ private class PetWheelIcons {
 
     private fun outline(item: PetMenuItem) = Path().apply {
         when (item) {
-            PetMenuItem.ASK -> bubble()
-            PetMenuItem.NEW_CHAT -> {
-                bubble()
-                moveTo(12f, 7.6f); lineTo(12f, 13.4f)
-                moveTo(9.1f, 10.5f); lineTo(14.9f, 10.5f)
+            PetMenuItem.CHANGE_PET -> {
+                addCircle(12f, 8f, 3.5f, Path.Direction.CW)
+                addRoundRect(RectF(5f, 14f, 19f, 21f), 3.5f, 3.5f, Path.Direction.CW)
             }
             PetMenuItem.SCREENSHOT -> {
                 // Four viewfinder corners around a lens.

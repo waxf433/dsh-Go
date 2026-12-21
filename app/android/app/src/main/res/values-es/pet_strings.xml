@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pet_change_pet">Cambiar mascota</string>
+    <string name="pet_play">Jugar con la mascota</string>
+</resources>

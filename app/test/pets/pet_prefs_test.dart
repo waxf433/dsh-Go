@@ -7,6 +7,22 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  test('voice bubble defaults to ten seconds without changing an explicit saved lifetime', () async {
+    expect(const PetPrefs().voiceBubbleSeconds, 10);
+    SharedPreferences.setMockInitialValues({});
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    container.listen(petPrefsProvider, (_, _) {});
+    await pumpEventQueue();
+    expect(container.read(petPrefsProvider).voiceBubbleSeconds, 10);
+    await container.read(petPrefsProvider.notifier).setVoiceBubbleLifetime(PetVoiceBubbleLifetime.seconds20);
+    final again = ProviderContainer();
+    addTearDown(again.dispose);
+    again.listen(petPrefsProvider, (_, _) {});
+    await pumpEventQueue();
+    expect(again.read(petPrefsProvider).voiceBubbleSeconds, 20);
+  });
+
   test('cold load retains the chosen pet when numeric settings are stored as ints', () async {
     const keys = PetPrefsController.keys;
     SharedPreferences.setMockInitialValues({
@@ -43,6 +59,24 @@ void main() {
     again.listen(petPrefsProvider, (_, _) {});
     await pumpEventQueue();
     expect(again.read(petPrefsProvider).fade, isFalse);
+  });
+
+  test('long-press menu defaults off and persists enabled and disabled values', () async {
+    SharedPreferences.setMockInitialValues({});
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    container.listen(petPrefsProvider, (_, _) {});
+    await pumpEventQueue();
+    expect(container.read(petPrefsProvider).longPressMenu, isFalse);
+    await container.read(petPrefsProvider.notifier).setLongPressMenu(true);
+
+    final again = ProviderContainer();
+    addTearDown(again.dispose);
+    again.listen(petPrefsProvider, (_, _) {});
+    await pumpEventQueue();
+    expect(again.read(petPrefsProvider).longPressMenu, isTrue);
+    await again.read(petPrefsProvider.notifier).setLongPressMenu(false);
+    expect((await SharedPreferences.getInstance()).getBool(PetPrefsController.keys.longPressMenu), isFalse);
   });
 
   test('主动搭话 is off until turned on, and its pace and quiet hours persist', () async {

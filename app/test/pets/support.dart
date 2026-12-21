@@ -137,6 +137,9 @@ class FixedPetPrefs extends PetPrefsController {
   Future<void> unhide() async => state = state.copyWith(clearHidden: true);
 
   @override
+  Future<void> setLongPressMenu(bool enabled) async => state = state.copyWith(longPressMenu: enabled);
+
+  @override
   Future<void> setProactiveEnabled(bool enabled) async => state = state.copyWith(proactiveEnabled: enabled);
 
   @override

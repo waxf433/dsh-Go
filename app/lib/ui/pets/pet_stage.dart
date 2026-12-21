@@ -891,18 +891,16 @@ class PetLayerState extends ConsumerState<PetLayer> with TickerProviderStateMixi
     final pet = ref.read(petScopedStateProvider(_scope));
     // Asleep: the touch wakes it, no poke on top of the yawn.
     if (pet.state == PetStateName.sleeping || pet.state == PetStateName.waking) return;
-    // Ringing: a tap goes to see what waits, like the bubble.
-    if (pet.state == PetStateName.notification && pet.target != null) {
-      Feel.tick();
-      final question = ref.read(petPendingProvider).where((p) => p.target == pet.target).firstOrNull?.question ?? false;
-      widget.onReveal?.call(pet.target!, question ? PetBubbleKind.question : PetBubbleKind.approval);
-      return;
-    }
     final now = _now;
     _taps
       ..removeWhere((t) => now.difference(t) > PetMetrics.tickleWithin)
       ..add(now);
     if (_taps.length == 1) unawaited(_rememberTap());
+    if (_taps.length == 2 && now.difference(_taps.first) <= const Duration(milliseconds: 300)) {
+      Feel.tap();
+      _play(pack.reactionOutOf('tickle', PetLayer.random) ?? pack.reactionOutOf('tapRight', PetLayer.random));
+      return;
+    }
     if (_taps.length >= PetMetrics.annoyedTaps && pack.reactions.containsKey('annoyed')) {
       // Tapped through a whole tickle and on: that is enough (felt; the knock is for deletes).
       _taps.clear();
@@ -988,6 +986,7 @@ class PetLayerState extends ConsumerState<PetLayer> with TickerProviderStateMixi
   }
 
   Future<void> _menu() async {
+    if (!ref.read(petPrefsProvider).longPressMenu) return;
     final pack = _pack;
     if (pack == null) return;
     ref.read(petInteractionProvider.notifier).touch();
@@ -1193,7 +1192,6 @@ class PetLayerState extends ConsumerState<PetLayer> with TickerProviderStateMixi
                       bubble: bubble,
                       onTap: () {
                         ref.read(petMoodProvider(PetScope.global).notifier).dismissBubble(bubble.id);
-                        widget.onReveal?.call(bubble.target, bubble.kind);
                       },
                     ),
                   ),

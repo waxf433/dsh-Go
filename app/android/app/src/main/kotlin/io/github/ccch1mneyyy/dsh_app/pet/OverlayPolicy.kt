@@ -93,36 +93,13 @@ data class PetHost(val ref: String, val label: String, val current: Boolean)
 
 /** The long-press menu's rows (docs/design/pets.md §2.7): shortcuts only where they apply. */
 enum class PetMenuItem {
-    ASK, NEW_CHAT, SCREENSHOT, STOP, SWITCH_HOST, SNOOZE, SETTINGS,
+    SCREENSHOT, STOP, SWITCH_HOST, SNOOZE, SETTINGS, CHANGE_PET,
 
     /** Hers in 「一直在」: her room, stop or start looking at the screen, tuck to the edge, away for an hour. */
     ROOM, UNWATCH, WATCH, TUCK, HIDE_HOUR;
 
     companion object {
-        /**
-         * While she is resident the floating body is her, so the menu is hers: a word, her room,
-         * what she is doing for you right now, and ways out of the way. [watching]: screen
-         * watching is on; [tuck]: her own float is out (the pixel fallback has nothing to tuck).
-         */
-        fun companion(push: PetPush?, watching: Boolean, tuck: Boolean): List<PetMenuItem> = buildList {
-            add(ASK)
-            add(ROOM)
-            add(if (watching) UNWATCH else WATCH)
-            if (push?.canStop == true) add(STOP)
-            if (tuck) add(TUCK)
-            add(HIDE_HOUR)
-        }
-
-        /** [screenshots]: whether this Android can take one (the accessibility screenshot, Android 11+). */
-        fun of(push: PetPush?, screenshots: Boolean): List<PetMenuItem> = buildList {
-            add(ASK)
-            add(NEW_CHAT)
-            if (screenshots) add(SCREENSHOT)
-            if (push?.canStop == true) add(STOP)
-            if ((push?.hosts?.size ?: 0) > 1) add(SWITCH_HOST)
-            add(SNOOZE)
-            add(SETTINGS)
-        }
+        fun options(): List<PetMenuItem> = listOf(CHANGE_PET, HIDE_HOUR, SETTINGS)
     }
 }
 
@@ -169,6 +146,8 @@ data class PetPush(
     val hosts: List<PetHost> = emptyList(),
     /** 「闲着时变淡」: off, she stays whole and lit however long nothing goes on. */
     val fade: Boolean = true,
+    /** 「长按菜单」: off, a long press on her does nothing at all. */
+    val longPressMenu: Boolean = false,
     /** The app's 声音 / 触感 switches: what her result bubble may add when it stands in for the notification. */
     val alertSound: Boolean = true,
     val alertHaptics: Boolean = true,
@@ -237,6 +216,7 @@ data class PetPush(
                     PetHost(ref, clean(h["label"] as? String, MAX_TITLE) ?: return@mapNotNull null, h["current"] == true)
                 },
                 fade = m["fade"] != false,
+                longPressMenu = m["longPressMenu"] == true,
                 alertSound = m["alertSound"] != false,
                 alertHaptics = m["alertHaptics"] != false,
             )

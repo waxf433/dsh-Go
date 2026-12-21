@@ -1,5 +1,7 @@
 {
   "litePetAppearance": "Pet appearance",
+  "litePetLongPressMenu": "Long-press menu",
+  "litePetLongPressMenuHint": "Hold to change the pet, hide for one hour, or open settings",
   "litePetVoiceBubbleLifetime": "Bubble lifetime",
   "litePetVoiceBubbleHint": "Stays visible while streaming or speaking",
   "litePetVoiceBubbleNoAutoClose": "Do not close automatically",

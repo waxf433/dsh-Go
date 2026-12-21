@@ -17765,6 +17765,12 @@ class L10nEs extends L10n {
   String get litePetAppearance => 'Aspecto de la mascota';
 
   @override
+  String get litePetLongPressMenu => 'Menú al mantener pulsado';
+
+  @override
+  String get litePetLongPressMenuHint => 'Mantén pulsado para cambiar la mascota, ocultarla una hora o abrir ajustes';
+
+  @override
   String get litePetVoiceBubbleLifetime => 'Duración de la burbuja';
 
   @override

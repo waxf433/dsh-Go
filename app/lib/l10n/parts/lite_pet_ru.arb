@@ -1,5 +1,7 @@
 {
   "litePetAppearance": "Внешность питомца",
+  "litePetLongPressMenu": "Меню долгого нажатия",
+  "litePetLongPressMenuHint": "Удерживайте, чтобы сменить питомца, скрыть на час или открыть настройки",
   "litePetVoiceBubbleLifetime": "Время показа пузыря",
   "litePetVoiceBubbleHint": "Остаётся видимым во время ответа и озвучивания",
   "litePetVoiceBubbleNoAutoClose": "Не закрывать автоматически",

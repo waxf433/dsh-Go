@@ -13,7 +13,7 @@ class _LoopbackHttp extends HttpOverrides {}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  test('dev fixture sends real HTTP prompts, approvals, questions and local speech', () async {
+  test('dev fixture rejects keyboard prompts and retains approvals, questions and local speech', () async {
     final previous = HttpOverrides.current;
     HttpOverrides.global = _LoopbackHttp();
     final p = await PetActionsProbe.start();
@@ -28,27 +28,27 @@ void main() {
         }
       }
 
-      final offer = await call('askTarget');
-      expect(offer['voice'], 'ready');
+      expect(await call('voiceStatus'), {'voice': 'ready'});
+      expect(await call('askTarget'), {'error': 'pet_voice_only'});
       expect(
         await call('ask', {
-          'offer': offer['offer'],
+          'offer': 1,
           'host': probeHost.encode(),
           'sessionId': probeSession,
           'text': 'hello from fixture',
         }),
-        containsPair('sent', true),
+        {'error': 'pet_voice_only'},
       );
-      final fresh = await call('askTarget');
       expect(
         await call('ask', {
-          'offer': fresh['offer'],
+          'offer': 2,
           'host': probeHost.encode(),
           'fresh': true,
           'text': 'new fixture session',
         }),
-        containsPair('sessionId', 'probe-new-1'),
+        {'error': 'pet_voice_only'},
       );
+      expect(p.snapshot['promptCount'], 0);
 
       for (final decision in ['allow', 'reject', 'Blue']) {
         final kind = decision == 'Blue' ? 'question' : 'approval';
