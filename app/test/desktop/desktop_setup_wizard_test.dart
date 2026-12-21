@@ -2,17 +2,12 @@ import 'dart:async';
 
 import 'package:dsh_app/desktop/dsh_presence.dart';
 import 'package:dsh_app/desktop/this_computer.dart';
-import 'package:dsh_app/desktop/ui/desktop_layout_state.dart';
-import 'package:dsh_app/desktop/ui/desktop_sidebar.dart';
 import 'package:dsh_app/desktop/ui/first_run.dart';
 import 'package:dsh_app/desktop/windows_firewall.dart';
 import 'package:dsh_app/l10n/l10n.dart';
 import 'package:dsh_app/state/connection_state.dart';
 import 'package:dsh_app/state/hosts_state.dart';
 import 'package:dsh_app/state/settings_state.dart';
-import 'package:dsh_app/state/update_state.dart';
-import 'package:dsh_app/update/release.dart';
-import 'package:dsh_app/update/version.dart';
 import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -101,67 +96,6 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, '开始'));
     await tester.pumpAndSettle();
     expect(finished, isTrue);
-  });
-
-  testWidgets('DesktopSidebar shows update pill when desktop update is available and invokes onUpdate', (tester) async {
-    useDesktop(tester, const Size(1180, 760));
-    AppLocale.use(AppLocale.zhCN);
-    var tapped = false;
-
-    final state = AppUpdateState(
-      loaded: true,
-      installable: true,
-      desktopInstaller: true,
-      current: const AppVersion(2, 1, 1),
-      check: UpdateCheckPhase.available,
-      latest: ReleaseInfo(
-        version: const AppVersion(2, 2, 0),
-        tag: 'v2.2.0',
-        apks: const {},
-        desktopAsset: ReleaseAsset(
-          name: 'dsh-go-windows-x64-2.2.0-setup.exe',
-          url: Uri.parse('https://dl.chimneys.ai/download/2.2.0/dsh-go-windows-x64-2.2.0-setup.exe'),
-        ),
-      ),
-    );
-
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          ...desktopOverrides(),
-          appUpdateProvider.overrideWith(() => _FixedUpdate(state)),
-        ],
-        child: MaterialApp(
-          theme: testTheme(Brightness.light),
-          locale: AppLocale.zhCN,
-          supportedLocales: AppLocale.supported,
-          localizationsDelegates: const [L10n.delegate, ...GlobalMaterialLocalizations.delegates],
-          home: Scaffold(
-            body: SizedBox(
-              width: DesktopLayout.defaultWidth,
-              child: DesktopSidebar(
-                openWidth: DesktopLayout.defaultWidth,
-                section: DesktopSection.chat,
-                onSection: (_) {},
-                onNewChat: () {},
-                onChatShown: () {},
-                onFeatures: () {},
-                onSettings: () {},
-                onManageWorkspaces: () {},
-                onUpdate: () => tapped = true,
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-    await tester.pumpAndSettle();
-
-    final pill = find.byKey(const ValueKey('desktop-sidebar-update'));
-    expect(pill, findsOneWidget);
-    expect(find.text('发现新版本 2.2.0'), findsOneWidget);
-    await tester.tap(pill);
-    expect(tapped, isTrue);
   });
 
   testWidgets('Step 1 waits while activeConnection is loading instead of claiming DSH-only done', (tester) async {
@@ -366,13 +300,7 @@ class _FakeFirewallChannel extends WindowsFirewallChannel {
   Future<WindowsFirewallResult> allowHost({String? program}) async => const WindowsFirewallResult.allowed();
 }
 
-class _FixedUpdate extends AppUpdateController {
-  _FixedUpdate(this._state);
-  final AppUpdateState _state;
 
-  @override
-  AppUpdateState build() => _state;
-}
 
 class _FixedThisHost extends ActiveHostController {
   @override

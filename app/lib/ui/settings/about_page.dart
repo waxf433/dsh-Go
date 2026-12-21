@@ -9,20 +9,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../l10n/l10n.dart';
 import '../../state/app_info.dart';
 import '../../state/star_prompt.dart' show starLinkOpenerProvider;
-import '../../state/update_state.dart';
 import '../shell/brand_mark.dart';
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
-import 'index/spots.dart';
 import 'settings_widgets.dart';
 
 /// The installed version as the app shows it: `0.9.6 (10271234)`.
-String installedVersionLabel(WidgetRef ref) {
-  // What Android reports as installed (the compiled-in constant until it does).
-  final installed = ref.watch(appUpdateProvider.select((s) => s.current));
-  return installed.build == null ? installed.name : '${installed.name} (${installed.build})';
-}
+String installedVersionLabel() => AppInfo.displayVersion;
 
 class AboutPage extends ConsumerWidget {
   const AboutPage({super.key});
@@ -31,7 +25,7 @@ class AboutPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final version = installedVersionLabel(ref);
+    final version = installedVersionLabel();
     return AppPage.list(
       title: l10n.hubAbout,
       children: [

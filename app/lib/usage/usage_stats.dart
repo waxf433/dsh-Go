@@ -23,7 +23,6 @@ import '../state/android_features.dart';
 import '../state/connection_state.dart';
 import '../state/notify_state.dart' show appForegroundProvider;
 import '../state/phone_state.dart' show phoneChannelProvider;
-import '../state/update_state.dart';
 import 'usage_ledger.dart';
 import 'usage_net.dart';
 import 'usage_v4_ledger.dart';
@@ -251,35 +250,6 @@ class UsageStatsController extends Notifier<UsageStatsState> {
     if (_v4Platform) {
       ref.listen(localConnectionProvider.select((s) => s.value?.client), (_, client) {
         if (client != null && observesChatLogUsage) unawaited(_syncEngineUsage(client, true));
-      });
-      void Function(UsageOutcome, {UsageOperation? actual})? download;
-      void Function(UsageOutcome, {UsageOperation? actual})? install;
-      ref.listen(appUpdateProvider, (previous, next) {
-        if (next.task == UpdateTaskPhase.installing) {
-          install ??= beginOperation(UsageOperation.updateInstall);
-        } else if (previous?.task == UpdateTaskPhase.installing) {
-          install?.call(switch (next.task) {
-            UpdateTaskPhase.idle when next.current != previous?.current => UsageOutcome.ready,
-            UpdateTaskPhase.failed => UsageOutcome.failed,
-            _ => UsageOutcome.unknown,
-          });
-          install = null;
-        }
-        final task = next.task;
-        switch (task) {
-          case UpdateTaskPhase.downloading:
-            download ??= beginOperation(UsageOperation.updateDownload);
-          case UpdateTaskPhase.verifying:
-            break;
-          default:
-            download?.call(switch (task) {
-              UpdateTaskPhase.ready => UsageOutcome.ready,
-              UpdateTaskPhase.failed => UsageOutcome.failed,
-              UpdateTaskPhase.idle => UsageOutcome.cancelled,
-              _ => UsageOutcome.unknown,
-            });
-            download = null;
-        }
       });
     }
     final channel = ref.read(phoneChannelProvider);

@@ -12,7 +12,6 @@ import '../../l10n/l10n.dart';
 import '../../state/agent_backend_state.dart';
 import '../../state/agent_known_state.dart' show acpDshBackendId;
 import '../../state/settings_state.dart';
-import '../../state/update_state.dart';
 import '../../ui/common/fluid_bits.dart' show DrawnCheck;
 import '../../ui/common/status_dot.dart' show StatusTone;
 import '../../ui/remote/agent_settings_page.dart' show agentBackendStatus;
@@ -68,8 +67,6 @@ class DesktopSetupPrefsStep extends ConsumerWidget {
     final theme = Theme.of(context);
     final hairline = DshSurfaces.of(context).card.hairline;
     final themeMode = ref.watch(settingsProvider.select((s) => s.themeMode));
-    final canCheckUpdates = ref.watch(appUpdateProvider.select((u) => u.loaded && u.checkable));
-    final autoUpdate = ref.watch(appUpdateProvider.select((u) => u.autoCheck));
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -145,17 +142,6 @@ class DesktopSetupPrefsStep extends ConsumerWidget {
                     onChanged: (v) => unawaited(DesktopWindow.instance.setCloseToTray(v)),
                   ),
                 ),
-                if (canCheckUpdates) ...[
-                  Divider(height: 1, thickness: 0.5, indent: 16, endIndent: 16, color: hairline),
-                  _HabitToggleRow(
-                    key: const ValueKey('wizard-auto-update'),
-                    icon: AppIcons.autoUpdate,
-                    title: l10n.desktopPrefsAutoUpdate,
-                    subtitle: l10n.desktopPrefsAutoUpdateHint,
-                    value: autoUpdate,
-                    onChanged: (v) => unawaited(ref.read(appUpdateProvider.notifier).setAutoCheck(v)),
-                  ),
-                ],
               ],
             ),
           ),
@@ -774,8 +760,6 @@ class DesktopSetupReadyStep extends ConsumerWidget {
             .where((b) => (!hideAcpDsh || b.id != acpDshBackendId) && agentBackendStatus(l10n, b).$1 == StatusTone.ok)
             .length;
     final themeMode = ref.watch(settingsProvider.select((s) => s.themeMode));
-    final canCheckUpdates = ref.watch(appUpdateProvider.select((u) => u.loaded && u.checkable));
-    final autoUpdate = ref.watch(appUpdateProvider.select((u) => u.autoCheck));
 
     final themeLabel = switch (themeMode) {
       ThemeMode.light => l10n.commonLight,
@@ -785,7 +769,6 @@ class DesktopSetupReadyStep extends ConsumerWidget {
     final habitsText = [
       themeLabel,
       if (DesktopWindow.instance.autoStart.value) l10n.desktopAutoStart,
-      if (canCheckUpdates && autoUpdate) l10n.desktopPrefsAutoUpdate,
     ].join(' · ');
 
     final said = [

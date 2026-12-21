@@ -1,10 +1,5 @@
 #include "windows_installer.h"
 
-#include <shellapi.h>
-
-#include <fstream>
-#include <vector>
-
 namespace windows_installer {
 namespace {
 
@@ -28,48 +23,6 @@ bool FileExistsRegular(const std::wstring& path) {
   DWORD attrs = ::GetFileAttributesW(path.c_str());
   return attrs != INVALID_FILE_ATTRIBUTES &&
          (attrs & FILE_ATTRIBUTE_DIRECTORY) == 0;
-}
-
-bool PathExistsAny(const std::wstring& path) {
-  if (path.empty()) return false;
-  return ::GetFileAttributesW(path.c_str()) != INVALID_FILE_ATTRIBUTES;
-}
-
-bool EndsWithExe(const std::wstring& path) {
-  if (path.size() < 4) return false;
-  const wchar_t* ext = path.c_str() + (path.size() - 4);
-  return ::_wcsicmp(ext, L".exe") == 0;
-}
-
-bool HasPeMagic(const std::wstring& path) {
-  HANDLE handle = ::CreateFileW(path.c_str(), GENERIC_READ,
-                                FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr,
-                                OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
-  if (handle == INVALID_HANDLE_VALUE) {
-    return false;
-  }
-  unsigned char header[2] = {0, 0};
-  DWORD read = 0;
-  BOOL ok = ::ReadFile(handle, header, 2, &read, nullptr);
-  ::CloseHandle(handle);
-  return ok && read == 2 && header[0] == 'M' && header[1] == 'Z';
-}
-
-bool ContainsUnsafeArgChar(const std::wstring& value) {
-  for (wchar_t ch : value) {
-    if (ch == L'"' || ch < 0x20) {
-      return true;
-    }
-  }
-  return false;
-}
-
-std::wstring StripTrailingSlash(std::wstring path) {
-  while (path.size() > 3 &&
-         (path.back() == L'\\' || path.back() == L'/')) {
-    path.pop_back();
-  }
-  return path;
 }
 
 }  // namespace
@@ -143,87 +96,6 @@ InstallInfo GetInstallInfo(const std::wstring& exe_path) {
     }
   }
   return info;
-}
-
-LaunchResult LaunchInstaller(const std::wstring& installer_path,
-                             bool silent,
-                             const std::wstring& install_dir) {
-  if (installer_path.empty() || ContainsUnsafeArgChar(installer_path)) {
-    return {false, "invalid_path", "installer path is empty or invalid"};
-  }
-  if (!FileExistsRegular(installer_path)) {
-    return {false, "not_found", "installer file does not exist"};
-  }
-  if (!EndsWithExe(installer_path)) {
-    return {false, "invalid_type", "installer must be a .exe file"};
-  }
-  if (!HasPeMagic(installer_path)) {
-    return {false, "invalid_pe", "installer is not a valid Windows executable"};
-  }
-
-  std::wstring params;
-  if (silent) {
-    // Preserve the live Windows auto-start state instead of letting Setup's
-    // UsePreviousTasks re-enable an entry the user disabled in Settings.
-    std::wstring autostart_task =
-        GetAutoStart() ? L"/MERGETASKS=autostart" : L"/MERGETASKS=!autostart";
-    params = L"/SILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS " +
-             autostart_task + L" /relaunch=1 /waitpid=" +
-             std::to_wstring(::GetCurrentProcessId());
-  } else {
-    params = L"/CLOSEAPPLICATIONS /RESTARTAPPLICATIONS";
-  }
-
-  if (!install_dir.empty()) {
-    if (ContainsUnsafeArgChar(install_dir)) {
-      return {false, "invalid_dir", "installDir contains invalid characters"};
-    }
-    params += L" /DIR=\"" + StripTrailingSlash(install_dir) + L"\"";
-  }
-
-  SHELLEXECUTEINFOW sei{};
-  sei.cbSize = sizeof(sei);
-  sei.fMask = SEE_MASK_NOCLOSEPROCESS | SEE_MASK_FLAG_NO_UI;
-  sei.lpVerb = L"open";
-  sei.lpFile = installer_path.c_str();
-  sei.lpParameters = params.c_str();
-  sei.nShow = SW_SHOWNORMAL;
-
-  if (!::ShellExecuteExW(&sei)) {
-    DWORD err = ::GetLastError();
-    if (err == ERROR_CANCELLED) {
-      return {false, "cancelled", "installer elevation was cancelled"};
-    }
-    return {false, "launch_failed",
-            "ShellExecuteExW failed with error " + std::to_string(err)};
-  }
-  if (sei.hProcess != nullptr) {
-    ::CloseHandle(sei.hProcess);
-  }
-  return {true, "", ""};
-}
-
-LaunchResult RevealInExplorer(const std::wstring& target_path) {
-  if (target_path.empty() || ContainsUnsafeArgChar(target_path)) {
-    return {false, "invalid_path", "target path is empty or invalid"};
-  }
-  if (!PathExistsAny(target_path)) {
-    return {false, "not_found", "target path does not exist"};
-  }
-  std::wstring params = L"/select,\"" + target_path + L"\"";
-  SHELLEXECUTEINFOW sei{};
-  sei.cbSize = sizeof(sei);
-  sei.fMask = SEE_MASK_FLAG_NO_UI;
-  sei.lpVerb = L"open";
-  sei.lpFile = L"explorer.exe";
-  sei.lpParameters = params.c_str();
-  sei.nShow = SW_SHOWNORMAL;
-  if (!::ShellExecuteExW(&sei)) {
-    DWORD err = ::GetLastError();
-    return {false, "launch_failed",
-            "explorer.exe failed with error " + std::to_string(err)};
-  }
-  return {true, "", ""};
 }
 
 }  // namespace windows_installer

@@ -46,7 +46,7 @@ import '../pets/pet_perch.dart';
 import '../plugins/native/native_message_scope.dart';
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
-import '../update/update_sheet.dart' show checkForUpdates;
+import '../settings/about_page.dart';
 import 'agent/agent_mark.dart';
 import 'chat_rows.dart';
 import 'chat_rows_cache.dart';
@@ -974,9 +974,8 @@ class _ChatListState extends ConsumerState<ChatList> with TickerProviderStateMix
     final divider = themeStyle.components.turnDivider;
     final dividerColor = divider == ThemeTurnDivider.none ? null : Theme.of(context).colorScheme.outlineVariant;
     final fenceKey = ref.watch(
-      nativeMessageFencesProvider('dsh').select(
-        (fences) => fences.map((f) => '${f.package}/${f.id}:${f.languages.join('+')}').join(','),
-      ),
+      nativeMessageFencesProvider('dsh')
+          .select((fences) => fences.map((f) => '${f.package}/${f.id}:${f.languages.join('+')}').join(',')),
     );
     if (motion != _builtMotion ||
         locale != _builtLocale ||
@@ -1533,7 +1532,10 @@ class _ChatListState extends ConsumerState<ChatList> with TickerProviderStateMix
     }
     if (refused) {
       if (code == 'CLIENT_UPGRADE_REQUIRED' && !wordsForIos && ref.read(activeHostProvider).kind == HostKind.local) {
-        return (label: appL10n.updateCheck, onPressed: () => checkForUpdates(context, ref));
+        return (
+          label: appL10n.hubAbout,
+          onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AboutPage())),
+        );
       }
       return widget.onSwitchModel == null ? null : (label: appL10n.chatSwitchModel, onPressed: _switchModel);
     }

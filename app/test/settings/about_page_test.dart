@@ -6,14 +6,13 @@ import 'package:dsh_app/remote/secret_store.dart' show MemorySecretStore;
 import 'package:dsh_app/state/easter_egg_state.dart';
 import 'package:dsh_app/state/star_prompt.dart';
 import 'package:dsh_app/state/stargazer_verify_state.dart';
-import 'package:dsh_app/state/update_state.dart';
+import 'package:dsh_app/state/app_info.dart';
 import 'package:dsh_app/state/workshop_account_state.dart';
 import 'package:dsh_app/ui/settings/about_page.dart';
 import 'package:dsh_app/ui/settings/settings_widgets.dart';
 import 'package:dsh_app/ui/settings/stargazer_plaque.dart' show WhaleIslandSettingsBanner;
 import 'package:dsh_app/ui/star/star_prompt_dialog.dart';
 import 'package:dsh_app/ui/theme/theme.dart';
-import 'package:dsh_app/update/version.dart';
 import 'package:dsh_app/whale_island/whale_island_client.dart';
 import 'package:dsh_app/whale_island/whale_island_dna.dart';
 import 'package:dsh_app/ui/whale_island/whale_island_stage_sheet.dart';
@@ -24,11 +23,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/test_fonts.dart';
-
-class _FixedUpdate extends AppUpdateController {
-  @override
-  AppUpdateState build() => const AppUpdateState(current: AppVersion(1, 0, 2, build: 42));
-}
 
 class _StarStore implements StarPromptStore {
   final writes = <StarPromptRecord>[];
@@ -77,7 +71,6 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          appUpdateProvider.overrideWith(_FixedUpdate.new),
           starLinkOpenerProvider.overrideWithValue((uri) => opener(uri)),
           starPromptStoreProvider.overrideWithValue(store),
           starPromptGateProvider.overrideWithValue(false),
@@ -120,7 +113,7 @@ void main() {
       testWidgets('author profiles fit 360dp at 1.3x in $locale $brightness', (tester) async {
         await pump(tester, locale: locale, brightness: brightness, scale: 1.3);
         final l10n = lookupL10n(locale);
-        expect(find.text('1.0.2 (42)'), findsOneWidget);
+        expect(find.text(AppInfo.displayVersion), findsOneWidget);
         expect(find.byKey(const ValueKey('settings-star')), findsOneWidget);
 
         final authorHeading = find.text(l10n.hubAboutAuthor);
@@ -291,7 +284,6 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          appUpdateProvider.overrideWith(_FixedUpdate.new),
           starLinkOpenerProvider.overrideWithValue((uri) => opener(uri)),
           starPromptStoreProvider.overrideWithValue(store),
           starPromptGateProvider.overrideWithValue(false),
@@ -369,7 +361,6 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          appUpdateProvider.overrideWith(_FixedUpdate.new),
           starLinkOpenerProvider.overrideWithValue((uri) => opener(uri)),
           starPromptStoreProvider.overrideWithValue(store),
           starPromptGateProvider.overrideWithValue(false),

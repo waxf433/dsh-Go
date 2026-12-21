@@ -11,7 +11,6 @@ import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
 import '../../state/app_info.dart';
 import '../../state/easter_egg_state.dart';
-import '../../state/update_state.dart';
 import '../common/app_dialog.dart';
 import '../common/app_sheet.dart';
 import '../common/sheet_title_bar.dart';
@@ -74,7 +73,7 @@ class EasterEggTicketDialog extends ConsumerWidget {
     final colors = DshColors.of(context);
     final scale = MediaQuery.textScalerOf(context);
     final egg = ref.watch(easterEggProvider);
-    final hull = ref.watch(appUpdateProvider.select((s) => s.current.name));
+    final hull = AppInfo.version.split('+').first;
     final callsign = egg.callsign ?? '042A';
     final total = EasterEggBadgeId.values.length;
 

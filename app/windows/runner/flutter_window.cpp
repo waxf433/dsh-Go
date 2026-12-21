@@ -261,10 +261,6 @@ void FlutterWindow::HandleWindowsCall(
     HandleSetAutoStart(args, std::move(result));
   } else if (method == "getDesktopInstallInfo") {
     HandleGetDesktopInstallInfo(std::move(result));
-  } else if (method == "launchDesktopInstaller") {
-    HandleLaunchDesktopInstaller(args, std::move(result));
-  } else if (method == "revealInExplorer") {
-    HandleRevealInExplorer(args, std::move(result));
   } else {
     result->NotImplemented();
   }
@@ -544,62 +540,6 @@ void FlutterWindow::HandleGetDesktopInstallInfo(
   map[flutter::EncodableValue("freeBytes")] =
       flutter::EncodableValue(info.free_bytes);
   result->Success(flutter::EncodableValue(std::move(map)));
-}
-
-void FlutterWindow::HandleLaunchDesktopInstaller(
-    const flutter::EncodableMap* args,
-    std::unique_ptr<flutter::MethodResult<flutter::EncodableValue>> result) {
-  const auto* raw_path = FindString(args, "path");
-  if (raw_path == nullptr || raw_path->empty()) {
-    result->Error("invalid_args", "path is required");
-    return;
-  }
-  std::wstring installer_path;
-  if (!Utf16FromUtf8(*raw_path, &installer_path)) {
-    result->Error("invalid_args", "path is not valid UTF-8");
-    return;
-  }
-  bool silent = false;
-  if (const auto* raw_silent = FindValue(args, "silent")) {
-    if (const auto* flag = std::get_if<bool>(raw_silent)) {
-      silent = *flag;
-    }
-  }
-  std::wstring install_dir;
-  if (const auto* raw_dir = FindString(args, "installDir")) {
-    if (!raw_dir->empty() && !Utf16FromUtf8(*raw_dir, &install_dir)) {
-      result->Error("invalid_args", "installDir is not valid UTF-8");
-      return;
-    }
-  }
-  auto outcome =
-      windows_installer::LaunchInstaller(installer_path, silent, install_dir);
-  if (!outcome.ok) {
-    result->Error(outcome.error_code, outcome.error_message);
-    return;
-  }
-  result->Success(flutter::EncodableValue(true));
-}
-
-void FlutterWindow::HandleRevealInExplorer(
-    const flutter::EncodableMap* args,
-    std::unique_ptr<flutter::MethodResult<flutter::EncodableValue>> result) {
-  const auto* raw_path = FindString(args, "path");
-  if (raw_path == nullptr || raw_path->empty()) {
-    result->Error("invalid_args", "path is required");
-    return;
-  }
-  std::wstring target_path;
-  if (!Utf16FromUtf8(*raw_path, &target_path)) {
-    result->Error("invalid_args", "path is not valid UTF-8");
-    return;
-  }
-  auto outcome = windows_installer::RevealInExplorer(target_path);
-  if (!outcome.ok) {
-    result->Error(outcome.error_code, outcome.error_message);
-    return;
-  }
-  result->Success(flutter::EncodableValue(true));
 }
 
 LRESULT

@@ -132,9 +132,7 @@ class DesktopWindow with WindowListener, TrayListener implements WindowControls 
   final autoStart = ValueNotifier(false);
 
   final _pairRequests = StreamController<void>.broadcast();
-  final _updateCheckRequests = StreamController<void>.broadcast();
   bool _pairPending = false;
-  bool _updateCheckPending = false;
   bool _trayReady = false;
   bool _nativeWindowsTray = false;
   bool _softwareRender = false;
@@ -189,16 +187,6 @@ class DesktopWindow with WindowListener, TrayListener implements WindowControls 
   bool consumePairRequest() {
     final pending = _pairPending;
     _pairPending = false;
-    return pending;
-  }
-
-  /// The tray menu's 检查更新: the app brings itself forward and runs an interactive update check.
-  Stream<void> get onUpdateCheckRequested => _updateCheckRequests.stream;
-
-  /// True once if an update check was asked for before anyone listened.
-  bool consumeUpdateCheckRequest() {
-    final pending = _updateCheckPending;
-    _updateCheckPending = false;
     return pending;
   }
 
@@ -437,7 +425,6 @@ class DesktopWindow with WindowListener, TrayListener implements WindowControls 
   List<Map<String, Object?>> _nativeMenuItems(L10n l10n) => [
     {'key': 'open', 'label': l10n.desktopWindowTrayOpen},
     {'key': 'pair', 'label': l10n.desktopWindowTrayPair},
-    {'key': 'check_update', 'label': l10n.desktopWindowTrayCheckUpdate},
     {'separator': true},
     {
       'key': 'toggle_render_mode',
@@ -575,7 +562,6 @@ class DesktopWindow with WindowListener, TrayListener implements WindowControls 
       items: [
         MenuItem(key: 'open', label: l10n.desktopWindowTrayOpen),
         MenuItem(key: 'pair', label: l10n.desktopWindowTrayPair),
-        if (!_isLinux) MenuItem(key: 'check_update', label: l10n.desktopWindowTrayCheckUpdate),
         MenuItem.separator(),
         MenuItem(key: 'quit', label: l10n.desktopWindowTrayQuit),
       ],
@@ -624,10 +610,6 @@ class DesktopWindow with WindowListener, TrayListener implements WindowControls 
         _pairPending = !_pairRequests.hasListener;
         unawaited(bringForward());
         _pairRequests.add(null);
-      case 'check_update':
-        _updateCheckPending = !_updateCheckRequests.hasListener;
-        unawaited(bringForward());
-        _updateCheckRequests.add(null);
       case 'toggle_render_mode':
         unawaited(_toggleRenderModeAndRestart());
       case 'quit':
@@ -647,7 +629,6 @@ class DesktopWindow with WindowListener, TrayListener implements WindowControls 
     _saveBounds = null;
     _prefs = null;
     _pairPending = false;
-    _updateCheckPending = false;
     _trayReady = false;
     _nativeWindowsTray = false;
     _softwareRender = false;

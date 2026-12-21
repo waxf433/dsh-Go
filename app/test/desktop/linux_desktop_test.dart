@@ -5,7 +5,6 @@
 // - Linux `dsh/files` open command selection (`xdg-open`, folder fallback for runnables &
 //   extensionless executables) and `saveToDownloads` separator + null Downloads fallback
 // - Frameless Linux window 1px hairline, 5px edge resize handles, maximize toggle, and state preservation
-// - First-run Step 2/4 auto-update gating when appUpdateProvider.checkable is false
 // - Linux font fallback chain (CJK + distro Latin sans + Noto Color Emoji) and InterfacePage sounds gating
 // - Graceful Linux degradation for Windows-only desktop capabilities
 
@@ -17,16 +16,13 @@ import 'package:dsh_app/desktop/local_computer.dart';
 import 'package:dsh_app/desktop/native/files_channel.dart';
 import 'package:dsh_app/desktop/platform.dart';
 import 'package:dsh_app/desktop/ui/desktop_frame.dart';
-import 'package:dsh_app/desktop/ui/first_run_steps.dart';
 import 'package:dsh_app/desktop/ui/window_controls.dart';
 import 'package:dsh_app/desktop/window.dart';
 import 'package:dsh_app/desktop/windows_firewall.dart';
 import 'package:dsh_app/l10n/l10n.dart';
 import 'package:dsh_app/state/android_features.dart' show operatingSystemProvider;
-import 'package:dsh_app/state/update_state.dart';
 import 'package:dsh_app/ui/settings/interface_page.dart';
 import 'package:dsh_app/ui/theme/theme.dart';
-import 'package:dsh_app/update/version.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -737,92 +733,6 @@ void main() {
     });
   });
 
-  group('First-run auto-update gating on Linux', () {
-    setUp(() {
-      SharedPreferences.setMockInitialValues({});
-      AppLocale.use(AppLocale.zhCN);
-      DesktopWindow.instance.debugReset();
-    });
-
-    tearDown(() {
-      DesktopWindow.instance.debugReset();
-      AppLocale.use(AppLocale.zhCN);
-    });
-
-    Widget wrapStep(Widget step, AppUpdateState updateState) => ProviderScope(
-      overrides: [
-        ...desktopOverrides(),
-        appUpdateProvider.overrideWith(() => _FixedUpdateController(updateState)),
-      ],
-      child: MaterialApp(
-        theme: testTheme(Brightness.light),
-        locale: AppLocale.zhCN,
-        supportedLocales: AppLocale.supported,
-        localizationsDelegates: const [L10n.delegate, ...GlobalMaterialLocalizations.delegates],
-        home: Scaffold(body: SingleChildScrollView(child: step)),
-      ),
-    );
-
-    testWidgets('hides Step 2 auto-update toggle and Step 4 receipt entry before load or when not checkable', (
-      tester,
-    ) async {
-      useDesktop(tester, const Size(1180, 760));
-      const unloadedState = AppUpdateState(
-        loaded: false,
-        installable: true,
-        autoCheck: true,
-        current: AppVersion(2, 1, 1),
-      );
-      await tester.pumpWidget(wrapStep(DesktopSetupPrefsStep(onBack: () {}, onNext: () {}), unloadedState));
-      await tester.pump();
-      expect(find.byKey(const ValueKey('wizard-auto-update')), findsNothing);
-      expect(find.byType(Divider), findsOneWidget);
-
-      const linuxUpdateState = AppUpdateState(
-        loaded: true,
-        installable: false,
-        noticeOnly: false,
-        autoCheck: true,
-        current: AppVersion(2, 1, 1),
-      );
-
-      await tester.pumpWidget(wrapStep(DesktopSetupPrefsStep(onBack: () {}, onNext: () {}), linuxUpdateState));
-      await tester.pump();
-      expect(find.byKey(const ValueKey('wizard-auto-start')), findsOneWidget);
-      expect(find.byKey(const ValueKey('wizard-close-to-tray')), findsOneWidget);
-      expect(find.byKey(const ValueKey('wizard-auto-update')), findsNothing);
-      expect(find.byType(Divider), findsOneWidget);
-
-      await tester.pumpWidget(
-        wrapStep(DesktopSetupReadyStep(phone: null, onBack: () {}, onStart: () {}), linuxUpdateState),
-      );
-      await tester.pump();
-      expect(find.textContaining('自动检查桌面端更新'), findsNothing);
-    });
-
-    testWidgets('keeps Step 2 auto-update toggle and Step 4 receipt entry when updates are checkable', (tester) async {
-      useDesktop(tester, const Size(1180, 760));
-      const windowsUpdateState = AppUpdateState(
-        loaded: true,
-        installable: true,
-        desktopInstaller: true,
-        autoCheck: true,
-        current: AppVersion(2, 1, 1),
-      );
-
-      await tester.pumpWidget(wrapStep(DesktopSetupPrefsStep(onBack: () {}, onNext: () {}), windowsUpdateState));
-      await tester.pump();
-      expect(find.byKey(const ValueKey('wizard-auto-update')), findsOneWidget);
-      expect(find.byType(Divider), findsNWidgets(2));
-
-      await tester.pumpWidget(
-        wrapStep(DesktopSetupReadyStep(phone: null, onBack: () {}, onStart: () {}), windowsUpdateState),
-      );
-      await tester.pump();
-      expect(find.textContaining('自动检查桌面端更新'), findsOneWidget);
-    });
-  });
-
   group('Linux font fallback chain', () {
     test('AppType.desktopFallback includes CJK, distro Latin sans, and Noto Color Emoji across Linux locales', () {
       final zh = AppType.desktopFallback('linux', locale: AppLocale.zhCN)!;
@@ -944,13 +854,7 @@ class _FakeWindowControls implements WindowControls {
   void startDragging() {}
 }
 
-class _FixedUpdateController extends AppUpdateController {
-  _FixedUpdateController(this._state);
-  final AppUpdateState _state;
 
-  @override
-  AppUpdateState build() => _state;
-}
 
 class _StatefulTapProbe extends StatefulWidget {
   const _StatefulTapProbe({required this.onInit, required this.onTap});

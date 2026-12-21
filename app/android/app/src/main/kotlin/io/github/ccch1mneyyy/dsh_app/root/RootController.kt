@@ -20,7 +20,6 @@ import io.github.ccch1mneyyy.dsh_app.R
 import io.github.ccch1mneyyy.dsh_app.files.GuestFiles
 import io.github.ccch1mneyyy.dsh_app.i18n.AppStrings
 import io.github.ccch1mneyyy.dsh_app.phone.PhoneControl
-import io.github.ccch1mneyyy.dsh_app.update.privileged.SelfUpdateRoot
 import java.io.File
 import java.util.concurrent.CopyOnWriteArraySet
 import java.util.concurrent.Executors
@@ -389,7 +388,6 @@ class RootController internal constructor(
         }
         stopBridgeAndClearConfig()
         daemon.disconnect()
-        runCatching { SelfUpdateRoot.revokeAll() }
         runCatching { PhoneControl.peek()?.revokeRootShell() }
         pty.killAll(reason)
         if (confirmationLazy.isInitialized()) confirmation.cancelAll()
