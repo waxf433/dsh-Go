@@ -38,6 +38,7 @@ Future<void> pumpPet(
   HarnessConfig config = const HarnessConfig(),
   double position = PetPrefs.defaultPosition,
   PetSize size = PetSize.medium,
+  bool freeRoam = false,
   ValueChanged<Offset>? onListTap,
   VoidCallback? onComposerTap,
   Iterable<String> warm = const [],
@@ -50,7 +51,7 @@ Future<void> pumpPet(
     testApp(
       ChatBottomHarness(onListTap: onListTap, onComposerTap: onComposerTap),
       overrides: [
-        ...petOverrides(pack: p, clock: clock, position: position, size: size),
+        ...petOverrides(pack: p, clock: clock, position: position, size: size, freeRoam: freeRoam),
         harnessConfigProvider.overrideWith(() => HarnessConfigController(config)),
       ],
     ),
@@ -549,7 +550,7 @@ void main() {
     });
 
     testWidgets('idle, now and then it walks a little way along its perch, inside its ends', (tester) async {
-      await pumpPet(tester, warm: ['roam-hop', 'idle-look', 'idle-spout']);
+      await pumpPet(tester, freeRoam: true, warm: ['roam-hop', 'idle-look', 'idle-spout']);
       final composer = composerRect(tester);
       var walked = false;
       for (var i = 0; i < 330 && !walked; i++) {
@@ -561,6 +562,9 @@ void main() {
       }
       expect(walked, isTrue, reason: 'within 5 min');
       expect(petLayer(tester).playing!.name, 'roam-hop');
+      await container.read(petPrefsProvider.notifier).setFreeRoam(false);
+      await tester.pump();
+      expect(petLayer(tester).walking, isFalse);
       for (var i = 0; i < 20; i++) {
         await tester.pump(const Duration(milliseconds: 250));
         final s = petScaleOn(tester, deepy);
@@ -575,6 +579,22 @@ void main() {
         );
         expect((footY(tester, deepy) - composer.top).abs(), lessThanOrEqualTo(0.5));
       }
+      await container.read(petPrefsProvider.notifier).setFreeRoam(true);
+      await tester.pump();
+      var resumed = false;
+      for (var i = 0; i < 660 && !resumed; i++) {
+        await tester.pump(const Duration(seconds: 1));
+        clock.advance(const Duration(seconds: 1));
+        if (i % 30 == 0) container.read(petInteractionProvider.notifier).touch();
+        resumed = petLayer(tester).walking;
+      }
+      expect(resumed, isTrue, reason: 'enabling while already idle arms a new walk');
+    });
+
+    testWidgets('idle does not roam by default', (tester) async {
+      await pumpPet(tester, warm: ['roam-hop']);
+      await tester.pump(const Duration(minutes: 6));
+      expect(petLayer(tester).walking, isFalse);
     });
   });
 

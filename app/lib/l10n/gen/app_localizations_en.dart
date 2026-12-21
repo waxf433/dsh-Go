@@ -18155,6 +18155,12 @@ class L10nEn extends L10n {
   String get litePetLongPressMenuHint => 'Hold to change the pet, hide for one hour, or open settings';
 
   @override
+  String get litePetFreeRoam => 'Free roaming';
+
+  @override
+  String get litePetFreeRoamHint => 'Let the pet walk along its perch while idle';
+
+  @override
   String get litePetVoiceBubbleLifetime => 'Bubble lifetime';
 
   @override

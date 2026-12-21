@@ -2,6 +2,8 @@
   "litePetAppearance": "Внешность питомца",
   "litePetLongPressMenu": "Меню долгого нажатия",
   "litePetLongPressMenuHint": "Удерживайте, чтобы сменить питомца, скрыть на час или открыть настройки",
+  "litePetFreeRoam": "Свободная прогулка",
+  "litePetFreeRoamHint": "Питомец может ходить по жердочке, когда бездействует",
   "litePetVoiceBubbleLifetime": "Время показа пузыря",
   "litePetVoiceBubbleHint": "Остаётся видимым во время ответа и озвучивания",
   "litePetVoiceBubbleNoAutoClose": "Не закрывать автоматически",

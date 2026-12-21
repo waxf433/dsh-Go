@@ -17340,6 +17340,12 @@ class L10nZh extends L10n {
   String get litePetLongPressMenuHint => '长按可换宠物、藏起来 1 小时或打开设置';
 
   @override
+  String get litePetFreeRoam => '自由走动';
+
+  @override
+  String get litePetFreeRoamHint => '宠物闲着时可以沿着栖木走动';
+
+  @override
   String get litePetVoiceBubbleLifetime => '气泡停留时间';
 
   @override

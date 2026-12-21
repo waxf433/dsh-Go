@@ -25,6 +25,13 @@ class PetOverlaySettingsPage extends ConsumerWidget {
       SettingsSection(
         children: [
           SettingsSwitchTile(
+            key: const ValueKey('pet-free-roam'),
+            title: context.l10n.litePetFreeRoam,
+            subtitle: context.l10n.litePetFreeRoamHint,
+            value: ref.watch(petPrefsProvider.select((p) => p.freeRoam)),
+            onChanged: (value) => unawaited(ref.read(petPrefsProvider.notifier).setFreeRoam(value)),
+          ),
+          SettingsSwitchTile(
             key: const ValueKey('pet-long-press-menu'),
             title: context.l10n.litePetLongPressMenu,
             subtitle: context.l10n.litePetLongPressMenuHint,

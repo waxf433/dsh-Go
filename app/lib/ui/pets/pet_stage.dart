@@ -393,11 +393,15 @@ class PetLayerState extends ConsumerState<PetLayer> with TickerProviderStateMixi
   void _stopAmbient() {
     _idleTimer?.cancel();
     _idleTimer = null;
-    _roamTimer?.cancel();
-    _roamTimer = null;
+    _stopRoaming();
     _variantTimer?.cancel();
     _variantTimer = null;
     _variant = null;
+  }
+
+  void _stopRoaming() {
+    _roamTimer?.cancel();
+    _roamTimer = null;
     if (_walking) {
       _roamed = _walkFrom + (_walkTo - _walkFrom) * _walk.value;
       _walk.stop();
@@ -770,6 +774,7 @@ class PetLayerState extends ConsumerState<PetLayer> with TickerProviderStateMixi
     if (_reduced ||
         !_appVisible ||
         !_tickerEnabled ||
+        !ref.read(petPrefsProvider).freeRoam ||
         !_layerAllowed(_pack, ref.read(petPrefsProvider), ref.read(uiModeProvider).web)) {
       return;
     }
@@ -840,6 +845,7 @@ class PetLayerState extends ConsumerState<PetLayer> with TickerProviderStateMixi
     final startX = _footX(spot);
     final distance = (endX - startX).abs();
     if (distance < 4) {
+      _roamed = null;
       _armRoam();
       return;
     }
@@ -1009,6 +1015,15 @@ class PetLayerState extends ConsumerState<PetLayer> with TickerProviderStateMixi
     final prefs = ref.watch(petPrefsProvider);
     final web = ref.watch(uiModeProvider.select((m) => m.web));
     final allowed = _layerAllowed(pack, prefs, web);
+    ref.listen(petPrefsProvider.select((p) => p.freeRoam), (_, enabled) {
+      if (enabled) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted && _lastState == PetStateName.idle) _armRoam();
+        });
+      } else {
+        _stopRoaming();
+      }
+    });
     final keepMounted = allowed || (pack != null && !_bodyFullyHidden);
     _armUnhide(prefs);
 

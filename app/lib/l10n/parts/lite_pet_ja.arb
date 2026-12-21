@@ -2,6 +2,8 @@
   "litePetAppearance": "ペットの外見",
   "litePetLongPressMenu": "長押しメニュー",
   "litePetLongPressMenuHint": "長押しでペットの変更、1時間非表示、設定を開けます",
+  "litePetFreeRoam": "自由に歩く",
+  "litePetFreeRoamHint": "ペットが暇なときに止まり木を歩きます",
   "litePetVoiceBubbleLifetime": "吹き出しの表示時間",
   "litePetVoiceBubbleHint": "ストリーミング中や読み上げ中は閉じません",
   "litePetVoiceBubbleNoAutoClose": "自動で閉じない",

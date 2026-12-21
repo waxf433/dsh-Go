@@ -68,11 +68,12 @@ List<Override> petOverrides({
   PetSignals? signals,
   PetSize size = PetSize.medium,
   double position = PetPrefs.defaultPosition,
+  bool freeRoam = false,
 }) => [
   petClockProvider.overrideWithValue(clock.call),
   petPackProvider.overrideWith((ref, id) async => id == pack.id ? pack : diskPack(id)),
   petPrefsProvider.overrideWith(
-    () => FixedPetPrefs(PetPrefs(packId: pack.id, size: size, position: position, loaded: true)),
+    () => FixedPetPrefs(PetPrefs(packId: pack.id, size: size, position: position, freeRoam: freeRoam, loaded: true)),
   ),
   testSignalsProvider.overrideWith(() => TestSignals(signals ?? PetSignals(lastInteraction: clock.now))),
   // As the app's own signals do: the last touch on the page counts.
@@ -138,6 +139,9 @@ class FixedPetPrefs extends PetPrefsController {
 
   @override
   Future<void> setLongPressMenu(bool enabled) async => state = state.copyWith(longPressMenu: enabled);
+
+  @override
+  Future<void> setFreeRoam(bool enabled) async => state = state.copyWith(freeRoam: enabled);
 
   @override
   Future<void> setProactiveEnabled(bool enabled) async => state = state.copyWith(proactiveEnabled: enabled);

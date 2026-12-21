@@ -80,6 +80,7 @@ class PetPrefs {
     this.voiceBubbleLifetime = PetVoiceBubbleLifetime.defaultValue,
     this.voiceBubbleCustomSeconds = PetVoiceBubbleLifetime.customDefault,
     this.longPressMenu = false,
+    this.freeRoam = false,
     this.proactiveEnabled = false,
     this.proactiveFrequency = PetProactiveFrequency.normal,
     this.quietStartMinutes = 23 * 60,
@@ -120,6 +121,7 @@ class PetPrefs {
 
   /// 长按菜单: off by default, so a long press does nothing at all.
   final bool longPressMenu;
+  final bool freeRoam;
   final bool proactiveEnabled;
   final PetProactiveFrequency proactiveFrequency;
   final int quietStartMinutes;
@@ -145,6 +147,7 @@ class PetPrefs {
     PetVoiceBubbleLifetime? voiceBubbleLifetime,
     int? voiceBubbleCustomSeconds,
     bool? longPressMenu,
+    bool? freeRoam,
     bool? proactiveEnabled,
     PetProactiveFrequency? proactiveFrequency,
     int? quietStartMinutes,
@@ -164,6 +167,7 @@ class PetPrefs {
     voiceBubbleLifetime: voiceBubbleLifetime ?? this.voiceBubbleLifetime,
     voiceBubbleCustomSeconds: voiceBubbleCustomSeconds ?? this.voiceBubbleCustomSeconds,
     longPressMenu: longPressMenu ?? this.longPressMenu,
+    freeRoam: freeRoam ?? this.freeRoam,
     proactiveEnabled: proactiveEnabled ?? this.proactiveEnabled,
     proactiveFrequency: proactiveFrequency ?? this.proactiveFrequency,
     quietStartMinutes: quietStartMinutes ?? this.quietStartMinutes,
@@ -187,6 +191,7 @@ class PetPrefs {
       other.voiceBubbleLifetime == voiceBubbleLifetime &&
       other.voiceBubbleCustomSeconds == voiceBubbleCustomSeconds &&
       other.longPressMenu == longPressMenu &&
+      other.freeRoam == freeRoam &&
       other.proactiveEnabled == proactiveEnabled &&
       other.proactiveFrequency == proactiveFrequency &&
       other.quietStartMinutes == quietStartMinutes &&
@@ -208,6 +213,7 @@ class PetPrefs {
     voiceBubbleLifetime,
     voiceBubbleCustomSeconds,
     longPressMenu,
+    freeRoam,
     proactiveEnabled,
     proactiveFrequency,
     quietStartMinutes,
@@ -229,6 +235,7 @@ class PetPrefsController extends Notifier<PetPrefs> {
     voiceBubbleLifetime: 'pet.voice_bubble_lifetime',
     voiceBubbleCustomSeconds: 'pet.voice_bubble_custom_seconds',
     longPressMenu: 'pet.long_press_menu',
+    freeRoam: 'pet.free_roam',
     proactiveEnabled: 'pet.proactive_enabled',
     proactiveFrequency: 'pet.proactive_frequency',
     quietStart: 'pet.proactive_quiet_start',
@@ -300,6 +307,7 @@ class PetPrefsController extends Notifier<PetPrefs> {
             ? customSeconds
             : PetVoiceBubbleLifetime.customDefault,
         longPressMenu: prefs.getBool(keys.longPressMenu) ?? false,
+        freeRoam: prefs.getBool(keys.freeRoam) ?? false,
         proactiveEnabled: prefs.getBool(keys.proactiveEnabled) ?? false,
         proactiveFrequency:
             PetProactiveFrequency.values.asNameMap()[prefs.getString(keys.proactiveFrequency)] ??
@@ -371,6 +379,9 @@ class PetPrefsController extends Notifier<PetPrefs> {
 
   Future<void> setLongPressMenu(bool enabled) =>
       _save((s) => s.copyWith(longPressMenu: enabled), (p) => p.setBool(keys.longPressMenu, enabled));
+
+  Future<void> setFreeRoam(bool enabled) =>
+      _save((s) => s.copyWith(freeRoam: enabled), (p) => p.setBool(keys.freeRoam, enabled));
 
   Future<void> setProactiveEnabled(bool enabled) =>
       _save((s) => s.copyWith(proactiveEnabled: enabled), (p) => p.setBool(keys.proactiveEnabled, enabled));

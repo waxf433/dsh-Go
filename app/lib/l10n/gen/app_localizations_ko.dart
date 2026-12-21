@@ -17417,6 +17417,12 @@ class L10nKo extends L10n {
   String get litePetLongPressMenuHint => '길게 눌러 펫 변경, 1시간 숨기기 또는 설정 열기';
 
   @override
+  String get litePetFreeRoam => '자유롭게 걷기';
+
+  @override
+  String get litePetFreeRoamHint => '펫이 한가할 때 횃대를 따라 걸어요';
+
+  @override
   String get litePetVoiceBubbleLifetime => '말풍선 표시 시간';
 
   @override

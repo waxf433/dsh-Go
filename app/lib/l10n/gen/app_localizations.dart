@@ -31877,6 +31877,18 @@ abstract class L10n {
   /// **'长按可换宠物、藏起来 1 小时或打开设置'**
   String get litePetLongPressMenuHint;
 
+  /// No description provided for @litePetFreeRoam.
+  ///
+  /// In zh, this message translates to:
+  /// **'自由走动'**
+  String get litePetFreeRoam;
+
+  /// No description provided for @litePetFreeRoamHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'宠物闲着时可以沿着栖木走动'**
+  String get litePetFreeRoamHint;
+
   /// No description provided for @litePetVoiceBubbleLifetime.
   ///
   /// In zh, this message translates to:

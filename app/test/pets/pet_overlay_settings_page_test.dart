@@ -19,6 +19,15 @@ void main() {
     );
     await tester.pumpAndSettle();
     final container = ProviderScope.containerOf(tester.element(find.byType(PetOverlaySettingsPage)));
+    expect(container.read(petPrefsProvider).freeRoam, isFalse);
+    final roam = find.byKey(const ValueKey('pet-free-roam'));
+    await tester.ensureVisible(roam);
+    await tester.tap(roam);
+    await tester.pumpAndSettle();
+    expect(container.read(petPrefsProvider).freeRoam, isTrue);
+    await tester.tap(roam);
+    await tester.pumpAndSettle();
+    expect(container.read(petPrefsProvider).freeRoam, isFalse);
     expect(container.read(petPrefsProvider).longPressMenu, isFalse);
     final toggle = find.byKey(const ValueKey('pet-long-press-menu'));
     await tester.ensureVisible(toggle);

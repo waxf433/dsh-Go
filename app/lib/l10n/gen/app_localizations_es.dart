@@ -18373,6 +18373,12 @@ class L10nEs extends L10n {
   String get litePetLongPressMenuHint => 'Mantén pulsado para cambiar la mascota, ocultarla una hora o abrir ajustes';
 
   @override
+  String get litePetFreeRoam => 'Paseo libre';
+
+  @override
+  String get litePetFreeRoamHint => 'Deja que la mascota camine por su posadero cuando está inactiva';
+
+  @override
   String get litePetVoiceBubbleLifetime => 'Duración de la burbuja';
 
   @override
