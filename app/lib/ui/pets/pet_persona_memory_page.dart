@@ -10,6 +10,7 @@ import '../../pets/lite_pet_memory.dart';
 import '../common/app_dialog.dart';
 import '../settings/settings_widgets.dart';
 import '../shell/page_frame.dart';
+import 'pet_history_page.dart';
 
 class PetPersonaMemoryPage extends ConsumerWidget {
   const PetPersonaMemoryPage({super.key});
@@ -208,17 +209,7 @@ class _MemoryPageState extends State<_MemoryPage> {
             SettingsTile(
               title: l.litePetHistory,
               value: Text('${store.history.length}'),
-              onTap: () => _showRecords(
-                l.litePetHistory,
-                store.history.reversed
-                    .map(
-                      (entry) => (
-                        '${entry.role == LitePetRole.user ? l.litePetYou : store.persona.name} · ${at(entry.at)}',
-                        entry.text,
-                      ),
-                    )
-                    .toList(),
-              ),
+              onTap: () => PetHistoryPage.open(context),
             ),
             SettingsTile(
               title: l.litePetInteractions,
